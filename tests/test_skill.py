@@ -116,6 +116,7 @@ def test_a_language_without_words_borrows_english(skill):
 
 def test_without_a_screen_the_screen_games_are_left_out(skill, monkeypatch):
     lang(monkeypatch, "da-DK")
+    skill.settings["show_board"] = False            # "write on the screen" off: a device without one
     learner = skill.progress.add("emil", "g1")
     for _ in range(5):
         eid, _, _ = skill.choose(learner)

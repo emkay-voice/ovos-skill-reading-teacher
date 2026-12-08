@@ -6,12 +6,11 @@ and learners. This skill brings the reading: the engines, the words of each
 language (locale/<lang>/reading.yaml), how sounds are said and answers heard.
 
 The sound games – rhymes, syllables, the first and last sound, blending – need
-no screen. Letters and reading words do; on a device without one the teacher
-plays a sound game instead. Dictation is typed, or spelled out loud.
+no screen. Letters and reading words do; teacher-core leaves them out on a
+device without one. Dictation is typed, or spelled out loud.
 """
 from os.path import dirname, join
 
-from ovos_teacher_core.engine import SCREEN
 from ovos_teacher_core.lesson import Lesson
 from ovos_teacher_core.skill import TeacherSkill
 from ovos_teacher_core.speech import Renderer
@@ -102,44 +101,7 @@ class ReadingTeacherSkill(TeacherSkill):
         # a letter big, a word with its sounds lighting up as it is sounded out
         return drawing.draw(board) or super().draw_board(board)
 
-    # ---- the screen, and written answers -------------------------------------
-    @property
-    def has_screen(self) -> bool:
-        """Can the learner see the board? Letters and reading words need it."""
-        return self.gui is not None and bool(getattr(self.gui, "connected", False)) \
-            and self.settings.get("show_board", True)
-
-    def _voice_only(self, eid) -> bool:
-        return eid in self.engines and self.engines[eid].voice_fit == SCREEN and not self.has_screen
-
-    def choose(self, learner):
-        # without a screen, only the games that need none
-        if self.has_screen:
-            return super().choose(learner)
-        everything = self.engines
-        self.engines = {k: e for k, e in everything.items() if e.voice_fit != SCREEN}
-        try:
-            return super().choose(learner)
-        finally:
-            self.engines = everything
-
-    def _screen_game_asked(self, message) -> bool:
-        eid = self.topic_in(" ".join(str(message.data.get(k) or "") for k in ("topic", "utterance")))
-        if self._voice_only(eid):
-            self._say("needs_screen")
-            return True
-        return False
-
-    def handle_lesson(self, message):
-        if self._screen_game_asked(message):
-            message.data["topic"], message.data["utterance"] = "", ""
-        super().handle_lesson(message)
-
-    def handle_quick(self, message):
-        if self._screen_game_asked(message):
-            message.data["topic"], message.data["utterance"] = "", ""
-        super().handle_quick(message)
-
+    # ---- written answers -------------------------------------------------------
     def say(self, text, lang=None, expect_response=False, wait=True, answer_lang=None, answer_mode=None, meta=None):
         # dictation is answered in writing: a keyboard opens where there is one
         # (spelling it out loud works too). TODO: teacher-core could take this
