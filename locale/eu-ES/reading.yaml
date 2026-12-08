@@ -1,0 +1,250 @@
+# Irakurketa irakaslea euskaraz – gure zerrendak (Apache-2.0).
+#
+# Beta, berrikusi gabe: hotsak ("say") ahotsarekin entzun behar dira, eta
+# irakasle batek errimak, silabak eta hotsak berrikusi beharko lituzke
+# (s eta z, h-a euskalki batzuetan). Eremuen esanahia language.py-n dago.
+reviewed: false
+
+vowels: a e i o u
+
+letter_order: a e i o u m p l s t n d k b g r z x h f j ñ
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: arrain}
+  b: {name: be, example: behi}
+  d: {name: de, example: dantza}
+  e: {name: e, example: etxe}
+  f: {name: efe, example: fruta}
+  g: {name: ge, example: gazta}
+  h: {name: hatxe, example: hegazkin}
+  i: {name: i, example: ilargi}
+  j: {name: jota, example: jostailu}
+  k: {name: ka, example: katu}
+  l: {name: ele, example: lore}
+  m: {name: eme, example: mendi}
+  n: {name: ene, example: neska}
+  ñ: {name: eñe, example: ñu}
+  o: {name: o, example: ogi}
+  p: {name: pe, example: pilota}
+  r: {name: erre, example: radioa}
+  s: {name: ese, example: sagar}
+  t: {name: te, example: tomate}
+  u: {name: u, example: ur}
+  x: {name: ixa, example: xagu}
+  z: {name: zeta, example: zaldi}
+
+sounds:
+  s: {say: sss, ipa: s̺ːː, example: sagar}
+  z: {say: zzz, ipa: s̻ːː, name: zeta, example: zaldi}
+  x: {say: xxx, ipa: ʃːː, name: ixa, example: xagu}
+  m: {say: mmm, ipa: mːː, example: mendi}
+  n: {say: nnn, ipa: nːː, example: neska}
+  l: {say: lll, ipa: lːː, example: lore}
+  f: {say: fff, ipa: fːː, example: fruta}
+  r: {say: r, ipa: ɾa, example: radioa}
+  rr: {say: rrr, ipa: rːː, name: erre bikoitza}
+  tx: {say: tx, ipa: tʃ, name: tx, example: txori}
+  tz: {say: tz, ipa: ts̻, name: tz}
+  ts: {say: ts, ipa: ts̺, name: ts}
+  j: {say: j, ipa: xːː, name: jota, example: jostailu}
+  ñ: {say: ñ, ipa: ɲa, example: ñu}
+  k: {say: k, ipa: k, example: katu}
+  t: {say: t, ipa: t, example: tomate}
+  p: {say: p, ipa: p, example: pilota}
+  b: {say: b, ipa: bə, example: behi}
+  d: {say: d, ipa: də, example: dantza}
+  g: {say: g, ipa: ɡə, example: gazta}
+  h: {say: h, ipa: hə, example: hegazkin}
+  a: {say: a, ipa: a, example: ama}
+  e: {say: e, ipa: e, example: etxe}
+  i: {say: i, ipa: i, example: ilargi}
+  o: {say: o, ipa: o, example: ogi}
+  u: {say: u, ipa: u, example: ur}
+
+words:
+  # errimak
+  etxe: {rhyme: txe, sounds: e tx e, syllables: e-txe}
+  kotxe: {rhyme: txe, sounds: k o tx e, syllables: ko-txe}
+  ogi: {rhyme: gi, sounds: o g i, syllables: o-gi}
+  argi: {rhyme: gi, sounds: a r g i, syllables: ar-gi}
+  ilargi: {rhyme: gi, sounds: i l a r g i, syllables: i-lar-gi}
+  lore: {rhyme: ore, sounds: l o r e, syllables: lo-re}
+  kolore: {rhyme: ore, sounds: k o l o r e, syllables: ko-lo-re}
+  ur: {rhyme: ur, sounds: u r, syllables: ur}
+  lur: {rhyme: ur, sounds: l u r}
+  elur: {rhyme: ur, sounds: e l u r, syllables: e-lur}
+  zur: {rhyme: ur, sounds: z u r}
+  sur: {rhyme: ur, sounds: s u r}
+  gar: {rhyme: ar, sounds: g a r}
+  har: {rhyme: ar, sounds: h a r}
+  gau: {rhyme: au, sounds: g a u}
+  lau: {rhyme: au, sounds: l a u}
+  su: {rhyme: u, sounds: s u}
+  zu: {rhyme: u, sounds: z u}
+  mendi: {rhyme: ndi, sounds: m e n d i, syllables: men-di}
+  handi: {rhyme: ndi, sounds: h a n d i, syllables: han-di}
+  ama: {rhyme: ama, sounds: a m a, syllables: a-ma}
+  lama: {rhyme: ama, sounds: l a m a, syllables: la-ma}
+  sagar: {rhyme: ar, sounds: s a g a r, syllables: sa-gar}
+  adar: {rhyme: ar, sounds: a d a r, syllables: a-dar}
+  belar: {rhyme: ar, sounds: b e l a r, syllables: be-lar}
+  txori: {rhyme: ori, sounds: tx o r i, syllables: txo-ri}
+  hori: {rhyme: ori, sounds: h o r i, syllables: ho-ri}
+  gela: {rhyme: ela, sounds: g e l a, syllables: ge-la}
+  bela: {rhyme: ela, sounds: b e l a, syllables: be-la}
+  txakur: {rhyme: kur, sounds: tx a k u r, syllables: txa-kur}
+  makur: {rhyme: kur, sounds: m a k u r, syllables: ma-kur}
+  # hotsak (lehen eta azken hotsa, hotsak batzea)
+  katu: {sounds: k a t u, syllables: ka-tu}
+  aita: {sounds: a i t a, syllables: ai-ta}
+  esku: {sounds: e s k u, syllables: es-ku}
+  lagun: {sounds: l a g u n, syllables: la-gun}
+  zaldi: {sounds: z a l d i, syllables: zal-di}
+  gazta: {sounds: g a z t a, syllables: gaz-ta}
+  neska: {sounds: n e s k a, syllables: nes-ka}
+  ume: {sounds: u m e, syllables: u-me}
+  # silabak
+  untxi: {syllables: un-txi, sounds: u n tx i}
+  tximino: {syllables: txi-mi-no}
+  jirafa: {syllables: ji-ra-fa}
+  saguzar: {syllables: sa-gu-zar}
+  tomate: {syllables: to-ma-te, sounds: t o m a t e}
+  platano: {syllables: pla-ta-no}
+  tximeleta: {syllables: txi-me-le-ta}
+  elefante: {syllables: e-le-fan-te}
+  krokodilo: {syllables: kro-ko-di-lo}
+  telebista: {syllables: te-le-bis-ta}
+  dinosauro: {syllables: di-no-sau-ro}
+  marigorringo: {syllables: ma-ri-go-rrin-go}
+  helikoptero: {syllables: he-li-kop-te-ro}
+  hipopotamo: {syllables: hi-po-po-ta-mo}
+
+common_words:
+  1: [eta, da, bat, ni, zu, hau, hori, ere, du, dira, gu, zer, nor, non, oso, baina, ama, aita, etxe, bi]
+  2: [dago, daude, naiz, zara, gara, dut, dugu, handi, txiki, asko, gehiago, hemen, hor, han, orain, gaur, bihar, beti,
+      inoiz, hiru, lau, bost, dena, guztiak, berria, ona, txarra, ikusi, joan, etorri]
+  3: [gero, lehen, elkarrekin, zergatik, batzuetan, ondoren, aurretik, artean, gainean, azpian, gaua, goiza, eskola,
+      laguna, ura, nahi, ahal, zuen, zegoen, esan, egin, gauzak, beste, hobeto, jendea, bitartean, bakoitza, badakit, ikasi, irakurri]
+
+spelling_rules:
+  - id: h
+    step: 1
+    explain: Hitz askotan h idazten da, toki askotan entzuten ez bada ere – hegazkin, haur, hiri.
+    words: {hegazkin: egazkin, haur: aur, hiri: iri, hondartza: ondartza, handi: andi, hamar: amar}
+  - id: tx
+    step: 1
+    explain: Euskaraz tx idazten da, ez ch – txori, etxe, txakur.
+    words: {txori: chori, etxe: eche, kotxe: koche, txakur: chakur, txiki: chiki, txokolate: chokolate}
+  - id: s_z
+    step: 2
+    explain: S eta z antzekoak dira, baina ez berdinak – ikasi behar da zein daraman hitz bakoitzak – zaldi, sagar.
+    words: {zaldi: saldi, zuhaitz: suhaitz, zapata: sapata, sagar: zagar, esku: ezku, gazta: gasta}
+  - id: tz_ts
+    step: 2
+    explain: Tz eta ts ere antzekoak dira – hitz, bihotz, ahots.
+    words: {hitz: hits, haritz: harits, bihotz: bihots, ahots: ahotz, zorrotz: zorrots}
+  - id: rr
+    step: 3
+    explain: Bokalen artean r gogorra rr idazten da – arrain, berri, gorri.
+    words: {arrain: arain, erraz: eraz, berri: beri, gorri: gori, urrun: urun, txakurra: txakura}
+
+sentences:
+  1: [Katu bat ikusten dut., Amak txapela du., Aitak azkar egiten du korrika., Txakurra handia da., Alfonbra gainean gaude.,
+      Txerria lokatzetan dago., Eguzkia beroa da., Arrain bat ikusten dut., Amak katilu bat du., Azeri bat ikusten dugu.,
+      Aitak autobus bat du., Arkatz bat daukat.]
+  2: [Katua eguzkitan lo dago., Aitarekin parkera joan ginen., Txakurra pilotaren atzetik doa korrika., Marrubi izozkia gustatzen zait.,
+      Arraina urmaelean igerian dabil., Etxean sagu bat dago., Neskak bizikleta gorria du., Hondartzan jolasten gara.,
+      Hontza zuhaitzean dago., Lorategian bazkaltzen dugu., Nire katuak Mixi du izena., Sofiak bere hartzatxoarekin jolasten du.]
+  3: [Neska bizikletaz joan zen eskolaraino., Neguan elurra egiten du eta elur panpina egiten dugu.,
+      Zaldiak azkar egiten du korrika belardi berdean., Bihar nire lagunik onena etorriko da etxera., Hontzek ondo ikusten dute ilunpetan.,
+      Elefanteak tronpa luzea du., Gosaltzeko krepeak jan genituen., Hartzatxoa ohean lo dago.,
+      Euria egiten duenean botak janzten ditugu., Aitonak ipuin bat irakurtzen digu gauero., Udan itsasoan bainatzen gara.,
+      Txakurrak hezurra ezkutatzen du lorategian.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Mixi katua
+    text: [Mixi katu txiki bat da., Zuria eta beltza da., Mixi Idarekin bizi da., Egunez eguzkitan egiten du lo.]
+    questions:
+      - {ask: "Zein da katuaren izena?", answer: Mixi, others: [Ida, Txuri], from: 0}
+      - {ask: "Norekin bizi da Mixi?", answer: Idarekin, others: [amarekin, Samekin], from: 2}
+      - {ask: "Non egiten du lo Mixik egunez?", answer: eguzkitan, others: [ohean, lorategian], from: 3}
+  - id: beach
+    step: 1
+    title: Eguna hondartzan
+    text: [Sam eta aita hondartzara doaz., Samek gaztelu bat egiten du hondarrean., Aitak igeri egiten du itsasoan., Gero sagarrak jaten dituzte.]
+    questions:
+      - {ask: "Norekin doa Sam hondartzara?", answer: aita, others: [ama, Ida], from: 0}
+      - {ask: "Zer egiten du Samek hondarrean?", answer: gaztelu, others: [etxe, auto], from: 1}
+      - {ask: "Zer jaten dute gero?", answer: sagarrak, others: [tarta, ogia], from: 3}
+  - id: kite
+    step: 2
+    title: Kometa gorria
+    text: [Sofiak kometa gorri bat du., Egun batean haize handia dabil., Kometa oso gora doa hegan zuhaitzen gainetik.,
+           Orduan haria hautsi eta kometa urmael batera erortzen da., Ahate bat igerian hurbiltzen da eta begira geratzen da.]
+    questions:
+      - {ask: "Zer kolore du kometak?", answer: gorri, others: [urdin, berde], from: 0}
+      - {ask: "Zer eguraldi dago egun hartan?", answer: haize, others: [euri, bero], from: 1}
+      - {ask: "Non erortzen da kometa?", answer: urmael, others: [zelai, teilatu], from: 3}
+      - {ask: "Nor hurbiltzen da kometara?", answer: Ahate, others: [txakur, arrain], from: 4}
+  - id: bear
+    step: 2
+    title: Hartz txikiak ezin du lo egin
+    text: [Hartz txikiak ezin zuen lo egin., Zeruko izarrak zenbatu zituen., Hamarrera arte zenbatu zuen baina esna zegoen oraindik.,
+           Orduan ama hartza etorri zen eta abesti bat abestu zion., Abestia amaitu baino lehen hartz txikia lo zegoen.]
+    questions:
+      - {ask: "Zer zenbatu zuen hartz txikiak?", answer: izarrak, others: [ardiak, txoriak], from: 1}
+      - {ask: "Zenbatera arte zenbatu zuen?", answer: Hamarrera, others: [bostera, ehunera], from: 2}
+      - {ask: "Nork abestu zion?", answer: ama, others: [aita, hontza], from: 3}
+  # 3. urratsa: Andersen eta Grimm anaien ipuinak, laburki kontatuta gure hitzekin
+  # (jatorrizkoak libreak dira – ipuin osoak Andersen eta Grimm skillek kontatzen dituzte)
+  - id: ugly_duckling
+    step: 3
+    title: Ahatetxo itsusia
+    text: [Ahate bat bere arrautzen gainean dago aintziraren ondoan., Arrautza handienetik ahatetxo handi eta gris bat ateratzen da.,
+           Beste ahatetxoek iseka egiten diote eta itsusia dela esaten dute., Ahatetxo grisak ihes egiten du eta negu osoan bakarrik dago.,
+           Udaberria iristean bere burua uretan ikusten du., Zisne zuri eder bat bihurtu da.]
+    questions:
+      - {ask: "Zer kolore du ahatetxoak arrautzatik ateratzean?", answer: gris, others: [zuri, hori], from: 1}
+      - {ask: "Noiz dago bakarrik ahatetxoa?", answer: negu, others: [uda, gau], from: 3}
+      - {ask: "Zer bihurtu da ahatetxoa?", answer: Zisne, others: [ahate, antzara], from: 5}
+  - id: princess
+    step: 3
+    title: Printzesa eta ilarra
+    text: [Printze batek benetako printzesa batekin ezkondu nahi du., Euria ari duen gau batean neska busti batek gazteluko atea jotzen du.,
+           Benetako printzesa dela dio., Erreginak ilar bat jartzen du hogei koltxoiren azpian.,
+           Goizean neskak dio gaizki egin duela lo zerbait gogorraren gainean., Orduan denek dakite benetako printzesa dela.]
+    questions:
+      - {ask: "Zer jartzen du erreginak koltxoien azpian?", answer: ilar, others: [harri, liburu], from: 3}
+      - {ask: "Zer eguraldi dago neska iristen denean?", answer: Euria, others: [eguzkia, elurra], from: 1}
+      - {ask: "Zenbat koltxoi daude?", answer: hogei, others: [hamar, bost], from: 3}
+  - id: emperor
+    step: 3
+    title: Enperadorearen jantzi berria
+    text: [Bi iruzurgilek oihal oso berezi bat egiteko gai direla diote., Pertsona argiek bakarrik ikus dezaketela diote.,
+           Enperadoreak ez du ezer ikusten baina isilik geratzen da., Herrian zehar ibiltzen da bere jantzi berriarekin.,
+           Haur txiki batek oihu egiten du enperadorea biluzik dagoela., Orduan herri osoak barre egiten du.]
+    questions:
+      - {ask: "Nork egiten du oihu enperadorea biluzik dagoela?", answer: Haur, others: [soldadu, erregina], from: 4}
+      - {ask: "Zer egin dezaketela diote iruzurgileek?", answer: oihal, others: [alfonbra, txapel], from: 0}
+      - {ask: "Zer egiten du herri osoak bukaeran?", answer: barre, others: [negar, kantu], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Txanogorritxo
+    text: [Txanogorritxo amonari bisita egitera doa basora., Saski bat darama bizkotxoarekin eta zukuarekin., Bidean otso bat aurkitzen du.,
+           Otsoa amonaren etxera korrika doa eta haren ohean sartzen da.,
+           Txanogorritxori amonak belarri eta hortz oso handiak dituela iruditzen zaio., Ehiztari bat pasatzen da eta biak salbatzen ditu.]
+    questions:
+      - {ask: "Nori egiten dio bisita Txanogorritxok?", answer: amonari, others: [izebari, lagunari], from: 0}
+      - {ask: "Zer aurkitzen du bidean?", answer: otso, others: [hartz, azeri], from: 2}
+      - {ask: "Nork salbatzen ditu bukaeran?", answer: Ehiztari, others: [okin, errege], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hansel eta Gretel
+    text: [Hansel eta Gretel baso handian galtzen dira., Bizkotxoz eta goxokiz egindako etxe bat aurkitzen dute., Etxean sorgin gaizto bat bizi da.,
+           Sorginak Hansel kaiola batean sartzen du., Gretelek sorgina engainatzen du eta anaia ateratzen du., Elkarrekin aitaren etxerako bidea aurkitzen dute.]
+    questions:
+      - {ask: "Zerez egina dago etxea?", answer: Bizkotxoz, others: [harriz, egurrez], from: 1}
+      - {ask: "Nor bizi da etxean?", answer: sorgin, others: [erraldoi, printze], from: 2}
+      - {ask: "Nork ateratzen du Hansel kaiolatik?", answer: Gretelek, others: [aitak, sorginak], from: 4}

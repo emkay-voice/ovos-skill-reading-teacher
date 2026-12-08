@@ -1,0 +1,5 @@
+eman {count} (errima|errima galdera|silaba galdera|hots galdera|irakurketa galdera)
+{count} (errima galdera azkar|silaba galdera azkar|hots galdera azkar)
+(errima joko azkar bat|hots joko azkar bat|irakurketa ariketa azkar bat)
+eman {count} (letra|irakurtzeko hitz|diktaketa hitz|idazteko hitz)
+eman {count} (hitz arrunt|ortografia hitz)
