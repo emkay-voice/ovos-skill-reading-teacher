@@ -20,6 +20,11 @@ beta.
       hus: {rhyme: us, sounds: h u s}         # words with the same rhyme rhyme
       elefant: {syllables: e-le-fant}
 
+Most voices read a consonant on its own as the letter's name ("sss" comes out
+as "es es es"), so a sound can also give its ``ipa``: a voice that takes
+phonemes (Piper's ``[[sːː]]``) then says the sound itself – the teacher uses
+it where the text-to-speech can (see the skill's ``sounds_as_phonemes``).
+
 A sound's ``name`` (what it is called: "m") is the letter's name unless it
 says otherwise, ``written`` is how it is written (``sh`` for the English
 "sh"), and ``heard`` adds ways a child may say it – its name, the letter and
@@ -51,11 +56,12 @@ def norm(text: str) -> str:
 @dataclass(frozen=True)
 class Sound:
     id: str
-    say: str                 # how it is said on its own: "sss"
+    say: str                 # how it is said on its own, as text: "sss"
     name: str                # what it is called: "s"
     written: str             # how it is written: "s", "sh"
     example: str = ""        # a word it starts: "sol"
     heard: Tuple[str, ...] = ()   # how a child may say it
+    ipa: str = ""            # the sound in IPA, for a voice that takes phonemes: "sːː"
 
 
 @dataclass(frozen=True)
@@ -123,7 +129,7 @@ class Bank:
             name = str(s.get("name") or self.letters.get(sid, sid))
             heard = {norm(h) for h in [sid, name, s.get("say", ""), *s.get("heard", [])] if h}
             self.sounds[sid] = Sound(sid, str(s.get("say", sid)), name, str(s.get("written", sid)),
-                                     str(s.get("example", "")), tuple(sorted(heard)))
+                                     str(s.get("example", "")), tuple(sorted(heard)), str(s.get("ipa", "")))
         words = []
         for text, w in (data.get("words") or {}).items():
             w = w or {}

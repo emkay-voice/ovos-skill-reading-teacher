@@ -1,6 +1,7 @@
 """How the reading teacher says and writes its values.
 
-Sounds are said the way they sound ("sss", "mmm") and written as letters;
+Sounds are said the way they sound – as phonemes ("[[sːː]]") where the voice
+takes them, else as text ("sss") – and written as letters;
 syllables are said with a pause between them ("e … le … fant") and written
 with dots ("e · le · fant"); a choice of words is said "mus, hus or sol". The
 words for "or" and "as in" come from the teacher's dialogs, the sounds from
@@ -15,9 +16,15 @@ PAUSE = " … "
 
 
 class ReadingSpeech:
-    def __init__(self, bank: Bank, line: Callable[..., str]):
+    def __init__(self, bank: Bank, line: Callable[..., str], phonemes: bool = False):
         self.bank = bank
         self.line = line          # a dialog line: line("word_or")
+        self.phonemes = phonemes  # the voice takes [[IPA]]: say sounds as sounds, not letters' names
+
+    def sound(self, sid) -> str:
+        """A sound as it is said on its own."""
+        s = self.bank.sounds[sid]
+        return f"[[{s.ipa}]]" if self.phonemes and s.ipa else s.say
 
     def _join(self, items, word="word_or") -> str:
         items = [str(i) for i in items]
@@ -53,7 +60,7 @@ class ReadingSpeech:
         if field == "place" and isinstance(value, int):
             return self.line(f"place_{value}")
         if field == "sounds" and isinstance(value, list):
-            return PAUSE.join(b.sounds[s].say for s in value)
+            return PAUSE.join(self.sound(s) for s in value)
         if field == "parts" and isinstance(value, list):
             return PAUSE.join(value)
         if field == "words" and isinstance(value, list):
@@ -63,16 +70,16 @@ class ReadingSpeech:
         if field == "letters" and isinstance(value, list):
             return ", ".join(value)
         if field == "sound_options" and isinstance(value, list):
-            return self._join([self.line("sound_with_example", {"sound": b.sounds[s].say,
+            return self._join([self.line("sound_with_example", {"sound": self.sound(s),
                                                                 "example": b.sounds[s].example})
                                for s in value])
         if field in ("sound", "first") and value in b.sounds:
-            return b.sounds[value].say
+            return self.sound(value)
         if field in ("answer", "given"):
             if value in ("yes", "no"):
                 return self.line(f"choice_{value}")
             if self._sound_id(value):
-                return b.sounds[value].say
+                return self.sound(value)
         return None
 
     def write(self, value, field: str) -> Optional[str]:

@@ -42,31 +42,31 @@ letters:
 
 # the sounds: how each is said on its own, and a word it starts
 sounds:
-  s: {say: sss, example: sun}
-  m: {say: mmm, example: moon}
-  n: {say: nnn, example: nest}
-  f: {say: fff, example: fish}
-  l: {say: lll, example: lamp}
-  v: {say: vvv, example: van}
-  z: {say: zzz, example: zip}
-  r: {say: rrr, example: rug}
-  sh: {say: shhh, name: sh, example: ship}
-  ch: {say: ch, name: ch, example: chin}
-  h: {say: h, example: hat}
-  j: {say: j, example: jam}
-  w: {say: w, example: web}
-  k: {say: k, example: kite}
-  t: {say: t, example: tent}
-  p: {say: p, example: pig}
-  b: {say: b, example: bed}
-  d: {say: d, example: dog}
-  g: {say: g, example: goat}
-  a: {say: a, example: apple}
-  e: {say: e, example: egg}
-  i: {say: i, example: insect}
-  o: {say: o, example: octopus}
-  u: {say: u, example: umbrella}
-  oo: {say: oo, name: oo, example: moon}
+  s: {say: sss, ipa: sːː, example: sun}
+  m: {say: mmm, ipa: mːː, example: moon}
+  n: {say: nnn, ipa: nːː, example: nest}
+  f: {say: fff, ipa: fːː, example: fish}
+  l: {say: lll, ipa: lːː, example: lamp}
+  v: {say: vvv, ipa: vːː, example: van}
+  z: {say: zzz, ipa: zːː, example: zip}
+  r: {say: rrr, ipa: ɹːː, example: rug}
+  sh: {say: shhh, ipa: ʃːː, name: sh, example: ship}
+  ch: {say: ch, ipa: tʃ, name: ch, example: chin}
+  h: {say: h, ipa: hə, example: hat}
+  j: {say: j, ipa: dʒ, example: jam}
+  w: {say: w, ipa: wə, example: web}
+  k: {say: k, ipa: k, example: kite}
+  t: {say: t, ipa: t, example: tent}
+  p: {say: p, ipa: p, example: pig}
+  b: {say: b, ipa: bə, example: bed}
+  d: {say: d, ipa: də, example: dog}
+  g: {say: g, ipa: ɡə, example: goat}
+  a: {say: a, ipa: æ, example: apple}
+  e: {say: e, ipa: ɛ, example: egg}
+  i: {say: i, ipa: ɪ, example: insect}
+  o: {say: o, ipa: ɒ, example: octopus}
+  u: {say: u, ipa: ʌ, example: umbrella}
+  oo: {say: oo, ipa: uː, name: oo, example: moon}
 
 # rhyme: words with the same rhyme rhyme · sounds: sound by sound · syllables: el-e-phant
 words:

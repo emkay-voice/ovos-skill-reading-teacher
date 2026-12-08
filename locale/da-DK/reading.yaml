@@ -44,30 +44,30 @@ letters:
 
 # lydene: hvordan de siges alene, og et ord der starter med dem
 sounds:
-  s: {say: sss, example: sol}
-  m: {say: mmm, example: mor}
-  l: {say: lll, example: lus}
-  n: {say: nnn, example: næse}
-  f: {say: fff, example: fisk}
-  v: {say: vvv, example: vand}
-  r: {say: rrr, example: ræv}
-  h: {say: h, example: hus}
-  j: {say: j, example: jul}
-  k: {say: k, example: kat}
-  t: {say: t, example: tå}
-  p: {say: p, example: pil}
-  b: {say: b, example: bil}
-  d: {say: d, example: dør}
-  g: {say: g, example: gris}
-  a: {say: a, example: and}
-  e: {say: e, example: elefant}
-  i: {say: i, example: is}
-  o: {say: o, example: ost}
-  u: {say: u, example: ugle}
-  y: {say: y}
-  æ: {say: æ, example: æble}
-  ø: {say: ø, example: øre}
-  å: {say: å, example: ål}
+  s: {say: sss, ipa: sːː, example: sol}
+  m: {say: mmm, ipa: mːː, example: mor}
+  l: {say: lll, ipa: lːː, example: lus}
+  n: {say: nnn, ipa: nːː, example: næse}
+  f: {say: fff, ipa: fːː, example: fisk}
+  v: {say: vvv, ipa: ʋːː, example: vand}
+  r: {say: rrr, ipa: ʁːː, example: ræv}
+  h: {say: h, ipa: hə, example: hus}
+  j: {say: j, ipa: jːː, example: jul}
+  k: {say: k, ipa: kʰ, example: kat}
+  t: {say: t, ipa: tʰ, example: tå}
+  p: {say: p, ipa: pʰ, example: pil}
+  b: {say: b, ipa: bə, example: bil}
+  d: {say: d, ipa: də, example: dør}
+  g: {say: g, ipa: ɡə, example: gris}
+  a: {say: a, ipa: aː, example: and}
+  e: {say: e, ipa: eː, example: elefant}
+  i: {say: i, ipa: iː, example: is}
+  o: {say: o, ipa: oː, example: ost}
+  u: {say: u, ipa: uː, example: ugle}
+  y: {say: y, ipa: yː}
+  æ: {say: æ, ipa: ɛː, example: æble}
+  ø: {say: ø, ipa: øː, example: øre}
+  å: {say: å, ipa: ɔː, example: ål}
 
 # rhyme: ord med samme rhyme rimer · sounds: lyd for lyd · syllables: e-le-fant
 words:
