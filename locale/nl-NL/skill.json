@@ -1,0 +1,21 @@
+{
+ "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-reading-teacher",
+ "package_name": "ovos-skill-reading-teacher",
+ "pip_spec": "ovos-skill-reading-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Leesleraar",
+ "description": "Een geduldige leesleraar met je stem: klankspelletjes zonder scherm – rijmen, lettergrepen, klanken, samenvoegen, verhalen – en met een scherm letters, woorden en zinnen hardop lezen, dictee en spellingregels. Bèta: de woordenlijsten moeten nog nagekeken worden.",
+ "examples": [
+  "Zullen we klankspelletjes doen",
+  "Zullen we rijmen",
+  "Leer me de letters",
+  "Laten we woorden lezen",
+  "Lees me een verhaal en vraag me iets",
+  "Wat rijmt op huis?",
+  "Hoe schrijf je maan?"
+ ],
+ "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
+}

@@ -143,6 +143,12 @@ def split(word, vowels, units):
     return [p for p in parts if p]
 
 
+def plain(value):
+    """A value as YAML keeps it: "on" and "no" quoted, or they come back as true and false."""
+    text = str(value)
+    return text if yaml.safe_load(text) == text else f'"{text}"'
+
+
 def main(lang):
     path = join(ROOT, "locale", lang, "reading.yaml")
     with open(path, encoding="utf-8") as f:
@@ -205,7 +211,7 @@ def main(lang):
     for ln in rest[0].splitlines():
         m = re.match(r"  (\S[^:]*):", ln)
         if m and m.group(1) in words:
-            inner = ", ".join(f"{k}: {v}" for k, v in words[m.group(1)].items())
+            inner = ", ".join(f"{k}: {plain(v)}" for k, v in words[m.group(1)].items())
             ln = f"  {m.group(1)}: {{{inner}}}"
         lines.append(ln)
     with open(path, "w", encoding="utf-8") as f:
