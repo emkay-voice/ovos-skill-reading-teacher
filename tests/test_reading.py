@@ -14,7 +14,7 @@ from ovos_skill_reading_teacher.engines import all_engines
 
 ROOT = dirname(dirname(__file__))
 LOCALE, CURRICULUM = join(ROOT, "locale"), join(ROOT, "curriculum")
-LANGS = ["da-DK", "en-US", "sv-SE", "nb-NO", "de-DE", "nl-NL", "fr-FR", "es-ES", "ca-ES", "gl-ES", "eu-ES"]
+LANGS = ["da-DK", "en-US", "sv-SE", "nb-NO", "de-DE", "nl-NL", "fr-FR", "es-ES", "ca-ES", "gl-ES", "eu-ES", "it-IT"]
 
 
 def engines(lang):

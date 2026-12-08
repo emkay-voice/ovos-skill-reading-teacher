@@ -1,0 +1,266 @@
+# Il maestro di lettura in italiano – liste nostre (Apache-2.0).
+#
+# Beta, da rivedere: i suoni ("say") vanno ascoltati con la voce, e un
+# insegnante dovrebbe rivedere le rime, le sillabe e i suoni. Il significato dei
+# campi è in language.py.
+reviewed: false
+
+vowels: a e i o u à è é ì ò ù
+
+letter_order: a e i o u l m n r s t p d f v c g b z q h
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: ape}
+  b: {name: bi, example: barca}
+  c: {name: ci, example: casa}
+  d: {name: di, example: dado}
+  e: {name: e, example: elefante}
+  f: {name: effe, example: fiore}
+  g: {name: gi, example: gatto}
+  h: {name: acca, example: hotel}
+  i: {name: i, example: isola}
+  l: {name: elle, example: luna}
+  m: {name: emme, example: mela}
+  n: {name: enne, example: nave}
+  o: {name: o, example: orso}
+  p: {name: pi, example: pane}
+  q: {name: cu, example: quadro}
+  r: {name: erre, example: rana}
+  s: {name: esse, example: sole}
+  t: {name: ti, example: topo}
+  u: {name: u, example: uva}
+  v: {name: vu, example: vaso}
+  z: {name: zeta, example: zebra}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: sole}
+  m: {say: mmm, ipa: mːː, example: mela}
+  n: {say: nnn, ipa: nːː, example: nave}
+  l: {say: lll, ipa: lːː, example: luna}
+  f: {say: fff, ipa: fːː, example: fiore}
+  v: {say: vvv, ipa: vːː, example: vaso}
+  r: {say: rrr, ipa: rːː, example: rana}
+  sc: {say: sc, ipa: ʃːː, name: sc, example: sciarpa}
+  gn: {say: gn, ipa: ɲa, name: gn, example: gnomo}
+  gl: {say: gl, ipa: ʎa, name: gl}
+  z: {say: z, ipa: ts, name: zeta, example: zebra}
+  k: {say: k, ipa: k, written: c, name: ci, example: casa}
+  t: {say: t, ipa: t, example: topo}
+  p: {say: p, ipa: p, example: pane}
+  b: {say: b, ipa: bə, example: barca}
+  d: {say: d, ipa: də, example: dado}
+  g: {say: g, ipa: ɡə, example: gatto}
+  a: {say: a, ipa: a, example: ape}
+  e: {say: e, ipa: e, example: elefante}
+  i: {say: i, ipa: i, example: isola}
+  o: {say: o, ipa: o, example: orso}
+  u: {say: u, ipa: u, example: uva}
+
+words:
+  # rime
+  gatto: {rhyme: atto, syllables: gat-to}
+  piatto: {rhyme: atto, syllables: piat-to}
+  matto: {rhyme: atto, syllables: mat-to}
+  re: {rhyme: e, sounds: r e}
+  tre: {rhyme: e, sounds: t r e}
+  tè: {rhyme: e}
+  su: {rhyme: u, sounds: s u}
+  blu: {rhyme: u, sounds: b l u}
+  giù: {rhyme: u}
+  mela: {rhyme: ela, sounds: m e l a, syllables: me-la}
+  tela: {rhyme: ela, sounds: t e l a, syllables: te-la}
+  vela: {rhyme: ela, sounds: v e l a, syllables: ve-la}
+  luna: {rhyme: una, sounds: l u n a, syllables: lu-na}
+  duna: {rhyme: una, sounds: d u n a, syllables: du-na}
+  fortuna: {rhyme: una, syllables: for-tu-na}
+  nave: {rhyme: ave, sounds: n a v e, syllables: na-ve}
+  chiave: {rhyme: ave, syllables: chia-ve}
+  ave: {rhyme: ave, sounds: a v e, syllables: a-ve}
+  topo: {rhyme: opo, sounds: t o p o, syllables: to-po}
+  dopo: {rhyme: opo, sounds: d o p o, syllables: do-po}
+  pane: {rhyme: ane, sounds: p a n e, syllables: pa-ne}
+  cane: {rhyme: ane, sounds: k a n e, syllables: ca-ne}
+  rane: {rhyme: ane, sounds: r a n e, syllables: ra-ne}
+  rosa: {rhyme: osa, sounds: r o s a, syllables: ro-sa}
+  cosa: {rhyme: osa, sounds: k o s a, syllables: co-sa}
+  sposa: {rhyme: osa, sounds: s p o s a, syllables: spo-sa}
+  mare: {rhyme: are, sounds: m a r e, syllables: ma-re}
+  fare: {rhyme: are, sounds: f a r e, syllables: fa-re}
+  dare: {rhyme: are, sounds: d a r e, syllables: da-re}
+  naso: {rhyme: aso, sounds: n a s o, syllables: na-so}
+  vaso: {rhyme: aso, sounds: v a s o, syllables: va-so}
+  caso: {rhyme: aso, sounds: k a s o, syllables: ca-so}
+  lupo: {rhyme: upo, sounds: l u p o, syllables: lu-po}
+  cupo: {rhyme: upo, sounds: k u p o, syllables: cu-po}
+  palla: {rhyme: alla, syllables: pal-la, sounds: p a l l a}
+  stalla: {rhyme: alla, syllables: stal-la, sounds: s t a l l a}
+  farfalla: {rhyme: alla, syllables: far-fal-la}
+  pera: {rhyme: era, sounds: p e r a, syllables: pe-ra}
+  sera: {rhyme: era, sounds: s e r a, syllables: se-ra}
+  bandiera: {rhyme: era, syllables: ban-die-ra}
+  mano: {rhyme: ano, sounds: m a n o, syllables: ma-no}
+  piano: {rhyme: ano, sounds: p i a n o, syllables: pia-no}
+  nano: {rhyme: ano, sounds: n a n o, syllables: na-no}
+  fiore: {rhyme: ore, syllables: fio-re}
+  cuore: {rhyme: ore, syllables: cuo-re}
+  colore: {rhyme: ore, sounds: k o l o r e, syllables: co-lo-re}
+  letto: {rhyme: etto, syllables: let-to}
+  tetto: {rhyme: etto, syllables: tet-to}
+  # suoni (primo e ultimo suono, unire i suoni)
+  ape: {sounds: a p e, syllables: a-pe}
+  uva: {sounds: u v a, syllables: u-va}
+  dado: {sounds: d a d o, syllables: da-do}
+  lana: {sounds: l a n a, syllables: la-na, rhyme: ana}
+  nido: {sounds: n i d o, syllables: ni-do}
+  sale: {sounds: s a l e, syllables: sa-le}
+  moto: {sounds: m o t o, syllables: mo-to}
+  pasta: {sounds: p a s t a, syllables: pa-sta}
+  festa: {sounds: f e s t a, syllables: fe-sta}
+  porta: {sounds: p o r t a, syllables: por-ta}
+  tavolo: {sounds: t a v o l o, syllables: ta-vo-lo}
+  # sillabe
+  casa: {syllables: ca-sa}
+  tigre: {syllables: ti-gre, sounds: t i g r e}
+  balena: {syllables: ba-le-na, sounds: b a l e n a}
+  banana: {syllables: ba-na-na, rhyme: ana, sounds: b a n a n a}
+  coniglio: {syllables: co-ni-glio}
+  giraffa: {syllables: gi-raf-fa}
+  elefante: {syllables: e-le-fan-te}
+  coccodrillo: {syllables: coc-co-dril-lo}
+  dinosauro: {syllables: di-no-sau-ro}
+  coccinella: {syllables: coc-ci-nel-la}
+  telefono: {syllables: te-le-fo-no}
+  pomodoro: {syllables: po-mo-do-ro}
+  pipistrello: {syllables: pi-pi-strel-lo}
+  ippopotamo: {syllables: ip-po-po-ta-mo}
+  elicottero: {syllables: e-li-cot-te-ro}
+
+common_words:
+  1: [il, la, lo, i, le, un, una, e, è, di, a, in, con, che, io, tu, lui, lei, mi, ti]
+  2: [sono, ha, mamma, papà, qui, là, molto, più, ma, anche, grande, piccolo, vede, va, fa, dice, tutto, due, tre,
+      questo, questa, quando, dove, perché, bene, oggi, casa, mio, tuo, suo]
+  3: [sempre, mai, qualcosa, qualcuno, insieme, dopo, prima, tra, sopra, sotto, notte, domani, scuola, amico, acqua,
+      voglio, posso, aveva, era, fatto, detto, cose, altro, altra, adesso, meglio, gente, mentre, ogni, ancora]
+
+spelling_rules:
+  - id: double
+    step: 1
+    explain: Tante parole hanno le doppie – si sentono più forti – gatto, palla, mamma.
+    words: {gatto: gato, palla: pala, mamma: mama, letto: leto, tetto: teto, nonno: nono}
+  - id: ch_gh
+    step: 1
+    explain: Davanti a e e i, il suono duro si scrive ch e gh – chiave, fichi, funghi.
+    words: {chiave: ciave, chiesa: ciesa, fichi: fici, funghi: fungi, laghi: lagi, banche: bance}
+  - id: gn_gl
+    step: 2
+    explain: Gn e gl sono suoni speciali – dopo gn non serve la i – bagno, ragno, figlio.
+    words: {bagno: bagnio, ragno: ragnio, sogno: sognio, figlio: filio, aglio: alio, foglia: folia}
+  - id: sc
+    step: 2
+    explain: Il suono sc davanti a e e i si scrive sc – pesce, scena, piscina.
+    words: {pesce: pese, scena: sena, uscita: usita, scienza: scenza, piscina: pisina, conoscere: conosere}
+  - id: h_avere
+    step: 3
+    explain: Il verbo avere vuole la h – io ho, tu hai, lui ha, loro hanno.
+    words: {ho: o, hai: ai, ha: a, hanno: anno}
+
+sentences:
+  1: [Vedo un gatto., La mamma ha un cappello., Papà corre veloce., Il cane è grande., Siamo seduti sul tappeto., Il maiale è nel fango.,
+      Il sole scalda., Vedo un pesce., La mamma ha una tazza., Vediamo una volpe., Papà ha una macchina., Ho una matita.]
+  2: [Il gatto dorme al sole., Siamo andati al parco con papà., Il cane corre dietro alla palla., Mi piace il gelato alla fragola.,
+      Il pesce nuota nello stagno., C'è un topo nella casa., Lei ha una bici rossa., Giochiamo nella sabbia.,
+      Il gufo è sull'albero., Pranziamo in giardino., Il mio gatto si chiama Micio., Sofia gioca con il suo orsetto.]
+  3: [La bambina è andata a scuola in bici., D'inverno cade la neve e facciamo un pupazzo di neve.,
+      Il cavallo corre veloce nel prato verde., Domani viene a trovarmi il mio migliore amico., I gufi vedono bene al buio.,
+      L'elefante ha una proboscide lunga., A colazione abbiamo mangiato le frittelle., L'orsetto dorme nel letto.,
+      Quando piove mettiamo gli stivali., Il nonno ci legge una fiaba ogni sera., D'estate facciamo il bagno nel mare.,
+      Il cane nasconde l'osso in giardino.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Il gatto Micio
+    text: [Micio è un gattino., È bianco e nero., Micio vive con Ida., Di giorno dorme al sole.]
+    questions:
+      - {ask: "Come si chiama il gatto?", answer: Micio, others: [Ida, Fufi], from: 0}
+      - {ask: "Con chi vive Micio?", answer: Ida, others: [mamma, Sam], from: 2}
+      - {ask: "Dove dorme Micio di giorno?", answer: sole, others: [letto, giardino], from: 3}
+  - id: beach
+    step: 1
+    title: Una giornata al mare
+    text: [Sam e papà vanno al mare., Sam fa un castello nella sabbia., Papà nuota nel mare., Dopo mangiano le mele.]
+    questions:
+      - {ask: "Chi va al mare con Sam?", answer: papà, others: [mamma, Ida], from: 0}
+      - {ask: "Cosa fa Sam nella sabbia?", answer: castello, others: [casa, macchina], from: 1}
+      - {ask: "Cosa mangiano dopo?", answer: mele, others: [torta, pane], from: 3}
+  - id: kite
+    step: 2
+    title: L'aquilone rosso
+    text: [Sofia ha un aquilone rosso., Un giorno c'è tanto vento., L'aquilone vola altissimo sopra gli alberi.,
+           Poi il filo si rompe e l'aquilone cade in uno stagno., Un'anatra nuota fino a lui e lo guarda.]
+    questions:
+      - {ask: "Di che colore è l'aquilone?", answer: rosso, others: [blu, verde], from: 0}
+      - {ask: "Che tempo fa quel giorno?", answer: vento, others: [pioggia, caldo], from: 1}
+      - {ask: "Dove cade l'aquilone?", answer: stagno, others: [prato, tetto], from: 3}
+      - {ask: "Chi guarda l'aquilone?", answer: anatra, others: [cane, pesce], from: 4}
+  - id: bear
+    step: 2
+    title: Orsetto non riesce a dormire
+    text: [Orsetto non riusciva a dormire., Ha contato le stelle nel cielo., Ha contato fino a dieci ma era ancora sveglio.,
+           Allora è arrivata Mamma Orsa e gli ha cantato una canzone., Poco prima della fine della canzone Orsetto dormiva già.]
+    questions:
+      - {ask: "Cosa ha contato Orsetto?", answer: stelle, others: [pecore, uccelli], from: 1}
+      - {ask: "Fino a quanto ha contato?", answer: dieci, others: [cinque, cento], from: 2}
+      - {ask: "Chi gli ha cantato una canzone?", answer: Mamma, others: [Papà, Gufo], from: 3}
+  # passo 3: fiabe di Andersen e dei fratelli Grimm, raccontate in breve con
+  # parole nostre (gli originali sono liberi – le fiabe intere le raccontano
+  # gli skill di Andersen e Grimm)
+  - id: ugly_duckling
+    step: 3
+    title: Il brutto anatroccolo
+    text: [Un'anatra cova le sue uova vicino al lago., Dall'uovo più grande esce un anatroccolo grande e grigio.,
+           Gli altri anatroccoli lo prendono in giro e dicono che è brutto., L'anatroccolo grigio scappa e passa tutto l'inverno da solo.,
+           Quando arriva la primavera si vede nell'acqua., È diventato un bellissimo cigno bianco.]
+    questions:
+      - {ask: "Di che colore è l'anatroccolo quando esce dall'uovo?", answer: grigio, others: [bianco, giallo], from: 1}
+      - {ask: "Quando è solo l'anatroccolo?", answer: inverno, others: [estate, notte], from: 3}
+      - {ask: "Che cosa è diventato l'anatroccolo?", answer: cigno, others: [anatra, oca], from: 5}
+  - id: princess
+    step: 3
+    title: La principessa sul pisello
+    text: [Un principe vuole sposare una vera principessa., Una sera di pioggia una ragazza bagnata bussa alla porta del castello.,
+           Dice di essere una vera principessa., La regina mette un pisello sotto venti materassi.,
+           Al mattino la ragazza dice di aver dormito male su qualcosa di duro., Allora tutti sanno che è una vera principessa.]
+    questions:
+      - {ask: "Cosa mette la regina sotto i materassi?", answer: pisello, others: [sasso, libro], from: 3}
+      - {ask: "Che tempo fa quando arriva la ragazza?", answer: pioggia, others: [sole, neve], from: 1}
+      - {ask: "Quanti materassi ci sono?", answer: venti, others: [dieci, cinque], from: 3}
+  - id: emperor
+    step: 3
+    title: I vestiti nuovi dell'imperatore
+    text: [Due imbroglioni dicono di saper tessere una stoffa specialissima., Solo le persone intelligenti la possono vedere dicono.,
+           L'imperatore non vede niente ma sta zitto., Passeggia per la città con i suoi vestiti nuovi.,
+           Un bambino piccolo grida che l'imperatore è nudo., Allora tutta la città ride.]
+    questions:
+      - {ask: "Chi grida che l'imperatore è nudo?", answer: bambino, others: [soldato, regina], from: 4}
+      - {ask: "Cosa dicono di saper tessere gli imbroglioni?", answer: stoffa, others: [tappeto, cappello], from: 0}
+      - {ask: "Cosa fa tutta la città alla fine?", answer: ride, others: [piange, canta], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Cappuccetto Rosso
+    text: [Cappuccetto Rosso va a trovare la nonna nel bosco., Ha un cestino con una torta e del succo., Per strada incontra un lupo.,
+           Il lupo corre a casa della nonna e si mette nel suo letto.,
+           Cappuccetto Rosso trova che la nonna ha orecchie e denti molto grandi., Un cacciatore passa di lì e le salva tutte e due.]
+    questions:
+      - {ask: "Da chi va Cappuccetto Rosso?", answer: nonna, others: [zia, amica], from: 0}
+      - {ask: "Chi incontra nel bosco?", answer: lupo, others: [orso, volpe], from: 2}
+      - {ask: "Chi le salva alla fine?", answer: cacciatore, others: [fornaio, re], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hänsel e Gretel
+    text: [Hänsel e Gretel si perdono nel grande bosco., Trovano una casa fatta di torta e caramelle., Nella casa vive una strega cattiva.,
+           La strega chiude Hänsel in una gabbia., Gretel inganna la strega e libera suo fratello., Insieme ritrovano la strada di casa dal loro papà.]
+    questions:
+      - {ask: "Di cosa è fatta la casa?", answer: torta, others: [pietra, legno], from: 1}
+      - {ask: "Chi vive nella casa?", answer: strega, others: [orco, principe], from: 2}
+      - {ask: "Chi libera Hänsel dalla gabbia?", answer: Gretel, others: [papà, la strega], from: 4}

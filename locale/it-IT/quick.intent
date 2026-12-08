@@ -1,0 +1,5 @@
+dammi {count} (rime|domande sulle rime|domande sulle sillabe|domande sui suoni|domande sulla fusione|domande di lettura)
+{count} (domande veloci sulle rime|domande veloci sulle sillabe|domande veloci sui suoni)
+(gioco veloce di rime|gioco veloce dei suoni|esercizio veloce di lettura)
+dammi {count} (lettere|parole da leggere|parole del dettato|parole da scrivere)
+dammi {count} (parole frequenti|parole di ortografia)
