@@ -1,0 +1,79 @@
+# Adding a language
+
+The reading teacher's games know no language. A language is two things in
+`locale/<lang>/` (for example `sv-SE`):
+
+1. **`reading.yaml`** – the letters, the sounds and the words.
+2. **The dialogs** – what Emkay says (`.dialog`, `.voc`, `.intent`), as in
+   any OpenVoiceOS skill. They are translated in OVOS Localize like any
+   other skill's.
+
+The dialogs can be translated by anyone. `reading.yaml` can't: sounds,
+rhymes, syllables and spelling rules are the language itself, and a
+machine gets them wrong. **It needs someone who speaks the language and
+knows how children learn to read in it.** Until that person has looked it
+over it says `reviewed: false`, and the language is beta.
+
+## reading.yaml, part by part
+
+Copy `locale/en-US/reading.yaml` or `locale/da-DK/reading.yaml` and change
+everything. Each part makes some of the games work; a part left out just
+leaves those games out.
+
+| Part | What | Games |
+|---|---|---|
+| `vowels` | the vowel letters | rhymes and syllables of words not on the list |
+| `silent_final_e` | `true` if a final e is often silent (English) | the same |
+| `letter_order`, `letters` | the order letters are taught in; each letter's name and a word that starts with it | letters, spelling out loud, "which letter comes after" |
+| `look_alike` | letters that are mixed up (`bd`, `pq`) | letters |
+| `sounds` | each sound: how it is said on its own (`say`), how it is written, a word it starts | first and last sound, blending, reading words |
+| `words` | words with their rhyme, syllables and sounds | rhymes, syllables, sounds, blending, reading words, dictation |
+| `common_words` | the most common words, in steps | common words |
+| `spelling_rules` | each rule: a step, an explanation, words with their typical misspelling | spelling rules |
+| `sentences` | sentences to read aloud, in steps | reading sentences |
+| `stories` | short stories, each with questions, the answer, the other choices and the sentence it is in | listening, comprehension |
+
+What to look out for:
+
+- **Sounds said on their own.** `say` is what the voice reads aloud for a
+  sound – listen to it with the language's voice. Many voices say a
+  letter's name for a single consonant ("tee" for t); try spellings until
+  it sounds right.
+- **Rhymes.** Words with the same `rhyme` rhyme. Group by how they sound,
+  not how they are written (English *bear* and *chair*).
+- **Sounds of a word.** `sounds: s o l` – one entry per sound, not per
+  letter (*ship* is `sh i p`). Only words whose sounds, written, give the
+  word are used for blending and reading.
+- **Commands.** No word, sentence or answer may be one of the commands
+  a child says in a lesson ("stop", "yes", "next" – teacher-core's `.voc`
+  files): it would end the lesson. The tests check it.
+- **Our own lists.** Write the lists yourself. A frequency list or a
+  pronunciation dictionary from elsewhere is usually CC BY or CC BY-SA and
+  can't go in this code – it goes in a data package (below).
+
+## Try it
+
+```
+python tools/transcript.py sv-SE > sv.md
+```
+
+plays every game at every level as text. Read it through: is this what a
+teacher would say, and are the answers right? Then run the tests with the
+language added to `LANGS` in `tests/test_reading.py`:
+
+```
+pytest tests
+```
+
+When someone who speaks the language has gone through it, set
+`reviewed: true`.
+
+## A data package
+
+A bigger word list, frequency list or more stories under their own licence
+go in a separate package (see ovos-teacher-core's
+[DATA.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/DATA.md)),
+registered as `reading-<lang>` (lower case: `reading-sv-se`) with a
+`reading.yaml` in its path. Its words, common words, sentences, spelling
+rules and stories are added to the ones here; ours win where both have a
+word.

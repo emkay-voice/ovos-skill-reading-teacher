@@ -6,14 +6,15 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Reading Teacher",
- "description": "A patient reading teacher by voice: rhymes, syllables, first and last sounds and blending – the sound games before reading, no screen needed.",
+ "description": "A patient reading teacher by voice: sound games with no screen – rhymes, syllables, sounds, blending, stories – and with a screen letters, reading words and sentences aloud, dictation and spelling rules.",
  "examples": [
   "Let's play sound games",
   "Let's rhyme",
-  "Let's clap syllables",
+  "Teach me the letters",
+  "Let's read words",
+  "Read me a story and ask me",
   "What rhymes with cat?",
-  "How many syllables are in elephant?",
-  "It's Sofie's turn"
+  "How do you spell duck?"
  ],
  "tags": [
   "emkay",

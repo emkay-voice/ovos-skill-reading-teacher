@@ -67,6 +67,23 @@ class SpellingRule:
 
 
 @dataclass(frozen=True)
+class Question:
+    ask: str                  # the question, in the language
+    answer: str
+    others: Tuple[str, ...]   # the other answers to choose between
+    source: int = 0           # the sentence the answer is in
+
+
+@dataclass(frozen=True)
+class Story:
+    id: str
+    step: int
+    title: str
+    text: Tuple[str, ...]     # its sentences
+    questions: Tuple[Question, ...] = ()
+
+
+@dataclass(frozen=True)
 class Word:
     text: str
     rhyme: Optional[str] = None
@@ -126,6 +143,13 @@ class Bank:
             SpellingRule(str(r["id"]), int(r.get("step", 1)), str(r.get("explain", "")),
                          tuple((str(k), str(v)) for k, v in (r.get("words") or {}).items()))
             for r in data.get("spelling_rules") or []]
+        self.stories: List[Story] = [
+            Story(str(st["id"]), int(st.get("step", 1)), str(st.get("title", "")),
+                  tuple(str(x) for x in st.get("text") or []),
+                  tuple(Question(str(q["ask"]), str(q["answer"]), tuple(str(o) for o in q.get("others") or []),
+                                 int(q.get("from", 0)))
+                        for q in st.get("questions") or []))
+            for st in data.get("stories") or []]
         self.credits: List[str] = list(data.get("credits") or [])
         self._by_text = {norm(w.text): w for w in self.words}
 
@@ -264,7 +288,7 @@ def _package(lang: str) -> Optional[dict]:
 
 def merge(ours: dict, extra: Optional[dict]) -> dict:
     """Our data with a data package's added: its words beside ours (ours win),
-    its common words, sentences and spelling rules after ours."""
+    its common words, sentences, spelling rules and stories after ours."""
     if not extra:
         return ours
     out = dict(ours)
@@ -280,6 +304,7 @@ def merge(ours: dict, extra: Optional[dict]) -> dict:
         sentences[int(k)] += [x for x in v if x not in sentences[int(k)]]
     out["sentences"] = sentences
     out["spelling_rules"] = list(ours.get("spelling_rules") or []) + list(extra.get("spelling_rules") or [])
+    out["stories"] = list(ours.get("stories") or []) + list(extra.get("stories") or [])
     out["credits"] = extra.get("credits", [])
     return out
 

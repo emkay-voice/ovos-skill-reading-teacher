@@ -1,0 +1,7 @@
+# Short stories the child reads on the screen, then a question.
+- id: short
+  grade: g1
+  params: {step: 1}
+- id: longer
+  grade: g2
+  params: {step: 2}

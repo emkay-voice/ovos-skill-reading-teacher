@@ -216,3 +216,42 @@ sentences:
       Hesten løb hurtigt over den grønne mark., Min bedste ven kommer på besøg i morgen.,
       Ugler kan se godt i mørket., Elefanten har en lang snabel., Vi spiste pandekager til morgenmad.,
       Bamsen ligger i sengen og sover.]
+
+# korte historier med spørgsmål – vores egne. from: den sætning (fra 0),
+# svaret står i; others: de andre svar, man kan vælge imellem
+stories:
+  - id: mis
+    step: 1
+    title: Katten Mis
+    text: [Mis er en lille kat., Hun er sort og hvid., Mis bor hos Ida., Om dagen sover hun i solen.]
+    questions:
+      - {ask: "Hvad hedder katten?", answer: Mis, others: [Ida, Sol], from: 0}
+      - {ask: "Hvem bor Mis hos?", answer: Ida, others: [Mor, Emil], from: 2}
+      - {ask: "Hvor sover Mis om dagen?", answer: solen, others: [sengen, haven], from: 3}
+  - id: stranden
+    step: 1
+    title: Turen til stranden
+    text: [Emil og far tager til stranden., Emil bygger et slot i sandet., Far bader i vandet., Bagefter spiser de æbler.]
+    questions:
+      - {ask: "Hvem tager med Emil til stranden?", answer: far, others: [mor, Ida], from: 0}
+      - {ask: "Hvad bygger Emil?", answer: slot, others: [hus, bil], from: 1}
+      - {ask: "Hvad spiser de bagefter?", answer: æbler, others: [kage, brød], from: 3}
+  - id: dragen
+    step: 2
+    title: Den røde drage
+    text: [Sofie har en rød drage., En dag blæser det meget., Dragen flyver højt op over træerne.,
+           Pludselig går snoren i stykker og dragen lander i en sø., En and svømmer hen og kigger på den.]
+    questions:
+      - {ask: "Hvilken farve har dragen?", answer: rød, others: [blå, grøn], from: 0}
+      - {ask: "Hvordan er vejret den dag?", answer: blæsende, others: [regnfuldt, varmt], from: 1}
+      - {ask: "Hvor lander dragen?", answer: sø, others: [mark, tag], from: 3}
+      - {ask: "Hvem kigger på dragen?", answer: and, others: [hund, fisk], from: 4}
+  - id: bjoernen
+    step: 2
+    title: Bjørnen der ikke kunne sove
+    text: [Lille Bjørn kunne ikke sove., Han talte stjernerne på himlen., Han talte til ti men han var stadig vågen.,
+           Så kom mor Bjørn og sang en sang for ham., Lige før sangen sluttede sov Lille Bjørn.]
+    questions:
+      - {ask: "Hvad talte Lille Bjørn?", answer: stjerner, others: [får, fugle], from: 1}
+      - {ask: "Hvor langt talte han?", answer: ti, others: [fem, hundrede], from: 2}
+      - {ask: "Hvem sang for ham?", answer: mor, others: [far, uglen], from: 3}

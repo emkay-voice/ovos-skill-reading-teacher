@@ -64,12 +64,13 @@ def draw(board: dict):
     elif d.get("kind") == "sentence":
         out = _frame()
         words, step = d["words"], board.get("step", -1)
-        size = 64 if sum(len(w) + 1 for w in words) <= 40 else 50
+        length = sum(len(w) + 1 for w in words)
+        size = 64 if length <= 40 else 50 if length <= 110 else 36 if length <= 220 else 28
         char, space = size * 0.58, size * 0.42
         rows, row, width = [], [], 0
         for i, w in enumerate(words):                 # wrap the words onto lines
             ww = len(w) * char
-            if row and width + space + ww > W - 140:
+            if row and width + space + ww > W - 100:
                 rows.append(row)
                 row, width = [], 0
             row.append((i, w, ww))

@@ -1,0 +1,7 @@
+# Short stories read aloud by Emkay, then a question – no screen needed.
+- id: short
+  grade: p4
+  params: {step: 1}
+- id: longer
+  grade: k
+  params: {step: 2}
