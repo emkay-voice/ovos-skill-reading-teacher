@@ -1,0 +1,17 @@
+# The most common words, in the language's own steps: read them, then find
+# them among others.
+- id: first_read
+  grade: k
+  params: {mode: read, step: 1}
+- id: first_find
+  grade: k
+  params: {mode: find, step: 1, options: 3}
+- id: more_read
+  grade: g1
+  params: {mode: read, step: 2}
+- id: more_find
+  grade: g1
+  params: {mode: find, step: 2, options: 3}
+- id: hard_read
+  grade: g2
+  params: {mode: read, step: 3}

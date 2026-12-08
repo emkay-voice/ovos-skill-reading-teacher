@@ -4,7 +4,8 @@ reads them.
 A letter fills the screen. A word is written with a little room between its
 sounds (``parts``: "sh", "i", "p"), and while the teacher sounds it out the
 sounds light up one at a time; when the word is said whole, it is all lit.
-Under it, small, the line being said – the question in amber.
+A choice of words is written side by side, numbered, so the child can say
+which one. Under it, small, the line being said – the question in amber.
 
 Other boards are teacher-core's own.
 """
@@ -59,6 +60,18 @@ def draw(board: dict):
                 out.append(f'<rect x="{x:.0f}" y="{300 + size * 0.5:.0f}" width="{width:.0f}" height="8" '
                            f'rx="4" fill="{ACCENT}"/>')
             x += width + gap
+    elif d.get("kind") == "choices":
+        out = _frame()
+        words = d["words"]
+        size = min(130, int((W - 120) / max(1, sum(len(w) for w in words) * 0.62 + 1.2 * (len(words) - 1))))
+        slot = (W - 80) / len(words)
+        for i, word in enumerate(words):
+            x = 40 + slot * (i + 0.5)
+            out.append(f'<circle cx="{x:.0f}" cy="150" r="34" fill="{LINE}"/>'
+                       f'<text x="{x:.0f}" y="163" {FONT} font-size="36" font-weight="bold" fill="{ACCENT}" '
+                       f'text-anchor="middle">{i + 1}</text>'
+                       f'<text x="{x:.0f}" y="{300 + size * 0.36:.0f}" {FONT} font-size="{size}" font-weight="bold" '
+                       f'fill="{TEXT}" text-anchor="middle">{escape(word)}</text>')
     else:
         return None
     out.append(_caption(board))

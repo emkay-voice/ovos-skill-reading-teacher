@@ -19,17 +19,17 @@ from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 
 from . import drawing, language
-from .answers import Reading
+from .answers import WRITTEN, Reading
 from .engines import all_engines
+from .engines.letters import LETTER
 from .speech import ReadingSpeech
 
 FALLBACK = "en-US"
 #: the engine a concept's example comes from
-CONCEPT_ENGINES = {"rhyme": "rhyme", "syllable": "syllables", "vowel": None, "consonant": None}
-#: games answered in writing: typed where there is a keyboard, else spelled out loud
-WRITTEN = {"dictation"}
+CONCEPT_ENGINES = {"rhyme": "rhyme", "syllable": "syllables", "vowel": None, "consonant": None,
+                   "silent_letter": "spelling"}
 #: the game offered after an answer in the pipeline
-QA_GAMES = {"rhyme": "rhyme", "syllables": "syllables"}
+QA_GAMES = {"rhyme": "rhyme", "rhyme_pair": "rhyme", "syllables": "syllables", "spell": "dictation"}
 
 
 class ReadingTeacherSkill(TeacherSkill):
@@ -129,7 +129,7 @@ class ReadingTeacherSkill(TeacherSkill):
         # from the problem itself.
         if expect_response and answer_mode is None:
             p = getattr(getattr(self, "_session", None), "last_problem", None)
-            if p is not None and p.engine in WRITTEN:
+            if p is not None and p.question in WRITTEN:
                 answer_mode = "either"
         return super().say(text, lang=lang, expect_response=expect_response, wait=wait,
                            answer_lang=answer_lang, answer_mode=answer_mode, meta=meta)
@@ -152,25 +152,46 @@ class ReadingTeacherSkill(TeacherSkill):
         q = rd.question(utterance or "")
         if not q:
             return None
-        word, r = q["word"], self._teacher().renderer
-        if q["kind"] == "rhyme":
+        word, r, b = q["word"], self._teacher().renderer, rd.bank
+        kind, conf, offer = q["kind"], 0.9, True
+        if kind == "rhyme":
             rhymes, sure = rd.rhymes_for(word)
             if not rhymes:
                 return None
             answer, conf = r.line("qa_rhymes", {"word": word, "rhymes": rhymes}), 0.9 if sure else 0.7
-        elif q["kind"] == "syllables":
-            w = rd.bank.word(word)
-            if w and w.syllables:
-                answer, conf = r.line("qa_syllables", {"word": word, "count": len(w.syllables),
-                                                       "parts": list(w.syllables)}), 0.9
+        elif kind == "rhyme_pair":
+            other = q["other"]
+            if b.alike(word, other):
+                answer = r.line("qa_rhyme_pair_yes", {"word": word, "other": other})
             else:
-                answer, conf = r.line("qa_syllables_guess", {"word": word,
-                                                             "count": rd.bank.guess_syllables(word)}), 0.6
+                rhymes, _ = rd.rhymes_for(word, 1)
+                answer = r.line("qa_rhyme_pair_no", {"word": word, "other": other, "example": rhymes[0]}) \
+                    if rhymes else r.line("qa_rhyme_pair_no_plain", {"word": word, "other": other})
+            conf = 0.9 if b.word(word) and b.word(other) else 0.7
+        elif kind == "syllables":
+            w = b.word(word)
+            if w and w.syllables:
+                answer = r.line("qa_syllables", {"word": word, "count": len(w.syllables), "parts": list(w.syllables)})
+            else:
+                answer, conf = r.line("qa_syllables_guess", {"word": word, "count": b.guess_syllables(word)}), 0.6
+        elif kind == "letter_count":
+            letters = [c for c in language.norm(word) if c.isalpha()]
+            answer, offer = r.line("qa_letter_count", {"word": word, "count": len(letters), "spelled": letters}), False
+        elif kind in ("letter_after", "letter_before"):
+            alphabet = list(b.letters)
+            letter = b.letter_heard(word, alphabet)
+            i = alphabet.index(letter) if letter else -1
+            j = i + (1 if kind == "letter_after" else -1)
+            if i < 0 or not 0 <= j < len(alphabet):
+                return None
+            answer, offer = r.line(f"qa_{kind}", {"letter": LETTER + letter, "next": LETTER + alphabet[j]}), False
         else:
             # TODO: teacher-core's shared spelling helper, when it comes
-            return {"answer": r.line("qa_spell", {"word": word, "spelled": list(language.norm(word))}), "conf": 0.9}
-        return {"answer": answer, "conf": conf, "offer": f"qa_offer_{q['kind']}",
-                "offer_data": {"word": word}, "engine": QA_GAMES[q["kind"]]}
+            answer = r.line("qa_spell", {"word": word, "spelled": list(language.norm(word))})
+        if not offer:
+            return {"answer": answer, "conf": conf}
+        return {"answer": answer, "conf": conf, "offer": f"qa_offer_{kind.split('_')[0]}",
+                "offer_data": {"word": word}, "engine": QA_GAMES[kind]}
 
     def after_answer(self, data):
         # "ja" to "skal vi lege rimeleg?": a lesson in that game

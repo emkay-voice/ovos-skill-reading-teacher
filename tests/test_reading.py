@@ -27,7 +27,8 @@ def by_id(lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-@pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "letters", "read_word", "dictation"])
+@pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "letters", "read_word", "dictation",
+                                 "common_words", "spelling"])
 def test_engine(lang, eid):
     assert check_engine(by_id(lang)[eid], seeds=300) == []
 
@@ -59,6 +60,11 @@ def test_the_words_hold_together(lang):
     # a word that is also a command ("stop", "ja") would end the lesson
     commands = {p for phrases in AnswerReader(lang, None, [LOCALE]).vocab.values() for p in phrases}
     assert not commands & {w.text for w in b.words}
+    assert not commands & {w for ws in b.common_words.values() for w in ws}
+    assert not commands & {x for r in b.spelling_rules for pair in r.words for x in pair}
+    for r in b.spelling_rules:
+        assert r.explain and len(r.words) >= 4
+        assert all(right != wrong for right, wrong in r.words)
 
 
 def test_engines_know_no_language():
@@ -164,9 +170,18 @@ def test_blending_one_sound_off_is_nearly():
     ("en-US", "what rhymes with cat", "rhyme", "cat"),
     ("en-US", "how many syllables are in hippopotamus", "syllables", "hippopotamus"),
     ("en-US", "how do you spell the word rhythm", "spell", "rhythm"),
+    ("da-DK", "hvor mange bogstaver er der i elefant", "letter_count", "elefant"),
+    ("da-DK", "hvilket bogstav kommer efter m", "letter_after", "m"),
+    ("en-US", "what letter comes before d", "letter_before", "d"),
 ])
 def test_questions_are_recognised(lang, said, kind, word):
     assert Reading(LOCALE, lang).question(said) == {"kind": kind, "word": word}
+
+
+def test_two_words_in_one_question():
+    assert Reading(LOCALE, "da-DK").question("rimer kat og hat") == {"kind": "rhyme_pair", "word": "kat", "other": "hat"}
+    assert Reading(LOCALE, "en-US").question("does cat rhyme with hat") == {"kind": "rhyme_pair", "word": "cat",
+                                                                          "other": "hat"}
 
 
 def test_other_questions_are_left_alone():
@@ -236,3 +251,34 @@ def test_the_board_draws_letters_and_words():
     svg = drawing.draw({"drawing": {"kind": "word", "parts": ["s", "o", "l"]}, "step": 1, "current": "o"})
     assert svg.count("<rect") == 2 + 2        # the frame, and two sounds lit
     assert drawing.draw({"title": "x"}) is None
+
+
+# ---- common words and spelling rules -----------------------------------------
+
+def test_common_words_are_found_by_place_only():
+    rd = Reading(LOCALE, "da-DK")
+    p = problem("da-DK", "common_words", "first_find")
+    assert rd.answer("den " + ["første", "anden", "tredje"][p.data["place"] - 1], p) == p.answer
+    assert rd.answer(p.answer, p) is None              # saying the word back tells nothing
+
+
+def test_spelling_by_place_or_spelled_out():
+    rd = Reading(LOCALE, "da-DK")
+    e = by_id("da-DK")["spelling"]
+    p = e.generate("first_choose", 2)
+    i = p.choices.index(p.answer)
+    assert rd.answer(["den første", "den anden"][i], p) == p.answer
+    assert rd.answer(" ".join(rd.bank.letters[c] for c in p.answer), p) == p.answer
+    wrong = [c for c in p.choices if c != p.answer][0]
+    assert e.check(p, wrong).mistake == "spelling_rule"
+    assert p.data["rule"]                              # the rule, said in the language
+
+
+def test_a_data_package_adds_words():
+    ours = {"words": {"sol": {"rhyme": "ol"}}, "common_words": {1: ["og"]}}
+    extra = {"words": {"sol": {"rhyme": "x"}, "stol": {"rhyme": "ol"}}, "common_words": {1: ["og", "i"], 4: ["dog"]},
+             "credits": ["Words from somewhere (CC BY)"]}
+    merged = language.merge(ours, extra)
+    assert merged["words"]["sol"] == {"rhyme": "ol"} and "stol" in merged["words"]     # ours win
+    assert merged["common_words"] == {1: ["og", "i"], 4: ["dog"]}
+    assert language.Bank(merged).credits == ["Words from somewhere (CC BY)"]
