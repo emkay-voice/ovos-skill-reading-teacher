@@ -1,8 +1,8 @@
 # Our own reading of what pre-school, the year before school and grade 1 work
 # on with sounds (phonological awareness) – in Denmark, England and the US
 # alike: rhymes and syllables first, then the first and last sound, then
-# blending; then the letters, reading words and writing them, the most common words
-# and the spelling rules.
+# blending; then the letters, reading words and writing them, the most common words,
+# the spelling rules and sentences.
 p3:
 - {goal: rhymes_and_songs, kind: oral, activity: activity_rhymes_and_songs}
 p4:
@@ -50,6 +50,8 @@ g1:
   practise: [common_words/more_read, common_words/more_find]
 - goal: spelling_first_rules
   practise: [spelling/first_choose]
+- goal: read_short_sentences
+  practise: [read_sentence/short]
 g2:
 - goal: syllables_very_long
   practise: [syllables/long_words]
@@ -61,11 +63,15 @@ g2:
   practise: [common_words/hard_read]
 - goal: spelling_more_rules
   practise: [spelling/first_write, spelling/more_choose]
+- goal: read_sentences
+  practise: [read_sentence/longer]
 g3:
 - goal: write_any_words
   practise: [dictation/not_as_they_sound]
 - goal: spelling_rules_together
   practise: [spelling/more_write]
+- goal: read_long_sentences
+  practise: [read_sentence/long]
 g4:
 - goal: spelling_all_rules
   practise: [spelling/all_write]

@@ -150,3 +150,16 @@ def test_more_questions_in_the_pipeline(skill, monkeypatch):
     assert skill.quick_answer("what letter comes before b")["answer"] == "Before bee comes ay."
     assert skill.quick_answer("what letter comes after b")["answer"] == "After bee comes see."
     assert skill.concept("what is a silent letter") == ("silent_letter", "spelling")
+
+
+def test_parents_get_the_whole_picture_as_a_pdf(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    skill.progress.add("ida", "k")
+    skill.answers = ["ved ikke"] * 12
+    skill.handle_lesson(Message("x", {"utterance": "lad os rime"}))
+    replies = []
+    skill.bus.on("ovos.teacher.reading.report.response", lambda m: replies.append(m))
+    skill.handle_panel_report(Message("ovos.teacher.reading.report", {"name": "Ida"}))
+    import base64
+    assert base64.b64decode(replies[-1].data["pdf"]).startswith(b"%PDF")
+    assert replies[-1].data["file"].startswith("læsning")

@@ -230,3 +230,15 @@ spelling_rules:
     step: 3
     explain: The long i sound is often written igh – night, light, high.
     words: {night: nite, light: lite, high: hi, bright: brite, fight: fite, sight: site, might: mite, tight: tite}
+
+# sentences to read aloud, in three steps – our own, made of words the child knows
+sentences:
+  1: [I see a cat., Mum has a hat., Dad can run., The dog is big., We sit on a mat., A pig is in the mud.,
+      The sun is hot., I can see a fish.]
+  2: [The cat is asleep in the sun., We went to the park with Dad., The dog ran after the ball.,
+      I like ice cream with jam., The fish swims in the pond., There is a mouse in the house.,
+      She has a red bike., We play in the sand.]
+  3: [The girl rode her bike all the way to school., In winter the snow falls and we build a snowman.,
+      The horse ran fast across the green field., My best friend is coming to visit tomorrow.,
+      Owls can see well in the dark., The elephant has a long trunk., We had pancakes for breakfast.,
+      The teddy bear is asleep in bed.]

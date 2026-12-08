@@ -50,6 +50,8 @@ class Reading:
         if problem.kind == CHOICE:
             return self._choice(utterance, problem)
         if problem.kind == TEXT:
+            if problem.question == "read_sentence":
+                return text                                  # the whole sentence, read
             if problem.question in WRITTEN:
                 spelled = self.bank.spelled(utterance)     # spelled out loud: "kå, a, te"
                 if spelled:

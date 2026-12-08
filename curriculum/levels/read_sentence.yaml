@@ -1,0 +1,11 @@
+# Sentences to read aloud, in the language's own steps: short ones of known
+# words first.
+- id: short
+  grade: g1
+  params: {step: 1}
+- id: longer
+  grade: g2
+  params: {step: 2}
+- id: long
+  grade: g3
+  params: {step: 3}

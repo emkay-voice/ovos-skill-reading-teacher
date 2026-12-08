@@ -28,7 +28,7 @@ def by_id(lang):
 
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "letters", "read_word", "dictation",
-                                 "common_words", "spelling"])
+                                 "common_words", "spelling", "read_sentence"])
 def test_engine(lang, eid):
     assert check_engine(by_id(lang)[eid], seeds=300) == []
 
@@ -62,6 +62,10 @@ def test_the_words_hold_together(lang):
     assert not commands & {w.text for w in b.words}
     assert not commands & {w for ws in b.common_words.values() for w in ws}
     assert not commands & {x for r in b.spelling_rules for pair in r.words for x in pair}
+    reader = AnswerReader(lang, lambda u, p, l: u, [LOCALE])
+    for sentences in b.sentences.values():
+        for sentence in sentences:           # read aloud, a sentence must not sound like "stop" or "yes"
+            assert reader.command(sentence) is None, sentence
     for r in b.spelling_rules:
         assert r.explain and len(r.words) >= 4
         assert all(right != wrong for right, wrong in r.words)
@@ -282,3 +286,15 @@ def test_a_data_package_adds_words():
     assert merged["words"]["sol"] == {"rhyme": "ol"} and "stol" in merged["words"]     # ours win
     assert merged["common_words"] == {1: ["og", "i"], 4: ["dog"]}
     assert language.Bank(merged).credits == ["Words from somewhere (CC BY)"]
+
+
+def test_a_sentence_is_read_word_for_word():
+    rd = Reading(LOCALE, "da-DK")
+    e = by_id("da-DK")["read_sentence"]
+    p = e.generate("longer", 1)
+    heard = rd.answer(p.answer.lower().rstrip("."), p, e)
+    assert e.check(p, heard).right
+    words = heard.split()
+    assert e.check(p, " ".join(words[:-1])).verdict == "nearly"          # one word left out
+    assert not e.check(p, " ".join(words[:2])).right
+    assert len(p.steps) == len(p.drawing["words"]) + 1                   # word by word, then whole
