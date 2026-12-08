@@ -1,0 +1,14 @@
+# Blending sounds into words: pick it first, then say it; longer words with
+# two consonants together last.
+- id: pick_short
+  grade: k
+  params: {mode: pick, min_sounds: 2, max_sounds: 3, options: 2}
+- id: short_words
+  grade: k
+  params: {mode: word, min_sounds: 2, max_sounds: 3}
+- id: four_sounds
+  grade: g1
+  params: {mode: word, min_sounds: 4, max_sounds: 4}
+- id: longer_words
+  grade: g1
+  params: {mode: word, min_sounds: 4, max_sounds: 5}

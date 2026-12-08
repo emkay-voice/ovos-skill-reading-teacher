@@ -1,0 +1,13 @@
+# Clapping syllables, short words to long ones.
+- id: up_to_2
+  grade: p4
+  params: {min_syllables: 1, max_syllables: 2}
+- id: up_to_3
+  grade: k
+  params: {min_syllables: 1, max_syllables: 3}
+- id: three_and_four
+  grade: g1
+  params: {min_syllables: 3, max_syllables: 4}
+- id: long_words
+  grade: g2
+  params: {min_syllables: 3, max_syllables: 5}
