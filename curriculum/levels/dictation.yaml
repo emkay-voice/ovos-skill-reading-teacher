@@ -12,3 +12,9 @@
 - id: not_as_they_sound
   grade: g3
   params: {min_letters: 3, max_letters: 7, phonetic: false}
+- id: short_sentences
+  grade: g3
+  params: {sentence_step: 1}
+- id: sentences
+  grade: g3
+  params: {sentence_step: 2}

@@ -43,6 +43,14 @@ class Sounds(WordEngine):
         need(examples, params["options"], "sounds with an example word")
         return self._letter(params, rng, rng.choice(pool), examples)
 
+    def _drawing(self, word, where):
+        """The word whole; worked out, its first or last sound lit."""
+        b = self.bank
+        if not b.phonetic(word):
+            return None
+        return {"kind": "word", "parts": [b.sounds[s].written for s in word.sounds], "together": True,
+                "mark": 0 if where == "first" else -1}
+
     def _word(self, params, rng, word, words):
         b, where = self.bank, params["where"]
         sound = self._at(word, where)
@@ -59,7 +67,7 @@ class Sounds(WordEngine):
         rng.shuffle(options)
         texts = [w.text for w in options]
         p = Problem(question=f"sound_{where}_word", data={"word": word.text, "words": texts, "sound": sound},
-                    answer=right.text, kind=CHOICE, choices=texts,
+                    answer=right.text, kind=CHOICE, choices=texts, drawing=self._drawing(word, where),
                     display=f"{word.text} → ?  ({', '.join(texts)})",
                     steps=[Step(f"sound_{where}_same", {"word": word.text, "answer": right.text, "sound": sound})],
                     hints=[Step(f"hint_sound_{where}", {"word": word.text})])
@@ -79,7 +87,7 @@ class Sounds(WordEngine):
         rng.shuffle(options)
         example = self.bank.sounds[sound].example
         p = Problem(question=f"sound_{where}_letter", data={"word": word.text, "sound_options": options},
-                    answer=sound, kind=CHOICE, choices=options,
+                    answer=sound, kind=CHOICE, choices=options, drawing=self._drawing(word, where),
                     display=f"{word.text} → ?  ({' / '.join(options)})",
                     steps=[Step(f"sound_{where}_is", {"word": word.text, "sound": sound, "example": example})],
                     hints=[Step(f"hint_sound_{where}", {"word": word.text})])

@@ -255,3 +255,55 @@ stories:
       - {ask: "Hvad talte Lille Bjørn?", answer: stjerner, others: [får, fugle], from: 1}
       - {ask: "Hvor langt talte han?", answer: ti, others: [fem, hundrede], from: 2}
       - {ask: "Hvem sang for ham?", answer: mor, others: [far, uglen], from: 3}
+  # trin 3: eventyr af H.C. Andersen og brødrene Grimm, genfortalt kort med
+  # vores egne ord (originalerne er fri – de fulde eventyr fortæller
+  # Andersen- og Grimm-skillsene)
+  - id: grimme_aelling
+    step: 3
+    title: Den grimme ælling
+    text: [En and ruger på sine æg ved søen., Ud af det største æg kommer en stor grå unge.,
+           De andre ællinger driller den og siger at den er grim., Den grå ælling løber væk og er alene hele vinteren.,
+           Da foråret kommer ser den sig selv i vandet., Den er blevet en smuk hvid svane.]
+    questions:
+      - {ask: "Hvilken farve har ællingen, da den kommer ud af ægget?", answer: grå, others: [hvid, gul], from: 1}
+      - {ask: "Hvornår er ællingen alene?", answer: vinteren, others: [sommeren, natten], from: 3}
+      - {ask: "Hvad er ællingen blevet til?", answer: svane, others: [and, gås], from: 5}
+  - id: prinsessen
+    step: 3
+    title: Prinsessen på ærten
+    text: [En prins vil gifte sig med en rigtig prinsesse., En aften i regnvejr banker en våd pige på slottets dør.,
+           Hun siger at hun er en rigtig prinsesse., Dronningen lægger en ært under tyve madrasser.,
+           Om morgenen siger pigen at hun har sovet dårligt på noget hårdt., Så ved alle at hun er en rigtig prinsesse.]
+    questions:
+      - {ask: "Hvad lægger dronningen under madrasserne?", answer: ært, others: [sten, bog], from: 3}
+      - {ask: "Hvordan er vejret, da pigen kommer?", answer: regnvejr, others: [solskin, sne], from: 1}
+      - {ask: "Hvor mange madrasser er der?", answer: tyve, others: [ti, fem], from: 3}
+  - id: kejseren
+    step: 3
+    title: Kejserens nye klæder
+    text: [To snydere siger at de kan væve et helt særligt stof., Kun kloge folk kan se det siger de.,
+           Kejseren kan ikke se noget men han siger ingenting., Han går gennem byen i sine nye klæder.,
+           Et lille barn råber at kejseren ingenting har på., Så griner hele byen.]
+    questions:
+      - {ask: "Hvem råber, at kejseren ingenting har på?", answer: barn, others: [soldat, dronning], from: 4}
+      - {ask: "Hvad siger snyderne, at de kan væve?", answer: stof, others: [tæppe, hat], from: 0}
+      - {ask: "Hvad gør hele byen til sidst?", answer: griner, others: [græder, synger], from: 5}
+  - id: roedhaette
+    step: 3
+    title: Rødhætte
+    text: [Rødhætte skal besøge sin bedstemor i skoven., Hun har en kurv med kage og saft., På vejen møder hun en ulv.,
+           Ulven løber hen til bedstemors hus og lægger sig i hendes seng.,
+           Rødhætte synes at bedstemor har meget store ører og tænder., En jæger kommer forbi og redder dem begge.]
+    questions:
+      - {ask: "Hvem skal Rødhætte besøge?", answer: bedstemor, others: [moster, veninde], from: 0}
+      - {ask: "Hvem møder hun i skoven?", answer: ulv, others: [bjørn, ræv], from: 2}
+      - {ask: "Hvem redder dem til sidst?", answer: jæger, others: [bager, konge], from: 5}
+  - id: hans_og_grete
+    step: 3
+    title: Hans og Grete
+    text: [Hans og Grete går vild i den store skov., De finder et hus lavet af kage og slik., I huset bor en ond heks.,
+           Heksen spærrer Hans inde i et bur., Grete narrer heksen og får sin bror ud., Sammen finder de hjem til deres far.]
+    questions:
+      - {ask: "Hvad er huset lavet af?", answer: kage, others: [sten, træ], from: 1}
+      - {ask: "Hvem bor i huset?", answer: heks, others: [trold, prins], from: 2}
+      - {ask: "Hvem får Hans ud af buret?", answer: Grete, others: [far, heksen], from: 4}

@@ -281,3 +281,55 @@ stories:
       - {ask: "What did Little Bear count?", answer: stars, others: [sheep, birds], from: 1}
       - {ask: "How far did he count?", answer: ten, others: [five, hundred], from: 2}
       - {ask: "Who sang to him?", answer: Mother, others: [Father, Owl], from: 3}
+  # step 3: fairy tales by Hans Christian Andersen and the Brothers Grimm,
+  # retold short in our own words (the originals are public domain – the
+  # whole tales are told by the Andersen and Grimm skills)
+  - id: ugly_duckling
+    step: 3
+    title: The ugly duckling
+    text: [A duck sits on her eggs by the lake., Out of the biggest egg comes a big grey chick.,
+           The other ducklings tease it and say it is ugly., The grey duckling runs away and is alone all winter.,
+           When spring comes it sees itself in the water., It has become a beautiful white swan.]
+    questions:
+      - {ask: "What colour is the duckling when it comes out of the egg?", answer: grey, others: [white, yellow], from: 1}
+      - {ask: "When is the duckling alone?", answer: winter, others: [summer, night], from: 3}
+      - {ask: "What has the duckling become?", answer: swan, others: [duck, goose], from: 5}
+  - id: princess
+    step: 3
+    title: The princess and the pea
+    text: [A prince wants to marry a real princess., One rainy evening a wet girl knocks on the castle door.,
+           She says she is a real princess., The queen puts a pea under twenty mattresses.,
+           In the morning the girl says she slept badly on something hard., Then everyone knows she is a real princess.]
+    questions:
+      - {ask: "What does the queen put under the mattresses?", answer: pea, others: [stone, book], from: 3}
+      - {ask: "What is the weather like when the girl comes?", answer: rainy, others: [sunny, snowy], from: 1}
+      - {ask: "How many mattresses are there?", answer: twenty, others: [ten, five], from: 3}
+  - id: emperor
+    step: 3
+    title: The emperor's new clothes
+    text: [Two tricksters say they can weave a very special cloth., Only clever people can see it they say.,
+           The emperor cannot see anything but he says nothing., He walks through the town in his new clothes.,
+           A little child shouts that the emperor has nothing on., Then the whole town laughs.]
+    questions:
+      - {ask: "Who shouts that the emperor has nothing on?", answer: child, others: [soldier, queen], from: 4}
+      - {ask: "What do the tricksters say they can weave?", answer: cloth, others: [carpet, hat], from: 0}
+      - {ask: "What does the whole town do at the end?", answer: laughs, others: [cries, sings], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Little Red Riding Hood
+    text: [Little Red Riding Hood is going to visit her grandmother in the woods., She has a basket with cake and juice.,
+           On the way she meets a wolf., The wolf runs to grandmother's house and gets into her bed.,
+           Little Red Riding Hood thinks grandmother has very big ears and teeth., A hunter comes by and saves them both.]
+    questions:
+      - {ask: "Who is Little Red Riding Hood going to visit?", answer: grandmother, others: [aunt, friend], from: 0}
+      - {ask: "Who does she meet in the woods?", answer: wolf, others: [bear, fox], from: 2}
+      - {ask: "Who saves them at the end?", answer: hunter, others: [baker, king], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hansel and Gretel
+    text: [Hansel and Gretel get lost in the big forest., They find a house made of cake and sweets., A wicked witch lives in the house.,
+           The witch locks Hansel in a cage., Gretel tricks the witch and gets her brother out., Together they find their way home to their father.]
+    questions:
+      - {ask: "What is the house made of?", answer: cake, others: [stone, wood], from: 1}
+      - {ask: "Who lives in the house?", answer: witch, others: [troll, prince], from: 2}
+      - {ask: "Who gets Hansel out of the cage?", answer: Gretel, others: [father, the witch], from: 4}

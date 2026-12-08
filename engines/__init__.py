@@ -14,11 +14,12 @@ from .letters import Letters
 from .read_sentence import ReadSentence
 from .read_word import ReadWord
 from .rhyme import Rhyme
+from .segmenting import Segmenting
 from .spelling import Spelling
 from .sounds import Sounds
 from .syllables import Syllables
 
-ENGINES = (Rhyme, Syllables, Sounds, Blending, Letters, ReadWord, Dictation, CommonWords, Spelling,
+ENGINES = (Rhyme, Syllables, Sounds, Blending, Segmenting, Letters, ReadWord, Dictation, CommonWords, Spelling,
            ReadSentence, Listening, ReadingComprehension)
 
 
