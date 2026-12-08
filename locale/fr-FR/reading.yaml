@@ -1,0 +1,271 @@
+# Le maître de lecture en français – nos propres listes (Apache-2.0).
+#
+# Bêta, pas encore relu : les sons ("say") doivent être écoutés avec la voix,
+# et un enseignant doit relire les rimes, les syllabes (orales : « ba-nane »)
+# et les sons. Le sens des champs est expliqué dans language.py.
+reviewed: false
+
+vowels: a e i o u y é è ê â î ô û
+
+letter_order: a i o u e l r m s f v j n p t c d b g h k q x y w z
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: avion}
+  b: {name: bé, example: ballon}
+  c: {name: cé, example: canard}
+  d: {name: dé, example: dauphin}
+  e: {name: e, example: escargot}
+  f: {name: effe, example: fleur}
+  g: {name: gé, example: gâteau}
+  h: {name: ache, example: hibou}
+  i: {name: i, example: igloo}
+  j: {name: ji, example: jardin}
+  k: {name: ka, example: kiwi}
+  l: {name: elle, example: lune}
+  m: {name: emme, example: maman}
+  n: {name: enne, example: nuage}
+  o: {name: o, example: ours}
+  p: {name: pé, example: papa}
+  q: {name: ku, example: quatre}
+  r: {name: erre, example: renard}
+  s: {name: esse, example: soleil}
+  t: {name: té, example: tortue}
+  u: {name: u, example: usine}
+  v: {name: vé, example: vélo}
+  w: {name: double vé, example: wagon}
+  x: {name: ixe, example: xylophone}
+  y: {name: i grec, example: yaourt}
+  z: {name: zède, example: zèbre}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: soleil}
+  m: {say: mmm, ipa: mːː, example: maman}
+  n: {say: nnn, ipa: nːː, example: nuage}
+  l: {say: lll, ipa: lːː, example: lune}
+  f: {say: fff, ipa: fːː, example: fleur}
+  v: {say: vvv, ipa: vːː, example: vélo}
+  z: {say: zzz, ipa: zːː, example: zèbre}
+  r: {say: rrr, ipa: ʁːː, example: renard}
+  ch: {say: ch, ipa: ʃːː, name: ch, example: chat}
+  j: {say: j, ipa: ʒːː, example: jardin}
+  k: {say: k, ipa: k, written: c, name: c, example: canard}
+  t: {say: t, ipa: t, example: tortue}
+  p: {say: p, ipa: p, example: papa}
+  b: {say: b, ipa: bə, example: ballon}
+  d: {say: d, ipa: də, example: dauphin}
+  g: {say: g, ipa: ɡə, example: gâteau}
+  a: {say: a, ipa: a, example: avion}
+  é: {say: é, ipa: e, example: école}
+  è: {say: è, ipa: ɛ, example: escargot}
+  i: {say: i, ipa: i, example: igloo}
+  o: {say: o, ipa: o, example: orange}
+  u: {say: u, ipa: y, example: usine}
+  ou: {say: ou, ipa: u, name: ou, example: ours}
+  "on": {say: on, ipa: ɔ̃, name: on, example: ongle}
+  an: {say: an, ipa: ɑ̃, name: an, example: ange}
+  in: {say: in, ipa: ɛ̃, name: in, example: insecte}
+  oi: {say: oi, ipa: wa, name: oi, example: oiseau}
+
+words:
+  # rimes
+  chat: {rhyme: a, sounds: ch a, syllables: chat}
+  rat: {rhyme: a, sounds: r a}
+  plat: {rhyme: a, sounds: p l a}
+  drap: {rhyme: a, sounds: d r a}
+  chou: {rhyme: ou, sounds: ch ou}
+  cou: {rhyme: ou, sounds: k ou}
+  fou: {rhyme: ou, sounds: f ou}
+  loup: {rhyme: ou, sounds: l ou}
+  hibou: {rhyme: ou, syllables: hi-bou}
+  mouton: {rhyme: "on", sounds: m ou t on, syllables: mou-ton}
+  bonbon: {rhyme: "on", sounds: b on b on, syllables: bon-bon}
+  ballon: {rhyme: "on", syllables: bal-lon}
+  savon: {rhyme: "on", sounds: s a v on, syllables: sa-von}
+  poisson: {rhyme: "on", syllables: pois-son}
+  lapin: {rhyme: in, sounds: l a p in, syllables: la-pin}
+  sapin: {rhyme: in, sounds: s a p in, syllables: sa-pin}
+  jardin: {rhyme: in, sounds: j a r d in, syllables: jar-din}
+  matin: {rhyme: in, sounds: m a t in, syllables: ma-tin}
+  pain: {rhyme: in, sounds: p in}
+  vélo: {rhyme: o, sounds: v é l o, syllables: vé-lo}
+  moto: {rhyme: o, sounds: m o t o, syllables: mo-to}
+  domino: {rhyme: o, sounds: d o m i n o, syllables: do-mi-no}
+  gâteau: {rhyme: o, syllables: gâ-teau}
+  bateau: {rhyme: o, syllables: ba-teau}
+  chapeau: {rhyme: o, syllables: cha-peau}
+  maman: {rhyme: an, sounds: m a m an, syllables: ma-man}
+  enfant: {rhyme: an, syllables: en-fant}
+  ruban: {rhyme: an, sounds: r u b an, syllables: ru-ban}
+  souris: {rhyme: i, syllables: sou-ris}
+  tapis: {rhyme: i, syllables: ta-pis}
+  midi: {rhyme: i, sounds: m i d i, syllables: mi-di}
+  ami: {rhyme: i, sounds: a m i, syllables: a-mi}
+  lune: {rhyme: une}
+  plume: {rhyme: une}
+  prune: {rhyme: une}
+  fleur: {rhyme: eur}
+  beurre: {rhyme: eur}
+  sœur: {rhyme: eur}
+  bol: {rhyme: ol, sounds: b o l}
+  col: {rhyme: ol, sounds: k o l}
+  sol: {rhyme: ol, sounds: s o l}
+  vol: {rhyme: ol, sounds: v o l}
+  mur: {rhyme: ur, sounds: m u r}
+  dur: {rhyme: ur, sounds: d u r}
+  pur: {rhyme: ur, sounds: p u r}
+  lac: {rhyme: ac, sounds: l a k}
+  sac: {rhyme: ac, sounds: s a k}
+  bac: {rhyme: ac, sounds: b a k}
+  roi: {rhyme: oi, sounds: r oi}
+  loi: {rhyme: oi, sounds: l oi}
+  toi: {rhyme: oi, sounds: t oi}
+  # sons (premier et dernier son, fusion)
+  radio: {sounds: r a d i o, syllables: ra-dio, rhyme: o}
+  piano: {sounds: p i a n o, syllables: pia-no, rhyme: o}
+  salami: {sounds: s a l a m i, syllables: sa-la-mi, rhyme: i}
+  # syllabes (orales)
+  girafe: {syllables: gi-rafe}
+  cochon: {syllables: co-chon, rhyme: "on", sounds: k o ch on}
+  banane: {syllables: ba-nane}
+  éléphant: {syllables: é-lé-phant, rhyme: an}
+  crocodile: {syllables: cro-co-dile}
+  papillon: {syllables: pa-pil-lon, rhyme: "on"}
+  coccinelle: {syllables: coc-ci-nelle}
+  dinosaure: {syllables: di-no-saure, rhyme: ɔʁ}
+  parapluie: {syllables: pa-ra-pluie, rhyme: i}
+  hélicoptère: {syllables: hé-li-cop-tère}
+  macaroni: {syllables: ma-ca-ro-ni, rhyme: i}
+  caméléon: {syllables: ca-mé-lé-on, rhyme: "on"}
+  hippopotame: {syllables: hip-po-po-tame}
+  alligator: {syllables: al-li-ga-tor, rhyme: ɔʁ}
+  réfrigérateur: {syllables: ré-fri-gé-ra-teur, rhyme: eur}
+
+common_words:
+  1: [le, la, les, un, une, et, est, il, elle, je, tu, on, de, du, à, au, dans, avec, pas, mon]
+  2: [ma, mes, ton, ta, son, sa, maman, papa, petit, grand, voit, fait, va, a, sont, était, sur, sous, pour, qui,
+      que, mais, aussi, très, ici, là, chez, tout, deux, trois]
+  3: [parce, quand, toujours, jamais, quelque, beaucoup, ensemble, pourquoi, quel, quelle, pouvait, voulait, entre,
+      après, avant, soir, matin, école, ami, eau, dit, comme, maintenant, chose, cette, leurs, peut, veut, femme, monsieur]
+
+spelling_rules:
+  - id: silent_end
+    step: 1
+    explain: Beaucoup de mots finissent par une lettre muette qu'on écrit sans l'entendre – chat, lit, loup.
+    words: {chat: cha, lit: li, loup: lou, souris: souri, tapis: tapi, petit: peti}
+  - id: eau_au
+    step: 1
+    explain: Le son o s'écrit souvent eau ou au – bateau, gâteau, jaune.
+    words: {bateau: bato, gâteau: gato, chapeau: chapo, auto: oto, jaune: jone, chaud: cho}
+  - id: en_an
+    step: 2
+    explain: Le son an s'écrit an ou en – il faut apprendre quel mot prend quoi – enfant, dent, vent.
+    words: {enfant: anfant, dent: dant, vent: vant, serpent: serpant, ventre: vantre, tempête: tampête}
+  - id: m_mbp
+    step: 2
+    explain: Devant m, b et p, on écrit m au lieu de n – jambe, lampe, pompier.
+    words: {jambe: janbe, lampe: lanpe, pompier: ponpier, tambour: tanbour, ombre: onbre, timbre: tinbre}
+  - id: e_grave
+    step: 3
+    explain: Le son è s'écrit aussi ai ou ei – maison, neige, fraise.
+    words: {maison: mèson, neige: nège, lait: lè, reine: rène, fraise: frèse, baleine: balène}
+
+sentences:
+  1: [Je vois un chat., Maman a un chapeau., Papa court vite., Le chien est grand., On est assis sur un tapis., Le cochon est dans la boue.,
+      Le soleil est chaud., Je vois un poisson., Maman a une tasse., On voit un renard., Papa a un vélo., Je lis un livre.]
+  2: [Le chat dort au soleil., On est allés au parc avec papa., Le chien court après le ballon., J'aime la glace à la fraise.,
+      Le poisson nage dans la mare., Il y a une souris dans la maison., Elle a un vélo rouge., On joue dans le sable.,
+      Le hibou est dans l'arbre., On mange dans le jardin., Mon chat s'appelle Minou., Sophie joue avec son nounours.]
+  3: [La petite fille est allée à l'école à vélo., En hiver la neige tombe et on fait un bonhomme de neige.,
+      Le cheval court vite dans le pré vert., Mon meilleur ami vient me voir demain., Les hiboux voient bien dans le noir.,
+      L'éléphant a une longue trompe., On a mangé des crêpes au petit déjeuner., Le nounours dort dans le lit.,
+      Quand il pleut on met nos bottes., Papi nous lit un conte tous les soirs., En été on se baigne dans la mer.,
+      Le chien cache son os dans le jardin.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Minou le chat
+    text: [Minou est un petit chat., Il est noir et blanc., Minou habite chez Ida., Le jour il dort au soleil.]
+    questions:
+      - {ask: "Comment s'appelle le chat ?", answer: Minou, others: [Ida, Félix], from: 0}
+      - {ask: "Chez qui habite Minou ?", answer: Ida, others: [maman, Sam], from: 2}
+      - {ask: "Où dort Minou le jour ?", answer: soleil, others: [lit, jardin], from: 3}
+  - id: beach
+    step: 1
+    title: Une journée à la plage
+    text: [Sam et papa vont à la plage., Sam fait un château dans le sable., Papa nage dans la mer., Après ils mangent des pommes.]
+    questions:
+      - {ask: "Qui va à la plage avec Sam ?", answer: papa, others: [maman, Ida], from: 0}
+      - {ask: "Que fait Sam dans le sable ?", answer: château, others: [maison, voiture], from: 1}
+      - {ask: "Que mangent-ils après ?", answer: pommes, others: [gâteau, pain], from: 3}
+  - id: kite
+    step: 2
+    title: Le cerf-volant rouge
+    text: [Sophie a un cerf-volant rouge., Un jour il y a beaucoup de vent., Le cerf-volant vole très haut au-dessus des arbres.,
+           Puis la ficelle casse et le cerf-volant tombe dans une mare., Un canard nage jusqu'à lui et le regarde.]
+    questions:
+      - {ask: "De quelle couleur est le cerf-volant ?", answer: rouge, others: [bleu, vert], from: 0}
+      - {ask: "Quel temps fait-il ce jour-là ?", answer: vent, others: [pluie, neige], from: 1}
+      - {ask: "Où tombe le cerf-volant ?", answer: mare, others: [champ, toit], from: 3}
+      - {ask: "Qui regarde le cerf-volant ?", answer: canard, others: [chien, poisson], from: 4}
+  - id: bear
+    step: 2
+    title: Petit Ours ne peut pas dormir
+    text: [Petit Ours n'arrivait pas à dormir., Il a compté les étoiles dans le ciel., Il a compté jusqu'à dix mais il était toujours réveillé.,
+           Alors Maman Ours est venue lui chanter une chanson., Juste avant la fin de la chanson Petit Ours dormait.]
+    questions:
+      - {ask: "Qu'est-ce que Petit Ours a compté ?", answer: étoiles, others: [moutons, oiseaux], from: 1}
+      - {ask: "Jusqu'à combien a-t-il compté ?", answer: dix, others: [cinq, cent], from: 2}
+      - {ask: "Qui lui a chanté une chanson ?", answer: Maman, others: [Papa, Hibou], from: 3}
+  # étape 3 : contes d'Andersen et des frères Grimm, racontés en bref avec nos
+  # propres mots (les originaux sont libres – les contes entiers sont racontés
+  # par les skills Andersen et Grimm)
+  - id: ugly_duckling
+    step: 3
+    title: Le vilain petit canard
+    text: [Une cane couve ses œufs au bord du lac., Du plus gros œuf sort un grand caneton gris.,
+           Les autres canetons se moquent de lui et disent qu'il est laid., Le caneton gris s'enfuit et reste seul tout l'hiver.,
+           Quand le printemps arrive il se voit dans l'eau., Il est devenu un magnifique cygne blanc.]
+    questions:
+      - {ask: "De quelle couleur est le caneton quand il sort de l'œuf ?", answer: gris, others: [blanc, jaune], from: 1}
+      - {ask: "Quand le caneton est-il seul ?", answer: hiver, others: [été, nuit], from: 3}
+      - {ask: "Qu'est devenu le caneton ?", answer: cygne, others: [canard, oie], from: 5}
+  - id: princess
+    step: 3
+    title: La princesse au petit pois
+    text: [Un prince veut épouser une vraie princesse., Un soir de pluie une jeune fille trempée frappe à la porte du château.,
+           Elle dit qu'elle est une vraie princesse., La reine met un petit pois sous vingt matelas.,
+           Le matin la jeune fille dit qu'elle a mal dormi sur quelque chose de dur., Alors tout le monde sait que c'est une vraie princesse.]
+    questions:
+      - {ask: "Qu'est-ce que la reine met sous les matelas ?", answer: pois, others: [caillou, livre], from: 3}
+      - {ask: "Quel temps fait-il quand la jeune fille arrive ?", answer: pluie, others: [soleil, neige], from: 1}
+      - {ask: "Combien y a-t-il de matelas ?", answer: vingt, others: [dix, cinq], from: 3}
+  - id: emperor
+    step: 3
+    title: Les habits neufs de l'empereur
+    text: [Deux escrocs disent qu'ils savent tisser un tissu très spécial., Seules les personnes intelligentes peuvent le voir disent-ils.,
+           L'empereur ne voit rien du tout mais il ne dit rien., Il traverse la ville dans ses habits neufs.,
+           Un petit enfant crie que l'empereur est tout nu., Alors toute la ville rit.]
+    questions:
+      - {ask: "Qui crie que l'empereur est tout nu ?", answer: enfant, others: [soldat, reine], from: 4}
+      - {ask: "Que disent savoir tisser les escrocs ?", answer: tissu, others: [tapis, chapeau], from: 0}
+      - {ask: "Que fait toute la ville à la fin ?", answer: rit, others: [pleure, chante], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Le petit chaperon rouge
+    text: [Le petit chaperon rouge va rendre visite à sa grand-mère dans la forêt., Elle a un panier avec une galette et du jus.,
+           En chemin elle rencontre un loup., Le loup court chez la grand-mère et se couche dans son lit.,
+           Le petit chaperon rouge trouve que sa grand-mère a de très grandes oreilles et de très grandes dents., Un chasseur passe par là et les sauve toutes les deux.]
+    questions:
+      - {ask: "Chez qui va le petit chaperon rouge ?", answer: grand-mère, others: [tante, copine], from: 0}
+      - {ask: "Qui rencontre-t-elle dans la forêt ?", answer: loup, others: [ours, renard], from: 2}
+      - {ask: "Qui les sauve à la fin ?", answer: chasseur, others: [boulanger, roi], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hansel et Gretel
+    text: [Hansel et Gretel se perdent dans la grande forêt., Ils trouvent une maison en gâteau et en bonbons., Une méchante sorcière vit dans la maison.,
+           La sorcière enferme Hansel dans une cage., Gretel trompe la sorcière et libère son frère., Ensemble ils retrouvent le chemin de la maison de leur père.]
+    questions:
+      - {ask: "En quoi est faite la maison ?", answer: gâteau, others: [pierre, bois], from: 1}
+      - {ask: "Qui vit dans la maison ?", answer: sorcière, others: [ogre, prince], from: 2}
+      - {ask: "Qui libère Hansel ?", answer: Gretel, others: [père, la sorcière], from: 4}

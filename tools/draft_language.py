@@ -92,7 +92,7 @@ def spelled_rime(word, vowels):
 def tokens(word, sounds):
     """The word as sounds by spelling, longest written form first; None if a
     letter is no sound."""
-    by_written = sorted(((s.get("written", sid), sid) for sid, s in sounds.items()), key=lambda x: -len(x[0]))
+    by_written = sorted(((str(s.get("written", sid)), str(sid)) for sid, s in sounds.items()), key=lambda x: -len(x[0]))
     out, i = [], 0
     while i < len(word):
         for written, sid in by_written:
