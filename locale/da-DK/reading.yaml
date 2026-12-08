@@ -1,0 +1,145 @@
+# Læselærerens ord på dansk – vores egne lister (Apache-2.0).
+#
+# Ikke gennemset endnu: bogstavlydene ("say") skal lyttes igennem med
+# stemmen, og en lærer bør se rim, stavelser og lyde efter.
+# Se language.py for hvad felterne betyder.
+reviewed: false
+
+vowels: a e i o u y æ ø å
+
+# bogstavernes navne – til at stave
+letters: {a: a, b: be, c: se, d: de, e: e, f: æf, g: ge, h: hå, i: i, j: jod, k: kå,
+          l: æl, m: æm, n: æn, o: o, p: pe, q: ku, r: ær, s: æs, t: te, u: u, v: ve,
+          w: dobbelt-ve, x: æks, y: y, z: sæt, æ: æ, ø: ø, å: å}
+
+# lydene: hvordan de siges alene, og et ord der starter med dem
+sounds:
+  s: {say: sss, example: sol}
+  m: {say: mmm, example: mor}
+  l: {say: lll, example: lus}
+  n: {say: nnn, example: næse}
+  f: {say: fff, example: fisk}
+  v: {say: vvv, example: vand}
+  r: {say: rrr, example: ræv}
+  h: {say: h, example: hus}
+  j: {say: j, example: jul}
+  k: {say: k, example: kat}
+  t: {say: t, example: tå}
+  p: {say: p, example: pil}
+  b: {say: b, example: bil}
+  d: {say: d, example: dør}
+  g: {say: g, example: gris}
+  a: {say: a, example: and}
+  e: {say: e, example: elefant}
+  i: {say: i, example: is}
+  o: {say: o, example: ost}
+  u: {say: u, example: ugle}
+  y: {say: y}
+  æ: {say: æ, example: æble}
+  ø: {say: ø, example: øre}
+  å: {say: å, example: ål}
+
+# rhyme: ord med samme rhyme rimer · sounds: lyd for lyd · syllables: e-le-fant
+words:
+  # rim
+  hus: {rhyme: us, sounds: h u s, syllables: hus}
+  mus: {rhyme: us, sounds: m u s}
+  lus: {rhyme: us, sounds: l u s}
+  bus: {rhyme: us, sounds: b u s}
+  krus: {rhyme: us, sounds: k r u s}
+  sol: {rhyme: ol, sounds: s o l, syllables: sol}
+  stol: {rhyme: ol, sounds: s t o l}
+  kat: {rhyme: at, sounds: k a t, syllables: kat}
+  hat: {rhyme: at, sounds: h a t}
+  rat: {rhyme: at, sounds: r a t}
+  skat: {rhyme: at, sounds: s k a t}
+  glat: {rhyme: at, sounds: g l a t}
+  is: {rhyme: is, sounds: i s, syllables: is}
+  gris: {rhyme: is, sounds: g r i s}
+  ris: {rhyme: is, sounds: r i s}
+  pris: {rhyme: is, sounds: p r i s}
+  ål: {rhyme: ål, sounds: å l}
+  mål: {rhyme: ål, sounds: m å l}
+  skål: {rhyme: ål, sounds: s k å l}
+  nål: {rhyme: ål, sounds: n å l}
+  and: {rhyme: and}
+  sand: {rhyme: and}
+  tand: {rhyme: and}
+  mand: {rhyme: and}
+  land: {rhyme: and}
+  sø: {rhyme: ø, sounds: s ø}
+  kø: {rhyme: ø, sounds: k ø}
+  frø: {rhyme: ø, sounds: f r ø}
+  ø: {rhyme: ø, sounds: ø}
+  ko: {rhyme: o, sounds: k o, syllables: ko}
+  sko: {rhyme: o, sounds: s k o}
+  ro: {rhyme: o, sounds: r o}
+  tro: {rhyme: o, sounds: t r o}
+  bil: {rhyme: il, sounds: b i l, syllables: bil}
+  pil: {rhyme: il, sounds: p i l}
+  fil: {rhyme: il, sounds: f i l}
+  smil: {rhyme: il, sounds: s m i l}
+  fisk: {rhyme: isk, sounds: f i s k, syllables: fisk}
+  disk: {rhyme: isk, sounds: d i s k}
+  frisk: {rhyme: isk, sounds: f r i s k}
+  hest: {rhyme: est, sounds: h e s t, syllables: hest}
+  fest: {rhyme: est, sounds: f e s t}
+  vest: {rhyme: est, sounds: v e s t}
+  gæst: {rhyme: est, sounds: g æ s t}
+  kop: {rhyme: op, sounds: k o p}
+  top: {rhyme: op, sounds: t o p}
+  hop: {rhyme: op, sounds: h o p}
+  ost: {rhyme: ost, sounds: o s t}
+  kost: {rhyme: ost, sounds: k o s t}
+  frost: {rhyme: ost, sounds: f r o s t}
+  post: {rhyme: ost, sounds: p o s t}
+  ben: {rhyme: en, sounds: b e n}
+  sten: {rhyme: en, sounds: s t e n}
+  ren: {rhyme: en, sounds: r e n}
+  sæl: {rhyme: æl, sounds: s æ l}
+  hæl: {rhyme: æl, sounds: h æ l}
+  seng: {rhyme: eng}
+  dreng: {rhyme: eng}
+  streng: {rhyme: eng}
+  hane: {rhyme: ane, syllables: ha-ne}
+  kane: {rhyme: ane, syllables: ka-ne}
+  bane: {rhyme: ane, syllables: ba-ne}
+  pose: {rhyme: ose, syllables: po-se}
+  rose: {rhyme: ose, syllables: ro-se}
+  # lyde (første og sidste lyd, lydering)
+  mælk: {sounds: m æ l k}
+  mås: {sounds: m å s}
+  lam: {sounds: l a m}
+  net: {sounds: n e t}
+  vin: {sounds: v i n}
+  sut: {sounds: s u t}
+  tå: {sounds: t å}
+  føl: {sounds: f ø l}
+  øl: {sounds: ø l}
+  # stavelser
+  banan: {syllables: ba-nan}
+  kanin: {syllables: ka-nin}
+  abe: {syllables: a-be}
+  bamse: {syllables: bam-se}
+  ugle: {syllables: ug-le}
+  kage: {syllables: ka-ge}
+  æble: {syllables: æb-le}
+  pingvin: {syllables: ping-vin}
+  giraf: {syllables: gi-raf}
+  tiger: {syllables: ti-ger}
+  elefant: {syllables: e-le-fant}
+  appelsin: {syllables: ap-pel-sin}
+  telefon: {syllables: te-le-fon}
+  køleskab: {syllables: kø-le-skab}
+  sommerfugl: {syllables: som-mer-fugl}
+  paraply: {syllables: pa-ra-ply}
+  karamel: {syllables: ka-ra-mel}
+  chimpanse: {syllables: chim-pan-se}
+  ananas: {syllables: a-na-nas}
+  krokodille: {syllables: kro-ko-dil-le}
+  chokolade: {syllables: cho-ko-la-de}
+  lokomotiv: {syllables: lo-ko-mo-tiv}
+  helikopter: {syllables: he-li-kop-ter}
+  pandekage: {syllables: pan-de-ka-ge}
+  mariehøne: {syllables: ma-ri-e-hø-ne}
+  flyvemaskine: {syllables: fly-ve-ma-ski-ne}

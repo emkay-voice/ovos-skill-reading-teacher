@@ -1,0 +1,38 @@
+# Our own reading of what pre-school, the year before school and grade 1 work
+# on with sounds (phonological awareness) – in Denmark, England and the US
+# alike: rhymes and syllables first, then the first and last sound, then
+# blending. Letters, reading words and spelling come in later milestones.
+p3:
+  - goal: rhymes_and_songs
+    kind: oral
+    activity: activity_rhymes_and_songs
+p4:
+  - goal: hear_rhymes
+    practise: [rhyme/hear, rhyme/pick_of_two]
+  - goal: clap_syllables
+    practise: [syllables/up_to_2]
+  - goal: hear_first_sound
+    practise: [sounds/first_same_word]
+k:
+  - goal: find_rhymes
+    practise: [rhyme/pick_of_three, rhyme/hear_tricky, rhyme/find]
+  - goal: clap_syllables_longer
+    practise: [syllables/up_to_3]
+  - goal: name_first_sound
+    practise: [sounds/first_sound, sounds/first_tricky]
+  - goal: hear_last_sound
+    practise: [sounds/last_same_word]
+  - goal: blend_sounds
+    practise: [blending/pick_short, blending/short_words]
+g1:
+  - goal: rhymes_tricky
+    practise: [rhyme/pick_tricky, rhyme/find_longer]
+  - goal: syllables_long_words
+    practise: [syllables/three_and_four]
+  - goal: name_last_sound
+    practise: [sounds/last_sound, sounds/last_tricky]
+  - goal: blend_longer_words
+    practise: [blending/four_sounds, blending/longer_words]
+g2:
+  - goal: syllables_very_long
+    practise: [syllables/long_words]

@@ -1,0 +1,20 @@
+# The first sound, then the last – first as words that start alike, then as
+# the sound itself.
+- id: first_same_word
+  grade: p4
+  params: {where: first, mode: word, options: 2}
+- id: first_sound
+  grade: k
+  params: {where: first, mode: letter, options: 2}
+- id: first_tricky
+  grade: k
+  params: {where: first, mode: word, options: 3, tricky: true}
+- id: last_same_word
+  grade: k
+  params: {where: last, mode: word, options: 2}
+- id: last_sound
+  grade: g1
+  params: {where: last, mode: letter, options: 2}
+- id: last_tricky
+  grade: g1
+  params: {where: last, mode: letter, options: 3, tricky: true}

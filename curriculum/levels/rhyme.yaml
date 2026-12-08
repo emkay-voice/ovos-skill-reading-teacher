@@ -1,0 +1,22 @@
+# Rhymes, easy to hard: hearing them, picking them, finding them yourself.
+- id: hear
+  grade: p4
+  params: {mode: hear}
+- id: pick_of_two
+  grade: p4
+  params: {mode: pick, options: 2}
+- id: pick_of_three
+  grade: k
+  params: {mode: pick, options: 3}
+- id: hear_tricky
+  grade: k
+  params: {mode: hear, tricky: true}
+- id: find
+  grade: k
+  params: {mode: find}
+- id: pick_tricky
+  grade: g1
+  params: {mode: pick, options: 3, tricky: true}
+- id: find_longer
+  grade: g1
+  params: {mode: find, max_syllables: 2}

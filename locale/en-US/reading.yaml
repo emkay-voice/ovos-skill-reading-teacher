@@ -1,0 +1,173 @@
+# The reading teacher's words in English – our own lists (Apache-2.0).
+#
+# Not reviewed yet: the sounds ("say") need a listen with the voice, and a
+# teacher should look the rhymes, syllables and sounds over.
+# See language.py for what the fields mean.
+reviewed: false
+
+vowels: a e i o u y
+silent_final_e: true
+
+# the letters' names – for spelling
+letters: {a: ay, b: bee, c: see, d: dee, e: ee, f: ef, g: gee, h: aitch, i: eye, j: jay,
+          k: kay, l: el, m: em, n: en, o: oh, p: pee, q: cue, r: ar, s: ess, t: tee,
+          u: you, v: vee, w: double you, x: ex, y: why, z: zee}
+
+# the sounds: how each is said on its own, and a word it starts
+sounds:
+  s: {say: sss, example: sun}
+  m: {say: mmm, example: moon}
+  n: {say: nnn, example: nest}
+  f: {say: fff, example: fish}
+  l: {say: lll, example: lamp}
+  v: {say: vvv, example: van}
+  z: {say: zzz, example: zip}
+  r: {say: rrr, example: rug}
+  sh: {say: shhh, name: sh, example: ship}
+  ch: {say: ch, name: ch, example: chin}
+  h: {say: h, example: hat}
+  j: {say: j, example: jam}
+  w: {say: w, example: web}
+  k: {say: k, example: kite}
+  t: {say: t, example: tent}
+  p: {say: p, example: pig}
+  b: {say: b, example: bed}
+  d: {say: d, example: dog}
+  g: {say: g, example: goat}
+  a: {say: a, example: apple}
+  e: {say: e, example: egg}
+  i: {say: i, example: insect}
+  o: {say: o, example: octopus}
+  u: {say: u, example: umbrella}
+  oo: {say: oo, name: oo, example: moon}
+
+# rhyme: words with the same rhyme rhyme · sounds: sound by sound · syllables: el-e-phant
+words:
+  # rhymes
+  cat: {rhyme: at, sounds: k a t, syllables: cat}
+  hat: {rhyme: at, sounds: h a t}
+  bat: {rhyme: at, sounds: b a t}
+  mat: {rhyme: at, sounds: m a t}
+  rat: {rhyme: at, sounds: r a t}
+  sat: {rhyme: at, sounds: s a t}
+  dog: {rhyme: og, sounds: d o g, syllables: dog}
+  frog: {rhyme: og, sounds: f r o g}
+  log: {rhyme: og, sounds: l o g}
+  fog: {rhyme: og, sounds: f o g}
+  pig: {rhyme: ig, sounds: p i g}
+  big: {rhyme: ig, sounds: b i g}
+  dig: {rhyme: ig, sounds: d i g}
+  wig: {rhyme: ig, sounds: w i g}
+  sun: {rhyme: un, sounds: s u n, syllables: sun}
+  bun: {rhyme: un, sounds: b u n}
+  run: {rhyme: un, sounds: r u n}
+  fun: {rhyme: un, sounds: f u n}
+  bed: {rhyme: ed, sounds: b e d}
+  red: {rhyme: ed, sounds: r e d}
+  fed: {rhyme: ed, sounds: f e d}
+  sled: {rhyme: ed, sounds: s l e d}
+  pen: {rhyme: en, sounds: p e n}
+  hen: {rhyme: en, sounds: h e n}
+  ten: {rhyme: en, sounds: t e n}
+  men: {rhyme: en, sounds: m e n}
+  mug: {rhyme: ug, sounds: m u g}
+  rug: {rhyme: ug, sounds: r u g}
+  bug: {rhyme: ug, sounds: b u g}
+  hug: {rhyme: ug, sounds: h u g}
+  fish: {rhyme: ish, sounds: f i sh, syllables: fish}
+  dish: {rhyme: ish, sounds: d i sh}
+  wish: {rhyme: ish, sounds: w i sh}
+  top: {rhyme: op, sounds: t o p}
+  hop: {rhyme: op, sounds: h o p}
+  mop: {rhyme: op, sounds: m o p}
+  jam: {rhyme: am, sounds: j a m}
+  ham: {rhyme: am, sounds: h a m}
+  van: {rhyme: an, sounds: v a n}
+  fan: {rhyme: an, sounds: f a n}
+  man: {rhyme: an, sounds: m a n}
+  pan: {rhyme: an, sounds: p a n}
+  map: {rhyme: ap, sounds: m a p}
+  cap: {rhyme: ap, sounds: k a p}
+  tap: {rhyme: ap, sounds: t a p}
+  nap: {rhyme: ap, sounds: n a p}
+  net: {rhyme: et, sounds: n e t}
+  wet: {rhyme: et, sounds: w e t}
+  pet: {rhyme: et, sounds: p e t}
+  jet: {rhyme: et, sounds: j e t}
+  ship: {rhyme: ip, sounds: sh i p}
+  zip: {rhyme: ip, sounds: z i p}
+  lip: {rhyme: ip, sounds: l i p}
+  dip: {rhyme: ip, sounds: d i p}
+  sock: {rhyme: ock, sounds: s o k}
+  rock: {rhyme: ock, sounds: r o k}
+  clock: {rhyme: ock, sounds: k l o k}
+  box: {rhyme: ox, sounds: b o k s}
+  fox: {rhyme: ox, sounds: f o k s}
+  cake: {rhyme: ake}
+  lake: {rhyme: ake}
+  snake: {rhyme: ake}
+  rake: {rhyme: ake}
+  bee: {rhyme: ee}
+  tree: {rhyme: ee}
+  see: {rhyme: ee}
+  three: {rhyme: ee}
+  car: {rhyme: ar}
+  star: {rhyme: ar}
+  jar: {rhyme: ar}
+  king: {rhyme: ing}
+  ring: {rhyme: ing}
+  sing: {rhyme: ing}
+  swing: {rhyme: ing}
+  bear: {rhyme: air}
+  chair: {rhyme: air}
+  pear: {rhyme: air}
+  hair: {rhyme: air}
+  house: {rhyme: ouse, syllables: house}
+  mouse: {rhyme: ouse}
+  boat: {rhyme: oat}
+  coat: {rhyme: oat}
+  goat: {rhyme: oat}
+  night: {rhyme: ight}
+  light: {rhyme: ight}
+  kite: {rhyme: ight}
+  bunny: {rhyme: unny, syllables: bun-ny}
+  funny: {rhyme: unny, syllables: fun-ny}
+  sunny: {rhyme: unny, syllables: sun-ny}
+  honey: {rhyme: unny, syllables: hon-ey}
+  money: {rhyme: unny, syllables: mon-ey}
+  # sounds (first and last sound, blending)
+  lamp: {sounds: l a m p}
+  milk: {sounds: m i l k}
+  tent: {sounds: t e n t}
+  nest: {sounds: n e s t}
+  moon: {sounds: m oo n}
+  chin: {sounds: ch i n}
+  web: {sounds: w e b}
+  leg: {sounds: l e g}
+  sit: {sounds: s i t}
+  # syllables
+  rabbit: {syllables: rab-bit}
+  monkey: {syllables: mon-key}
+  pencil: {syllables: pen-cil}
+  tiger: {syllables: ti-ger}
+  apple: {syllables: ap-ple}
+  pizza: {syllables: piz-za}
+  panda: {syllables: pan-da}
+  zebra: {syllables: ze-bra}
+  banana: {syllables: ba-na-na}
+  elephant: {syllables: el-e-phant}
+  dinosaur: {syllables: di-no-saur}
+  butterfly: {syllables: but-ter-fly}
+  umbrella: {syllables: um-brel-la}
+  kangaroo: {syllables: kan-ga-roo}
+  octopus: {syllables: oc-to-pus}
+  crocodile: {syllables: croc-o-dile}
+  computer: {syllables: com-put-er}
+  ladybird: {syllables: la-dy-bird}
+  caterpillar: {syllables: cat-er-pil-lar}
+  watermelon: {syllables: wa-ter-mel-on}
+  helicopter: {syllables: hel-i-cop-ter}
+  alligator: {syllables: al-li-ga-tor}
+  macaroni: {syllables: mac-a-ro-ni}
+  hippopotamus: {syllables: hip-po-pot-a-mus}
+  refrigerator: {syllables: re-frig-er-a-tor}

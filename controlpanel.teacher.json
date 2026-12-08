@@ -1,0 +1,18 @@
+{
+ "controlpanel": 1,
+ "id": "reading-teacher",
+ "title": "reading.title",
+ "group": "everyday",
+ "order": 63,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.teacher.reading.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "reading.intro"
+  },
+  {
+   "type": "teacher-core"
+  }
+ ]
+}
