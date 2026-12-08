@@ -54,13 +54,14 @@ Asked of the assistant at any time (OVOS common query):
 | Syllables | "Clap the word *elephant*. How many claps?" | a number | – |
 | First and last sound | "Which word starts like *moon*: *milk* or *spoon*?" · "What sound does *moon* start with? Is it mmm, as in moon, or sss, as in sun?" | a word · the sound or its example word | – |
 | Blending | "Listen: sss … u … nnn. What word is it?" | the word (or one of two) | – |
+| Splitting words | "How many sounds are there in *ship*?" · "What is the middle sound in *sun*?" | a number · the sound or its example word | – |
 | Listening | a short story read aloud, then "Who goes to the beach with Sam?" | a word, from two or three | – |
 | Letters | a letter, big: "Which letter is this? Is it em, as in moon, or en, as in nest?" · "Say a word that starts with it." | the name or the example word · any word | yes |
 | Read the word | a word: "Read the word on the screen." | the word, read aloud | yes |
 | Common words | "Read the word" · three words: "Find *said*. Is it the first, the second or the third?" | the word · its place | yes |
 | Read the sentence | a sentence, each word lighting up as it is read | the sentence, read aloud | yes |
 | Comprehension | a short story to read, then a question | a word, from two or three | yes |
-| Dictation | "Write the word *sun*." – the board shows only blanks | typed, or spelled out loud | keyboard, or none |
+| Dictation | "Write the word *sun*." or a short sentence – the board shows only blanks | typed, or spelled out loud | keyboard, or none |
 | Spelling rules | "How do you spell *hoppe*: h o p p e or h o p e?" · "Write *duck*." | "the first one", or spelled · typed | – |
 
 On a device without a screen, the screen games are left out, and asking for
@@ -91,7 +92,8 @@ The engines know no language. Everything a language needs is in
 sound (how it is said on its own, how it is written, an example word), the
 letters (their names, the order they are taught in), a word list with each
 word's rhyme, syllables and sounds, the most common words, spelling rules,
-sentences and short stories. A new language is a new `reading.yaml` and its
+sentences and short stories – with five fairy tales by Andersen and the
+Brothers Grimm, retold short in our own words. A new language is a new `reading.yaml` and its
 dialogs – [docs/new-language.md](docs/new-language.md) shows how.
 
 Sounds and spelling can't be machine-translated: every language must be
@@ -119,8 +121,10 @@ spelling rules and reading stories yourself
 
 - Every language looked over by someone who speaks it – English and Danish
   first ([#2](https://github.com/emkay-voice/ovos-skill-reading-teacher/issues/2)), then more of Emkay's languages.
-- Longer stories – maybe simplified fairy tales from Emkay's Andersen and
-  Grimm providers.
+
+## A guide for teachers and parents
+
+[docs/guide](docs/guide/README.md) – what the teacher does and how it teaches, every game with its levels, a lesson as it goes and its boards, the curriculum map and the questions it answers, also as a [PDF](docs/guide/emkay-reading-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
 
 ## Settings
 
