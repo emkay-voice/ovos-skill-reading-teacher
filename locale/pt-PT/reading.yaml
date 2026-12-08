@@ -1,0 +1,265 @@
+# O professor de leitura em português europeu – listas nossas (Apache-2.0).
+#
+# Beta, por rever: os sons ("say") têm de ser ouvidos com a voz, e um professor
+# deve rever as rimas, as sílabas e os sons (as vogais átonas mudam muito). O
+# significado de cada campo está em language.py.
+reviewed: false
+
+vowels: a e i o u á é í ó ú â ê ô ã õ
+
+letter_order: a e i o u l m n r s t p d f v c g b j z h q x k w y
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: abelha}
+  b: {name: bê, example: bola}
+  c: {name: cê, example: casa}
+  d: {name: dê, example: dado}
+  e: {name: é, example: elefante}
+  f: {name: efe, example: foca}
+  g: {name: gê, example: gato}
+  h: {name: agá, example: hipopótamo}
+  i: {name: i, example: ilha}
+  j: {name: jota, example: janela}
+  k: {name: capa, example: kiwi}
+  l: {name: ele, example: lua}
+  m: {name: eme, example: mão}
+  n: {name: ene, example: nuvem}
+  o: {name: ó, example: ovo}
+  p: {name: pê, example: pato}
+  q: {name: quê, example: queijo}
+  r: {name: erre, example: rato}
+  s: {name: esse, example: sol}
+  t: {name: tê, example: tigre}
+  u: {name: u, example: uva}
+  v: {name: vê, example: vaca}
+  w: {name: dâblio, example: wafer}
+  x: {name: xis, example: xilofone}
+  y: {name: ípsilon, example: yeti}
+  z: {name: zê, example: zebra}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: sol}
+  m: {say: mmm, ipa: mːː, example: mão}
+  n: {say: nnn, ipa: nːː, example: nuvem}
+  l: {say: lll, ipa: lːː, example: lua}
+  f: {say: fff, ipa: fːː, example: foca}
+  v: {say: vvv, ipa: vːː, example: vaca}
+  z: {say: zzz, ipa: zːː, example: zebra}
+  r: {say: rrr, ipa: ʁːː, example: rato}
+  ch: {say: ch, ipa: ʃːː, name: ch, example: chave}
+  j: {say: j, ipa: ʒːː, name: jota, example: janela}
+  lh: {say: lh, ipa: ʎɐ, name: lh}
+  nh: {say: nh, ipa: ɲɐ, name: nh}
+  k: {say: k, ipa: k, written: c, name: cê, example: casa}
+  t: {say: t, ipa: t, example: tigre}
+  p: {say: p, ipa: p, example: pato}
+  b: {say: b, ipa: bə, example: bola}
+  d: {say: d, ipa: də, example: dado}
+  g: {say: g, ipa: ɡə, example: gato}
+  a: {say: a, ipa: a, example: abelha}
+  e: {say: e, ipa: ɛ, example: elefante}
+  i: {say: i, ipa: i, example: ilha}
+  o: {say: o, ipa: ɔ, example: ovo}
+  u: {say: u, ipa: u, example: uva}
+  ão: {say: ão, ipa: ɐ̃w̃, name: ão}
+
+words:
+  # rimas
+  gato: {rhyme: ato, sounds: g a t o, syllables: ga-to}
+  pato: {rhyme: ato, sounds: p a t o, syllables: pa-to}
+  rato: {rhyme: ato, sounds: r a t o, syllables: ra-to}
+  sapato: {rhyme: ato, sounds: s a p a t o, syllables: sa-pa-to}
+  mão: {rhyme: ão, sounds: m ão, syllables: mão}
+  pão: {rhyme: ão, sounds: p ão}
+  cão: {rhyme: ão, sounds: k ão}
+  chão: {rhyme: ão, sounds: ch ão}
+  leão: {rhyme: ão, syllables: le-ão}
+  balão: {rhyme: ão, syllables: ba-lão}
+  avião: {rhyme: ão, syllables: a-vi-ão}
+  bola: {rhyme: ola, sounds: b o l a, syllables: bo-la}
+  cola: {rhyme: ola, sounds: k o l a, syllables: co-la}
+  mola: {rhyme: ola, sounds: m o l a, syllables: mo-la}
+  casa: {rhyme: asa, sounds: k a s a, syllables: ca-sa}
+  asa: {rhyme: asa, sounds: a s a, syllables: a-sa}
+  brasa: {rhyme: asa, sounds: b r a s a, syllables: bra-sa}
+  lua: {rhyme: ua, sounds: l u a, syllables: lu-a}
+  rua: {rhyme: ua, sounds: r u a, syllables: ru-a}
+  nua: {rhyme: ua, sounds: n u a, syllables: nu-a}
+  sol: {rhyme: ol, sounds: s o l, syllables: sol}
+  anzol: {rhyme: ol, syllables: an-zol}
+  caracol: {rhyme: ol, syllables: ca-ra-col}
+  mar: {rhyme: ar, sounds: m a r}
+  lar: {rhyme: ar, sounds: l a r}
+  par: {rhyme: ar, sounds: p a r}
+  dedo: {rhyme: edo, sounds: d e d o, syllables: de-do}
+  medo: {rhyme: edo, sounds: m e d o, syllables: me-do}
+  cedo: {rhyme: edo, syllables: ce-do}
+  foca: {rhyme: oca, sounds: f o k a, syllables: fo-ca}
+  boca: {rhyme: oca, sounds: b o k a, syllables: bo-ca}
+  toca: {rhyme: oca, sounds: t o k a, syllables: to-ca}
+  mesa: {rhyme: esa, sounds: m e s a, syllables: me-sa}
+  princesa: {rhyme: esa, syllables: prin-ce-sa}
+  turquesa: {rhyme: esa, syllables: tur-que-sa}
+  janela: {rhyme: ela, syllables: ja-ne-la}
+  panela: {rhyme: ela, sounds: p a n e l a, syllables: pa-ne-la}
+  vela: {rhyme: ela, sounds: v e l a, syllables: ve-la}
+  flor: {rhyme: or, sounds: f l o r}
+  cor: {rhyme: or, sounds: k o r}
+  dor: {rhyme: or, sounds: d o r}
+  # sons (primeiro e último som, juntar sons)
+  uva: {sounds: u v a, syllables: u-va}
+  ovo: {sounds: o v o, syllables: o-vo}
+  mapa: {sounds: m a p a, syllables: ma-pa}
+  sapo: {sounds: s a p o, syllables: sa-po}
+  lobo: {sounds: l o b o, syllables: lo-bo, rhyme: obʊ}
+  bota: {sounds: b o t a, syllables: bo-ta}
+  dado: {sounds: d a d o, syllables: da-do}
+  tigre: {sounds: t i g r e, syllables: ti-gre}
+  fruta: {sounds: f r u t a, syllables: fru-ta}
+  globo: {sounds: g l o b o, syllables: glo-bo, rhyme: obʊ}
+  prato: {sounds: p r a t o, syllables: pra-to, rhyme: ato}
+  # sílabas
+  coelho: {syllables: co-e-lho}
+  girafa: {syllables: gi-ra-fa}
+  baleia: {syllables: ba-lei-a}
+  tomate: {syllables: to-ma-te}
+  banana: {syllables: ba-na-na}
+  morcego: {syllables: mor-ce-go}
+  elefante: {syllables: e-le-fan-te}
+  crocodilo: {syllables: cro-co-di-lo}
+  borboleta: {syllables: bor-bo-le-ta}
+  dinossauro: {syllables: di-nos-sau-ro}
+  joaninha: {syllables: jo-a-ni-nha}
+  telefone: {syllables: te-le-fo-ne}
+  hipopótamo: {syllables: hi-po-pó-ta-mo}
+  helicóptero: {syllables: he-li-cóp-te-ro}
+
+common_words:
+  1: [o, a, os, as, um, uma, e, é, de, em, com, que, eu, tu, ele, ela, se, do, da, no]
+  2: [está, são, há, mãe, pai, aqui, ali, muito, mais, mas, também, grande, pequeno, ver, vai, tem, diz, faz, tudo,
+      dois, três, este, esta, quando, onde, porque, bem, hoje, casa, meu]
+  3: [sempre, nunca, alguma, alguém, juntos, depois, antes, entre, sobre, debaixo, noite, amanhã, escola, amigo, água,
+      quero, posso, tinha, havia, fez, disse, coisas, outro, outra, agora, melhor, gente, enquanto, cada, ainda]
+
+spelling_rules:
+  - id: h
+    step: 1
+    explain: O h no início não se ouve – mas escreve-se – hoje, hora, homem.
+    words: {hoje: oje, horta: orta, hora: ora, homem: omem, hotel: otel, herói: erói}
+  - id: rr
+    step: 1
+    explain: Entre vogais, o r forte escreve-se rr – terra, torre, burro.
+    words: {burro: buro, terra: tera, torre: tore, ferro: fero, barriga: bariga, gorro: goro}
+  - id: ss
+    step: 2
+    explain: Entre vogais, o som s escreve-se ss – pássaro, osso, massa.
+    words: {pássaro: pásaro, osso: oso, massa: masa, assim: asim, nosso: noso, passeio: paseio}
+  - id: c_cedilha
+    step: 2
+    explain: Antes de a, o e u, o som s pode escrever-se ç – coração, laço, açúcar.
+    words: {coração: corasão, laço: laso, açúcar: asúcar, poço: poso, braço: braso}
+  - id: m_pb
+    step: 3
+    explain: Antes de p e b escreve-se m, e não n – campo, sombra, tempo.
+    words: {campo: canpo, sombra: sonbra, tempo: tenpo, bombom: bonbom, lâmpada: lânpada, pomba: ponba}
+
+sentences:
+  1: [Eu vejo um gato., A mãe tem um chapéu., O pai corre depressa., O cão é grande., Estamos sentados no tapete., O porco está na lama.,
+      O sol aquece., Eu vejo um peixe., A mãe tem uma chávena., Vemos uma raposa., O pai tem um carro., Tenho um lápis.]
+  2: [O gato dorme ao sol., Fomos ao parque com o pai., O cão corre atrás da bola., Gosto de gelado de morango.,
+      O peixe está no lago., Há um rato em casa., Ela tem uma bicicleta vermelha., Brincamos na areia.,
+      O mocho está na árvore., Almoçamos no jardim., O meu gato chama-se Tareco., A Sofia brinca com o seu ursinho.]
+  3: [A menina foi de bicicleta até à escola., No inverno cai neve e fazemos um boneco de neve.,
+      O cavalo corre depressa pelo prado verde., Amanhã o meu melhor amigo vem a minha casa., Os mochos veem bem no escuro.,
+      O elefante tem uma tromba comprida., Ao pequeno-almoço comemos panquecas., O ursinho dorme na cama.,
+      Quando chove calçamos as botas., O avô lê-nos uma história todas as noites., No verão tomamos banho no mar.,
+      O cão esconde o osso no jardim.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: O gato Tareco
+    text: [O Tareco é um gato pequenino., É branco e preto., O Tareco vive com a Ida., De dia dorme ao sol.]
+    questions:
+      - {ask: "Como se chama o gato?", answer: Tareco, others: [Ida, Bolinhas], from: 0}
+      - {ask: "Com quem vive o Tareco?", answer: Ida, others: [mãe, Sam], from: 2}
+      - {ask: "Onde dorme o Tareco de dia?", answer: sol, others: [cama, jardim], from: 3}
+  - id: beach
+    step: 1
+    title: Um dia na praia
+    text: [O Sam e o pai vão à praia., O Sam faz um castelo na areia., O pai nada no mar., Depois comem maçãs.]
+    questions:
+      - {ask: "Quem vai à praia com o Sam?", answer: pai, others: [mãe, Ida], from: 0}
+      - {ask: "O que faz o Sam na areia?", answer: castelo, others: [casa, carro], from: 1}
+      - {ask: "O que comem depois?", answer: maçãs, others: [bolo, pão], from: 3}
+  - id: kite
+    step: 2
+    title: O papagaio vermelho
+    text: [A Sofia tem um papagaio de papel vermelho., Um dia há muito vento., O papagaio voa muito alto por cima das árvores.,
+           Então o fio parte-se e o papagaio cai num lago., Um pato vem a nadar e olha para ele.]
+    questions:
+      - {ask: "De que cor é o papagaio?", answer: vermelho, others: [azul, verde], from: 0}
+      - {ask: "Como está o tempo nesse dia?", answer: vento, others: [chuva, calor], from: 1}
+      - {ask: "Onde cai o papagaio?", answer: lago, others: [campo, telhado], from: 3}
+      - {ask: "Quem olha para o papagaio?", answer: pato, others: [cão, peixe], from: 4}
+  - id: bear
+    step: 2
+    title: O ursinho não consegue dormir
+    text: [O ursinho não conseguia dormir., Contou as estrelas do céu., Contou até dez mas continuava acordado.,
+           Então veio a mãe ursa e cantou-lhe uma canção., Mesmo antes de a canção acabar o ursinho já dormia.]
+    questions:
+      - {ask: "O que contou o ursinho?", answer: estrelas, others: [ovelhas, pássaros], from: 1}
+      - {ask: "Até quanto contou?", answer: dez, others: [cinco, cem], from: 2}
+      - {ask: "Quem lhe cantou uma canção?", answer: mãe, others: [pai, mocho], from: 3}
+  # passo 3: contos de Andersen e dos irmãos Grimm, contados em poucas palavras
+  # nossas (os originais são livres – os contos inteiros são contados pelos
+  # skills de Andersen e Grimm)
+  - id: ugly_duckling
+    step: 3
+    title: O patinho feio
+    text: [Uma pata choca os seus ovos junto ao lago., Do ovo maior sai um patinho grande e cinzento.,
+           Os outros patinhos gozam com ele e dizem que é feio., O patinho cinzento foge e passa o inverno inteiro sozinho.,
+           Quando chega a primavera vê-se na água., Transformou-se num lindo cisne branco.]
+    questions:
+      - {ask: "De que cor é o patinho quando sai do ovo?", answer: cinzento, others: [branco, amarelo], from: 1}
+      - {ask: "Quando é que o patinho está sozinho?", answer: inverno, others: [verão, noite], from: 3}
+      - {ask: "Em que se transformou o patinho?", answer: cisne, others: [pato, ganso], from: 5}
+  - id: princess
+    step: 3
+    title: A princesa e a ervilha
+    text: [Um príncipe quer casar com uma princesa verdadeira., Numa noite de chuva uma rapariga molhada bate à porta do castelo.,
+           Diz que é uma princesa verdadeira., A rainha põe uma ervilha debaixo de vinte colchões.,
+           De manhã a rapariga diz que dormiu mal em cima de uma coisa dura., Então todos sabem que é uma princesa verdadeira.]
+    questions:
+      - {ask: "O que põe a rainha debaixo dos colchões?", answer: ervilha, others: [pedra, livro], from: 3}
+      - {ask: "Como está o tempo quando a rapariga chega?", answer: chuva, others: [sol, neve], from: 1}
+      - {ask: "Quantos colchões há?", answer: vinte, others: [dez, cinco], from: 3}
+  - id: emperor
+    step: 3
+    title: A roupa nova do imperador
+    text: [Dois vigaristas dizem que sabem tecer um pano muito especial., Só as pessoas espertas o conseguem ver dizem eles.,
+           O imperador não vê nada mas fica calado., Passeia pela cidade com a sua roupa nova.,
+           Uma criança pequena grita que o imperador vai nu., Então a cidade inteira ri-se.]
+    questions:
+      - {ask: "Quem grita que o imperador vai nu?", answer: criança, others: [soldado, rainha], from: 4}
+      - {ask: "O que dizem os vigaristas que sabem tecer?", answer: pano, others: [tapete, chapéu], from: 0}
+      - {ask: "O que faz a cidade inteira no fim?", answer: ri-se, others: [chora, canta], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: O Capuchinho Vermelho
+    text: [O Capuchinho Vermelho vai visitar a avó à floresta., Leva um cesto com bolo e sumo., Pelo caminho encontra um lobo.,
+           O lobo corre para a casa da avó e mete-se na cama dela.,
+           O Capuchinho acha que a avó tem orelhas e dentes muito grandes., Um caçador passa por ali e salva as duas.]
+    questions:
+      - {ask: "Quem é que o Capuchinho Vermelho vai visitar?", answer: avó, others: [tia, amiga], from: 0}
+      - {ask: "Quem encontra na floresta?", answer: lobo, others: [urso, raposa], from: 2}
+      - {ask: "Quem as salva no fim?", answer: caçador, others: [padeiro, rei], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: João e Maria
+    text: [O João e a Maria perdem-se na grande floresta., Encontram uma casa feita de bolo e doces., Na casa vive uma bruxa má.,
+           A bruxa fecha o João numa jaula., A Maria engana a bruxa e tira o irmão de lá., Juntos encontram o caminho para casa do pai.]
+    questions:
+      - {ask: "De que é feita a casa?", answer: bolo, others: [pedra, madeira], from: 1}
+      - {ask: "Quem vive na casa?", answer: bruxa, others: [ogre, príncipe], from: 2}
+      - {ask: "Quem tira o João da jaula?", answer: Maria, others: [pai, a bruxa], from: 4}
