@@ -59,6 +59,26 @@ What to look out for:
   pronunciation dictionary from elsewhere is usually CC BY or CC BY-SA and
   can't go in this code – it goes in a data package (below).
 
+## A head start from espeak-ng
+
+Write the word list plainly – rhyme groups you know, the syllables of the
+long words, the sounds of the short ones – and let
+
+```
+python tools/draft_language.py sv-SE
+```
+
+fill in the rest from how espeak-ng says each word: a word joins a rhyme
+group when it ends the same from the stressed vowel on (*Elefant* joins
+*Hand* and *Sand*), gets its syllables when the spelling splits into as
+many parts as espeak hears, and its sounds when every letter (or letter
+pair) is one sound espeak hears too. What you wrote is never changed, and
+nothing is guessed when espeak and the spelling disagree. For a language
+espeak-ng doesn't have, put `draft: {espeak: none}` in the file (Galician
+does): rhymes then come from the spelling. Values YAML would read as
+`true`/`false` – a rhyme or sound called `on` or `no` – must be quoted;
+the tool stops if one isn't.
+
 ## Try it
 
 ```

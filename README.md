@@ -98,9 +98,12 @@ dialogs – [docs/new-language.md](docs/new-language.md) shows how.
 
 Sounds and spelling can't be machine-translated: every language must be
 looked over by someone who speaks it. Until then its `reading.yaml` says
-`reviewed: false`, and it counts as beta. **English and Danish** come first –
-both still waiting for that review. A language without words yet borrows the
-English games.
+`reviewed: false`, and it counts as beta. All of Emkay's 14 languages are in –
+Danish, English, Swedish, Norwegian, German, Dutch, French, Spanish, Catalan,
+Galician, Basque, Italian and Portuguese (Portugal and Brazil) – each with its
+own words, spelling rules, sentences and the five fairy tales, and all still
+waiting for that review. A language without words yet borrows the English
+games.
 
 The word lists, sentences and stories are our own. Lists from elsewhere
 under CC BY or CC BY-SA (frequency lists, pronunciation dictionaries) never
@@ -120,7 +123,8 @@ spelling rules and reading stories yourself
 ## What comes next
 
 - Every language looked over by someone who speaks it – English and Danish
-  first ([#2](https://github.com/emkay-voice/ovos-skill-reading-teacher/issues/2)), then more of Emkay's languages.
+  ([#2](https://github.com/emkay-voice/ovos-skill-reading-teacher/issues/2)), and the twelve new ones, each with its own issue
+  ([label `review`](https://github.com/emkay-voice/ovos-skill-reading-teacher/labels/review)).
 
 ## A guide for teachers and parents
 
