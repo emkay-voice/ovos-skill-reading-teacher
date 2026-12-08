@@ -8,6 +8,13 @@
  "name": "Irakurketa irakaslea",
  "description": "Irakurketa irakasle pazientzia handikoa, ahotsez: hots-jokoak pantailarik gabe – errimak, silabak, hotsak, hotsak batzea, ipuinak – eta pantailarekin letrak, hitzak eta esaldiak ozen irakurtzea, diktaketa eta ortografia arauak. Beta: hitz-zerrendak berrikusteko daude.",
  "examples": [
+  "Irakatsi iezadazu irakurtzen.",
+  "Letrak irakatsiko al didazu?",
+  "Errimak ariketa batzuk egingo ditugu?",
+  "Azaldu iezadazu ortografia arauak berriro.",
+  "Hitzak irakurtzea errepasatu dezagun.",
+  "Eskola ordua da!",
+  "Zer ikasiko dugu gaur?",
   "Jolas gaitezen hots-jokoetara",
   "Egin ditzagun errimak",
   "Irakatsi letrak",
@@ -16,6 +23,13 @@
   "Zerk errimatzen du ogi hitzarekin?",
   "Nola idazten da etxe hitza?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

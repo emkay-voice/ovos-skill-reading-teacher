@@ -8,14 +8,26 @@
  "name": "Professor de leitura",
  "description": "Um professor de leitura paciente, por voz: jogos de sons sem ecrã – rimas, sílabas, sons, juntar sons, histórias – e com ecrã as letras, ler palavras e frases em voz alta, ditado e regras de ortografia. Beta: as listas de palavras estão por rever.",
  "examples": [
+  "Ensina-me a ler.",
+  "Podes ensinar-me letras?",
+  "Vamos fazer uns exercícios de rimas?",
+  "Explica-me regras de ortografia outra vez.",
+  "Vamos rever ler palavras.",
+  "É hora da escola!",
+  "O que vamos aprender hoje?",
   "Vamos jogar aos jogos de sons",
-  "Vamos fazer rimas",
-  "Ensina-me as letras",
   "Vamos ler palavras",
   "Lê-me uma história e faz-me perguntas",
   "O que rima com gato?",
   "Como se escreve casa?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

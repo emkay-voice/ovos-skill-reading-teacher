@@ -8,14 +8,27 @@
  "name": "Profesor de lectura",
  "description": "Un profesor de lectura paciente, por voz: juegos de sonidos sin pantalla – rimas, sílabas, sonidos, unir sonidos, cuentos – y con pantalla las letras, leer palabras y frases en voz alta, dictado y reglas de ortografía. Beta: las listas de palabras están pendientes de revisión.",
  "examples": [
+  "Enséñame a leer.",
+  "¿Me enseñas letras?",
+  "¿Hacemos unos ejercicios de rimas?",
+  "Explícame reglas de ortografía otra vez.",
+  "Vamos a repasar leer palabras.",
+  "¡Es hora de clase!",
+  "¿Qué aprendemos hoy?",
   "Juguemos a los juegos de sonidos",
   "Hagamos rimas",
-  "Enséñame las letras",
   "Leamos palabras",
   "Léeme un cuento y hazme preguntas",
   "¿Qué rima con gato?",
   "¿Cómo se escribe casa?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

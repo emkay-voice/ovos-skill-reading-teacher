@@ -8,6 +8,13 @@
  "name": "Mestre de lectura",
  "description": "Un mestre de lectura paciente, coa voz: xogos de sons sen pantalla – rimas, sílabas, sons, xuntar sons, contos – e con pantalla as letras, ler palabras e frases en voz alta, ditado e regras de ortografía. Beta: as listas de palabras están pendentes de revisión.",
  "examples": [
+  "Ensíname a ler.",
+  "Podes ensinarme letras?",
+  "Facemos uns exercicios de rimas?",
+  "Explícame regras de ortografía outra vez.",
+  "Imos repasar ler palabras.",
+  "É hora da escola!",
+  "Que imos aprender hoxe?",
   "Xoguemos aos xogos de sons",
   "Fagamos rimas",
   "Apréndeme as letras",
@@ -16,6 +23,13 @@
   "Que rima con gato?",
   "Como se escribe casa?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

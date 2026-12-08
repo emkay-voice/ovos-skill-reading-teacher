@@ -8,14 +8,26 @@
  "name": "Maître de lecture",
  "description": "Un maître de lecture patient, à la voix : des jeux de sons sans écran – rimes, syllabes, sons, fusion, histoires – et avec un écran les lettres, lire des mots et des phrases à voix haute, la dictée et les règles d'orthographe. Bêta : les listes de mots attendent une relecture.",
  "examples": [
+  "Apprends-moi à lire.",
+  "Tu peux m'apprendre les lettres ?",
+  "On fait quelques exercices des rimes ?",
+  "Explique-moi encore les règles d'orthographe.",
+  "On révise lire des mots ?",
+  "C'est l'heure de l'école !",
+  "Qu'est-ce qu'on apprend aujourd'hui ?",
   "On joue aux jeux de sons",
-  "On fait des rimes",
-  "Apprends-moi les lettres",
   "On lit des mots",
   "Lis-moi une histoire et pose-moi une question",
   "Qu'est-ce qui rime avec chat ?",
   "Comment on écrit mouton ?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

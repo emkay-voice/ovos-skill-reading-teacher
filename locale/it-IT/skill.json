@@ -8,14 +8,26 @@
  "name": "Maestro di lettura",
  "description": "Un maestro di lettura paziente, a voce: giochi dei suoni senza schermo – rime, sillabe, suoni, unire i suoni, storie – e con lo schermo le lettere, leggere parole e frasi ad alta voce, dettato e regole di ortografia. Beta: le liste di parole sono da rivedere.",
  "examples": [
+  "Insegnami a leggere.",
+  "Mi insegni lettere?",
+  "Facciamo qualche esercizio di rime?",
+  "Spiegami regole di ortografia un'altra volta.",
+  "Ripassiamo leggere parole.",
+  "È ora di scuola!",
+  "Cosa impariamo oggi?",
   "Giochiamo ai giochi dei suoni",
-  "Facciamo le rime",
-  "Insegnami le lettere",
   "Leggiamo delle parole",
   "Leggimi una storia e fammi delle domande",
   "Cosa fa rima con pane?",
   "Come si scrive casa?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

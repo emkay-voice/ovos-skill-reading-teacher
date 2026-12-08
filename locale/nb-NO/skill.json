@@ -8,14 +8,27 @@
  "name": "Leselærer",
  "description": "En tålmodig leselærer med stemmen: lydleker uten skjerm – rim, stavelser, lyder, lydering, fortellinger – og med skjerm bokstaver, lese ord og setninger høyt, diktat og rettskrivingsregler. Beta: ordlistene venter på gjennomgang.",
  "examples": [
+  "Lær meg å lese.",
+  "Kan du lære meg bokstaver?",
+  "Skal vi gjøre noen oppgaver i rim?",
+  "Forklar rettskrivingsregler en gang til.",
+  "La oss repetere å lese ord.",
+  "Det er skoletid!",
+  "Hva skal vi lære i dag?",
   "Skal vi leke lydleker",
   "Skal vi rime",
-  "Lær meg bokstavene",
   "Vi leser ord",
   "Les en fortelling og spør meg",
   "Hva rimer på katt?",
   "Hvordan staver man hus?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }

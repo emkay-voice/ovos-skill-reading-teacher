@@ -8,14 +8,27 @@
  "name": "Läslärare",
  "description": "En tålmodig läslärare med rösten: ljudlekar utan skärm – rim, stavelser, ljud, ljudning, berättelser – och med skärm bokstäver, läsa ord och meningar högt, diktamen och stavningsregler. Beta: ordlistorna väntar på granskning.",
  "examples": [
+  "Lär mig att läsa.",
+  "Kan du lära mig bokstäver?",
+  "Ska vi räkna några tal i rim?",
+  "Förklara stavningsregler en gång till.",
+  "Vi repeterar att läsa ord!",
+  "Skoldags!",
+  "Vad ska vi lära oss idag?",
   "Ska vi leka ljudlekar",
   "Ska vi rimma",
-  "Lär mig bokstäverna",
   "Vi läser ord",
   "Läs en berättelse och fråga mig",
   "Vad rimmar på katt?",
   "Hur stavar man hus?"
  ],
- "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "tags": [
+  "emkay",
+  "education",
+  "reading",
+  "phonics",
+  "teacher",
+  "kids"
+ ],
  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
 }
