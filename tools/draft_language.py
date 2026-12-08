@@ -145,6 +145,8 @@ def split(word, vowels, units):
 
 def plain(value):
     """A value as YAML keeps it: "on" and "no" quoted, or they come back as true and false."""
+    if isinstance(value, bool):
+        sys.exit(f"a value reads as {value} – quote it in the file (\"on\", \"no\")")
     text = str(value)
     return text if yaml.safe_load(text) == text else f'"{text}"'
 

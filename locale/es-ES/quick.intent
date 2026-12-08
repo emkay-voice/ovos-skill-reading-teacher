@@ -1,0 +1,5 @@
+dame {count} (rimas|preguntas de rimas|preguntas de sílabas|preguntas de sonidos|preguntas de unir sonidos|preguntas de lectura)
+{count} (preguntas rápidas de rimas|preguntas rápidas de sílabas|preguntas rápidas de sonidos)
+(juego rápido de rimas|juego rápido de sonidos|práctica rápida de lectura)
+dame {count} (letras|palabras para leer|palabras de dictado|palabras para escribir)
+dame {count} (palabras frecuentes|palabras de ortografía)
