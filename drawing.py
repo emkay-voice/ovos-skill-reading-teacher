@@ -4,7 +4,8 @@ reads them.
 A letter fills the screen. A word is written with a little room between its
 sounds (``parts``: "sh", "i", "p"), and while the teacher sounds it out the
 sounds light up one at a time; when the word is said whole, it is all lit.
-A choice of words is written side by side, numbered, so the child can say
+A sentence is written in lines, and while it is read the word being said
+lights up, like karaoke. A choice of words is written side by side, numbered, so the child can say
 which one. Under it, small, the line being said – the question in amber.
 
 Other boards are teacher-core's own.
@@ -60,6 +61,32 @@ def draw(board: dict):
                 out.append(f'<rect x="{x:.0f}" y="{300 + size * 0.5:.0f}" width="{width:.0f}" height="8" '
                            f'rx="4" fill="{ACCENT}"/>')
             x += width + gap
+    elif d.get("kind") == "sentence":
+        out = _frame()
+        words, step = d["words"], board.get("step", -1)
+        size = 64 if sum(len(w) + 1 for w in words) <= 40 else 50
+        char, space = size * 0.58, size * 0.42
+        rows, row, width = [], [], 0
+        for i, w in enumerate(words):                 # wrap the words onto lines
+            ww = len(w) * char
+            if row and width + space + ww > W - 140:
+                rows.append(row)
+                row, width = [], 0
+            row.append((i, w, ww))
+            width += ww + (space if len(row) > 1 else 0)
+        rows.append(row)
+        y = 300 - (len(rows) - 1) * size * 0.75 + size * 0.36
+        whole = step >= len(words)
+        for row in rows:              # one line of text, the word being read lit up
+            spans = []
+            for i, w, _ in row:
+                now = i == step and not whole
+                colour = ACCENT if now else (TEXT if whole or step < 0 or i < step else DIM)
+                weight = ' font-weight="bold"' if now or whole or step < 0 else ""
+                spans.append(f'<tspan fill="{colour}"{weight}>{escape(w)}</tspan>')
+            out.append(f'<text x="{W / 2}" y="{y:.0f}" {FONT} font-size="{size}" text-anchor="middle" '
+                       f'xml:space="preserve">{" ".join(spans)}</text>')
+            y += size * 1.5
     elif d.get("kind") == "choices":
         out = _frame()
         words = d["words"]

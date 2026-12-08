@@ -205,3 +205,14 @@ spelling_rules:
     step: 3
     explain: Ord, der ender på en i-lyd, skrives tit med -ig – hyggelig, farlig, ærlig.
     words: {hyggelig: hyggeli, farlig: farli, ærlig: ærli, venlig: venli, vigtig: vigti, sjælden: sjællen, rolig: roli, lykkelig: lykkeli}
+
+# sætninger at læse højt, i tre trin – vores egne, af ord barnet kender
+sentences:
+  1: [Mor ser en sæl., Far har en hat., Jeg kan se en ko., Du har en is., Vi ser en mus., Han har en bil.,
+      Hun har en kat., Det er en sol.]
+  2: [Katten sover i solen., Mor og far går en tur., Jeg kan lide is med jordbær., Hunden løber efter bolden.,
+      Vi skal på stranden i dag., Han har en rød bil., Fisken svømmer i søen., Der er en mus i huset.]
+  3: [Pigen tog sin cykel og kørte hen til skolen., Om vinteren falder der sne og vi bygger en snemand.,
+      Hesten løb hurtigt over den grønne mark., Min bedste ven kommer på besøg i morgen.,
+      Ugler kan se godt i mørket., Elefanten har en lang snabel., Vi spiste pandekager til morgenmad.,
+      Bamsen ligger i sengen og sover.]

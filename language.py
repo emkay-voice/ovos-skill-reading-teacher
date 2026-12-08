@@ -120,6 +120,8 @@ class Bank:
         # the most common words, known at a glance, by step: {1: [...], 2: [...]}
         self.common_words: Dict[int, List[str]] = {int(k): [str(w) for w in v]
                                                    for k, v in (data.get("common_words") or {}).items()}
+        self.sentences: Dict[int, List[str]] = {int(k): [str(x) for x in v]
+                                                 for k, v in (data.get("sentences") or {}).items()}
         self.spelling_rules: List[SpellingRule] = [
             SpellingRule(str(r["id"]), int(r.get("step", 1)), str(r.get("explain", "")),
                          tuple((str(k), str(v)) for k, v in (r.get("words") or {}).items()))
@@ -262,7 +264,7 @@ def _package(lang: str) -> Optional[dict]:
 
 def merge(ours: dict, extra: Optional[dict]) -> dict:
     """Our data with a data package's added: its words beside ours (ours win),
-    its common words after ours, its spelling rules after ours."""
+    its common words, sentences and spelling rules after ours."""
     if not extra:
         return ours
     out = dict(ours)
@@ -272,6 +274,11 @@ def merge(ours: dict, extra: Optional[dict]) -> dict:
         common.setdefault(int(k), [])
         common[int(k)] += [w for w in v if w not in common[int(k)]]
     out["common_words"] = common
+    sentences = {int(k): list(v) for k, v in (ours.get("sentences") or {}).items()}
+    for k, v in (extra.get("sentences") or {}).items():
+        sentences.setdefault(int(k), [])
+        sentences[int(k)] += [x for x in v if x not in sentences[int(k)]]
+    out["sentences"] = sentences
     out["spelling_rules"] = list(ours.get("spelling_rules") or []) + list(extra.get("spelling_rules") or [])
     out["credits"] = extra.get("credits", [])
     return out
