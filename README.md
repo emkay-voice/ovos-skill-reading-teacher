@@ -133,6 +133,13 @@ questions a lesson has, whether a level the learner knows starts with one
 done together, whether it is written on the screen, and whether the teacher
 answers questions asked of the assistant.
 
+Sounds on their own ("sss", "mmm") can't be written so a voice says them: most
+read "sss" as the letter's name. Each language therefore gives its sounds in
+IPA too, and where the text-to-speech takes phonemes (Piper's `[[…]]` – on
+Emkay's own Piper voices) the teacher says the sounds themselves. The setting
+`sounds_as_phonemes` is `"auto"` by default; `true` or `false` forces it.
+[tools/listen.py](tools/listen.py) lets you hear how a voice says them.
+
 ## Category
 **Education**
 

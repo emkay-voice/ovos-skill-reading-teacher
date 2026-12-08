@@ -58,7 +58,7 @@ def test_the_words_hold_together(lang):
         if w.syllables:
             assert "".join(w.syllables) == w.text, f"{w.text}: syllables {w.syllables}"
     for s in b.sounds.values():
-        assert s.say and s.written
+        assert s.say and s.written and s.ipa
     # a word that is also a command ("stop", "ja") would end the lesson
     commands = {p for phrases in AnswerReader(lang, None, [LOCALE]).vocab.values() for p in phrases}
     assert not commands & {w.text for w in b.words}

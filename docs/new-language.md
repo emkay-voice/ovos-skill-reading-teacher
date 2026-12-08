@@ -26,7 +26,7 @@ leaves those games out.
 | `silent_final_e` | `true` if a final e is often silent (English) | the same |
 | `letter_order`, `letters` | the order letters are taught in; each letter's name and a word that starts with it | letters, spelling out loud, "which letter comes after" |
 | `look_alike` | letters that are mixed up (`bd`, `pq`) | letters |
-| `sounds` | each sound: how it is said on its own (`say`), how it is written, a word it starts | first and last sound, blending, reading words |
+| `sounds` | each sound: how it is said on its own – as phonemes (`ipa`) and as text (`say`) – how it is written, a word it starts | first and last sound, blending, splitting words, reading words |
 | `words` | words with their rhyme, syllables and sounds | rhymes, syllables, sounds, blending, reading words, dictation |
 | `common_words` | the most common words, in steps | common words |
 | `spelling_rules` | each rule: a step, an explanation, words with their typical misspelling | spelling rules |
@@ -35,10 +35,18 @@ leaves those games out.
 
 What to look out for:
 
-- **Sounds said on their own.** `say` is what the voice reads aloud for a
-  sound – listen to it with the language's voice. Many voices say a
-  letter's name for a single consonant ("tee" for t); try spellings until
-  it sounds right.
+- **Sounds said on their own.** Most voices read a consonant written on its
+  own as the letter's name: "sss" comes out as "es es es". So each sound
+  has `ipa` – the sound in IPA, which a voice that takes phonemes says as
+  the sound itself (Piper's `[[sːː]]`) – and `say`, the text used where the
+  voice takes no phonemes. Listen to them with the language's voice:
+
+  ```
+  python tools/listen.py sv-SE path/to/sv_SE-nst-medium.onnx sounds-sv/
+  ```
+
+  says every sound in a few forms, the letters' names and some blended
+  words, and writes a page to listen through and pick from.
 - **Rhymes.** Words with the same `rhyme` rhyme. Group by how they sound,
   not how they are written (English *bear* and *chair*).
 - **Sounds of a word.** `sounds: s o l` – one entry per sound, not per

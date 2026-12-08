@@ -28,6 +28,9 @@ FALLBACK = "en-US"
 #: the engine a concept's example comes from
 CONCEPT_ENGINES = {"rhyme": "rhyme", "syllable": "syllables", "vowel": None, "consonant": None,
                    "silent_letter": "spelling"}
+#: text-to-speech that takes phonemes as [[IPA]] – sounds are then said as sounds
+#: (sss, mmm), not as the letters' names a voice reads "s" and "m" as
+PHONEME_TTS = ("ovos-tts-plugin-piper-browser",)
 #: the game offered after an answer in the pipeline
 QA_GAMES = {"rhyme": "rhyme", "rhyme_pair": "rhyme", "syllables": "syllables", "spell": "dictation"}
 
@@ -67,13 +70,27 @@ class ReadingTeacherSkill(TeacherSkill):
         # the engines read the words of whatever language is spoken right now
         return all_engines(lambda: self.reading().bank)
 
+    @property
+    def sounds_as_phonemes(self) -> bool:
+        """Say sounds as phonemes ([[sːː]])? "auto" (the default): when the
+        text-to-speech is one that takes them."""
+        choice = self.settings.get("sounds_as_phonemes", "auto")
+        if choice != "auto":
+            return bool(choice)
+        try:
+            from ovos_config import Configuration
+            return Configuration().get("tts", {}).get("module", "") in PHONEME_TTS
+        except Exception:
+            return False
+
     def _speech(self, lang) -> ReadingSpeech:
         if not hasattr(self, "_speeches"):
             self._speeches = {}
-        if lang not in self._speeches:
+        key = (lang, self.sounds_as_phonemes)
+        if key not in self._speeches:
             words = Renderer(lang, [self.locale_root])
-            self._speeches[lang] = ReadingSpeech(self.reading(lang).bank, words.line)
-        return self._speeches[lang]
+            self._speeches[key] = ReadingSpeech(self.reading(lang).bank, words.line, phonemes=key[1])
+        return self._speeches[key]
 
     def say_value(self, value, field, lang):
         return self._speech(lang).say(value, field)

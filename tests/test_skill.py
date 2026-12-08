@@ -163,3 +163,13 @@ def test_parents_get_the_whole_picture_as_a_pdf(skill, monkeypatch):
     import base64
     assert base64.b64decode(replies[-1].data["pdf"]).startswith(b"%PDF")
     assert replies[-1].data["file"].startswith("læsning")
+
+
+def test_sounds_as_phonemes_where_the_voice_takes_them(skill):
+    skill.settings["sounds_as_phonemes"] = True
+    assert skill.say_value(["s", "o", "l"], "sounds", "da-DK") == "[[sːː]] … [[oː]] … [[lːː]]"
+    assert skill.write_value(["s", "o", "l"], "sounds", "da-DK") == "s – o – l"     # the board: letters
+    skill.settings["sounds_as_phonemes"] = False
+    assert skill.say_value(["s", "o", "l"], "sounds", "da-DK") == "sss … o … lll"
+    skill.settings["sounds_as_phonemes"] = "auto"                              # the tests' TTS takes none
+    assert skill.say_value(["s"], "sounds", "da-DK") == "sss"
