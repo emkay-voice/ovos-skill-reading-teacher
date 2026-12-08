@@ -3,12 +3,16 @@
 > **Concept** – an idea being tried out: built, but not yet used day to day.
 > It may change a lot, or be dropped. Not in the Emkay store yet.
 
-A patient reading teacher by voice. It starts where reading starts – with the
-**sound games**: rhymes, clapping syllables, hearing the first and last sound
-of a word, and blending sounds into words. They are what children do out loud
-long before they read, so they need **no screen**: they work on any
-OpenVoiceOS device, in the car, at bedtime. It shows you how, plays one with
-you, then lets you practise – moving up and down the levels as you learn.
+A patient reading teacher by voice, from pre-school to the first school
+years. It starts where reading starts – with the **sound games**: rhymes,
+clapping syllables, hearing the first and last sound of a word, blending
+sounds into words, and listening to a story. They are what children do out
+loud long before they read, so they need **no screen**: they work on any
+OpenVoiceOS device, in the car, at bedtime. With a screen it goes on to
+**letters, reading words and sentences aloud** – Emkay hears the child read –
+the most common words, **dictation, spelling rules** and **reading
+comprehension**. It shows you how, plays one with you, then lets you
+practise – moving up and down the levels as you learn.
 Made for [Emkay](https://github.com/emkay-voice/emkay), works on any
 [OpenVoiceOS](https://openvoiceos.org).
 
@@ -25,6 +29,9 @@ the shared library behind Emkay's teachers, like the
 - "Let's clap syllables"
 - "Let's practise first sounds", "… last sounds"
 - "Let's blend sounds", "lad os trække lyde sammen"
+- "Teach me the letters", "let's read words", "let's read sentences"
+- "Let's do a dictation", "let's practise spelling rules", "let's practise sight words"
+- "Read me a story and ask me", "let's practise reading comprehension"
 - "Give me 5 rhyming questions"
 - "Rhyme quiz" – children take turns, each at their own level
 - "Show me all the reading examples" – every game with one example; "show me examples of blending" – that game at every level
@@ -35,17 +42,30 @@ Asked of the assistant at any time (OVOS common query):
 
 - "What rhymes with cat?" – "Cat rhymes with bat, hat, mat …" – "Shall we play a rhyming game?"
 - "How many syllables are in elephant?" – "Elephant is clapped el … e … phant. That's 3."
-- "How do you spell rhythm?"
-- "What is a syllable?", "what is a vowel?"
+- "How do you spell rhythm?" – and then "shall we do a little dictation?"
+- "Does cat rhyme with hat?", "how many letters are in elephant?", "what letter comes after m?"
+- "What is a syllable?", "what is a vowel?", "what is a silent letter?"
 
-## The sound games
+## The games
 
-| Game | Emkay says | The child answers |
-|---|---|---|
-| Rhymes | "Do *sun* and *fun* rhyme?" · "Which word rhymes with *cat*: *dog* or *hat*?" · "Say a word that rhymes with *bed*." | yes/no · a word · any rhyme – made-up ones count |
-| Syllables | "Clap the word *elephant*. How many claps?" | a number |
-| First and last sound | "Which word starts like *moon*: *milk* or *spoon*?" · "What sound does *moon* start with? Is it mmm, as in moon, or sss, as in sun?" | a word · the sound or its example word |
-| Blending | "Listen: sss … u … nnn. What word is it?" | the word (or one of two) |
+| Game | Emkay says | The child answers | Screen |
+|---|---|---|---|
+| Rhymes | "Do *sun* and *fun* rhyme?" · "Which word rhymes with *cat*: *dog* or *hat*?" · "Say a word that rhymes with *bed*." | yes/no · a word · any rhyme – made-up ones count | – |
+| Syllables | "Clap the word *elephant*. How many claps?" | a number | – |
+| First and last sound | "Which word starts like *moon*: *milk* or *spoon*?" · "What sound does *moon* start with? Is it mmm, as in moon, or sss, as in sun?" | a word · the sound or its example word | – |
+| Blending | "Listen: sss … u … nnn. What word is it?" | the word (or one of two) | – |
+| Listening | a short story read aloud, then "Who goes to the beach with Sam?" | a word, from two or three | – |
+| Letters | a letter, big: "Which letter is this? Is it em, as in moon, or en, as in nest?" · "Say a word that starts with it." | the name or the example word · any word | yes |
+| Read the word | a word: "Read the word on the screen." | the word, read aloud | yes |
+| Common words | "Read the word" · three words: "Find *said*. Is it the first, the second or the third?" | the word · its place | yes |
+| Read the sentence | a sentence, each word lighting up as it is read | the sentence, read aloud | yes |
+| Comprehension | a short story to read, then a question | a word, from two or three | yes |
+| Dictation | "Write the word *sun*." – the board shows only blanks | typed, or spelled out loud | keyboard, or none |
+| Spelling rules | "How do you spell *hoppe*: h o p p e or h o p e?" · "Write *duck*." | "the first one", or spelled · typed | – |
+
+On a device without a screen, the screen games are left out, and asking for
+one gets a sound game instead. Dictation asks for a written answer: a device
+with a keyboard can open it; anywhere else the word can be spelled out loud.
 
 **The child always answers with whole words or a choice**, never with a sound
 on its own: speech recognition hears "mmm" and slow "s … o … l" badly, but it
@@ -54,8 +74,12 @@ or by its place ("the first one").
 
 Wrong answers get a word about the typical mistake – a word that *starts*
 like it when a rhyme was asked for, the number of *letters* instead of claps,
-the sound from the other end of the word – then another go, then the answer
-worked out.
+the sound from the other end of the word, b for d, the misspelling that
+breaks a spelling rule (and the rule, explained), an answer from the wrong
+part of the story – then another go, then the answer worked out.
+
+On the screen, a letter is written big, a word with its sounds lighting up
+as Emkay sounds it out, a sentence with each word lit as it is read.
 
 [tools/transcript.py](tools/transcript.py) plays every game at every level as
 text – a quick way to read what Emkay says in a language.
@@ -65,8 +89,10 @@ text – a quick way to read what Emkay says in a language.
 The engines know no language. Everything a language needs is in
 `locale/<lang>/`: the dialogs, and **`reading.yaml`** – the vowels, each
 sound (how it is said on its own, how it is written, an example word), the
-letters' names, and a word list with each word's rhyme, syllables and sounds.
-A new language is a new `reading.yaml` and its dialogs.
+letters (their names, the order they are taught in), a word list with each
+word's rhyme, syllables and sounds, the most common words, spelling rules,
+sentences and short stories. A new language is a new `reading.yaml` and its
+dialogs – [docs/new-language.md](docs/new-language.md) shows how.
 
 Sounds and spelling can't be machine-translated: every language must be
 looked over by someone who speaks it. Until then its `reading.yaml` says
@@ -74,25 +100,27 @@ looked over by someone who speaks it. Until then its `reading.yaml` says
 both still waiting for that review. A language without words yet borrows the
 English games.
 
-The word lists are our own. Lists from elsewhere under CC BY or CC BY-SA
-(frequency lists, pronunciation dictionaries) never go in this code – they go
-in a data package, see ovos-teacher-core's
+The word lists, sentences and stories are our own. Lists from elsewhere
+under CC BY or CC BY-SA (frequency lists, pronunciation dictionaries) never
+go in this code – they go in a data package (registered as `reading-<lang>`),
+see ovos-teacher-core's
 [DATA.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/DATA.md).
 
 ## The curriculum
 
-Our own reading of what pre-school, the year before school and grade 1 work on
-with sounds – in Denmark, England and the US alike: rhymes and syllables
-first, then the first and the last sound, then blending
+Our own reading of what pre-school and the first school years work on in
+reading – in Denmark, England and the US alike: rhymes, syllables and
+listening to stories first, then the first and the last sound and blending,
+then letters, reading words, common words and dictation, then sentences,
+spelling rules and reading stories yourself
 ([curriculum/map.yaml](curriculum/map.yaml)).
 
 ## What comes next
 
-1. **The sound games** (this) – voice only.
-2. Letters, "read the word" and dictation, with the screen and a keyboard.
-3. Spelling rules, the most common words, and more answers in the pipeline.
-4. Sentences read word by word, and the whole picture for parents in the control panel.
-5. Reading comprehension, and more languages – each looked over by someone who speaks it.
+- Every language looked over by someone who speaks it – English and Danish
+  first ([#2](https://github.com/emkay-voice/ovos-skill-reading-teacher/issues/2)), then more of Emkay's languages.
+- Longer stories – maybe simplified fairy tales from Emkay's Andersen and
+  Grimm providers.
 
 ## Settings
 

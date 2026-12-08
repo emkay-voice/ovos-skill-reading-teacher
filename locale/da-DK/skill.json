@@ -6,14 +6,15 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Læselærer",
- "description": "En tålmodig læselærer med stemmen: rim, stavelser, første og sidste lyd og lydering – lydlegene før læsningen, uden skærm.",
+ "description": "En tålmodig læselærer med stemmen: lydlege uden skærm – rim, stavelser, lyde, lydering, historier – og med skærm bogstaver, at læse ord og sætninger højt, diktat og staveregler.",
  "examples": [
   "Lad os lege lydlege",
   "Lad os rime",
-  "Lad os klappe stavelser",
+  "Lær mig bogstaverne",
+  "Lad os læse ord",
+  "Læs en historie og spørg mig",
   "Hvad rimer på kat?",
-  "Hvor mange stavelser er der i elefant?",
-  "Det er Sofies tur"
+  "Hvordan staves hoppe?"
  ],
  "tags": [
   "emkay",

@@ -1,0 +1,2 @@
+Read the story "{title}" on the screen. {ask} Is it {words}?
+When you've read the story: {ask} Is it {words}?

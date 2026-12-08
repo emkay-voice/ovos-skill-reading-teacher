@@ -89,9 +89,9 @@ class Reading:
             return LETTER + found if found else None
         if all(c in self.bank.sounds for c in choices) and problem.question.endswith("_letter"):
             return self.bank.sound_heard(utterance, choices)
-        said = norm(utterance).split()
-        found = [(max(i for i, w in enumerate(said) if w == norm(c)), c) for c in choices if norm(c) in said]
-        return max(found)[1] if found else None     # the last one said
+        said = f" {norm(utterance)} "
+        found = [(said.rfind(f" {norm(c)} "), c) for c in choices if f" {norm(c)} " in said]
+        return max(found)[1] if found else None     # the last one said ("ice cream" too)
 
     # ---- questions asked of the whole assistant ----------------------------
     def question(self, utterance: str) -> Optional[dict]:

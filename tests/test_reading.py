@@ -8,6 +8,7 @@ from ovos_teacher_core.speech import AnswerReader
 from ovos_teacher_core.testing import check_curriculum, check_dialogs, check_engine, check_locale
 
 from ovos_skill_reading_teacher import language
+from ovos_skill_reading_teacher.language import norm
 from ovos_skill_reading_teacher.answers import Reading
 from ovos_skill_reading_teacher.engines import all_engines
 
@@ -28,7 +29,8 @@ def by_id(lang):
 
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "letters", "read_word", "dictation",
-                                 "common_words", "spelling", "read_sentence"])
+                                 "common_words", "spelling", "read_sentence",
+                                 "listening", "comprehension"])
 def test_engine(lang, eid):
     assert check_engine(by_id(lang)[eid], seeds=300) == []
 
@@ -66,6 +68,11 @@ def test_the_words_hold_together(lang):
     for sentences in b.sentences.values():
         for sentence in sentences:           # read aloud, a sentence must not sound like "stop" or "yes"
             assert reader.command(sentence) is None, sentence
+    for story in b.stories:
+        assert len(story.questions) >= 2
+        for q in story.questions:
+            assert q.source < len(story.text) and len(q.others) >= 1
+            assert not commands & {norm(x) for x in (q.answer, *q.others)}
     for r in b.spelling_rules:
         assert r.explain and len(r.words) >= 4
         assert all(right != wrong for right, wrong in r.words)
@@ -298,3 +305,16 @@ def test_a_sentence_is_read_word_for_word():
     assert e.check(p, " ".join(words[:-1])).verdict == "nearly"          # one word left out
     assert not e.check(p, " ".join(words[:2])).right
     assert len(p.steps) == len(p.drawing["words"]) + 1                   # word by word, then whole
+
+
+def test_a_story_and_a_question():
+    rd = Reading(LOCALE, "en-US")
+    e = by_id("en-US")["listening"]
+    for seed in range(40):
+        p = e.generate("longer", seed)
+        assert p.answer in p.choices and p.data["story"] and p.data["ask"]
+        assert rd.answer(f"I think it's {p.answer}", p) == p.answer
+        for wrong, mistake in p.mistakes.items():
+            assert mistake in ("wrong_part", "not_in_story")
+    assert by_id("en-US")["listening"].voice_fit == "voice"         # heard: no screen needed
+    assert by_id("en-US")["comprehension"].voice_fit == "screen"    # read: on the screen

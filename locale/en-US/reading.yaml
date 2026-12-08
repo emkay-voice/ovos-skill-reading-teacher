@@ -242,3 +242,42 @@ sentences:
       The horse ran fast across the green field., My best friend is coming to visit tomorrow.,
       Owls can see well in the dark., The elephant has a long trunk., We had pancakes for breakfast.,
       The teddy bear is asleep in bed.]
+
+# short stories with questions – our own. from: the sentence (from 0) the
+# answer is in; others: the other answers to choose between
+stories:
+  - id: mittens
+    step: 1
+    title: Mittens the cat
+    text: [Mittens is a little cat., She is black and white., Mittens lives with Ida., In the day she sleeps in the sun.]
+    questions:
+      - {ask: "What is the cat called?", answer: Mittens, others: [Ida, Sunny], from: 0}
+      - {ask: "Who does Mittens live with?", answer: Ida, others: [Mum, Sam], from: 2}
+      - {ask: "Where does Mittens sleep in the day?", answer: sun, others: [bed, garden], from: 3}
+  - id: beach
+    step: 1
+    title: A trip to the beach
+    text: [Sam and Dad go to the beach., Sam builds a castle in the sand., Dad swims in the sea., After that they eat apples.]
+    questions:
+      - {ask: "Who goes to the beach with Sam?", answer: Dad, others: [Mum, Ida], from: 0}
+      - {ask: "What does Sam build?", answer: castle, others: [house, car], from: 1}
+      - {ask: "What do they eat after that?", answer: apples, others: [cake, bread], from: 3}
+  - id: kite
+    step: 2
+    title: The red kite
+    text: [Sophie has a red kite., One day it is very windy., The kite flies high above the trees.,
+           Then the string breaks and the kite lands in a pond., A duck swims over and looks at it.]
+    questions:
+      - {ask: "What colour is the kite?", answer: red, others: [blue, green], from: 0}
+      - {ask: "What is the weather like that day?", answer: windy, others: [rainy, hot], from: 1}
+      - {ask: "Where does the kite land?", answer: pond, others: [field, roof], from: 3}
+      - {ask: "Who looks at the kite?", answer: duck, others: [dog, fish], from: 4}
+  - id: bear
+    step: 2
+    title: Little Bear can't sleep
+    text: [Little Bear could not sleep., He counted the stars in the sky., He counted to ten but he was still awake.,
+           Then Mother Bear came and sang him a song., Just before the song ended Little Bear was asleep.]
+    questions:
+      - {ask: "What did Little Bear count?", answer: stars, others: [sheep, birds], from: 1}
+      - {ask: "How far did he count?", answer: ten, others: [five, hundred], from: 2}
+      - {ask: "Who sang to him?", answer: Mother, others: [Father, Owl], from: 3}

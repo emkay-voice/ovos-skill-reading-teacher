@@ -1,8 +1,7 @@
-# Our own reading of what pre-school, the year before school and grade 1 work
-# on with sounds (phonological awareness) – in Denmark, England and the US
-# alike: rhymes and syllables first, then the first and last sound, then
+# Our own reading of what pre-school and the first school years work on in
+# reading – in Denmark, England and the US alike: rhymes and syllables first, then the first and last sound, then
 # blending; then the letters, reading words and writing them, the most common words,
-# the spelling rules and sentences.
+# the spelling rules, sentences – and understanding stories, heard and read.
 p3:
 - {goal: rhymes_and_songs, kind: oral, activity: activity_rhymes_and_songs}
 p4:
@@ -12,6 +11,8 @@ p4:
   practise: [syllables/up_to_2]
 - goal: hear_first_sound
   practise: [sounds/first_same_word]
+- goal: listen_to_stories
+  practise: [listening/short]
 k:
 - goal: find_rhymes
   practise: [rhyme/pick_of_three, rhyme/hear_tricky, rhyme/find]
@@ -31,6 +32,8 @@ k:
   practise: [read_word/two_and_three]
 - goal: common_words_first
   practise: [common_words/first_read, common_words/first_find]
+- goal: listen_longer
+  practise: [listening/longer]
 g1:
 - goal: rhymes_tricky
   practise: [rhyme/pick_tricky, rhyme/find_longer]
@@ -52,6 +55,8 @@ g1:
   practise: [spelling/first_choose]
 - goal: read_short_sentences
   practise: [read_sentence/short]
+- goal: read_stories
+  practise: [comprehension/short]
 g2:
 - goal: syllables_very_long
   practise: [syllables/long_words]
@@ -65,6 +70,8 @@ g2:
   practise: [spelling/first_write, spelling/more_choose]
 - goal: read_sentences
   practise: [read_sentence/longer]
+- goal: read_longer_stories
+  practise: [comprehension/longer]
 g3:
 - goal: write_any_words
   practise: [dictation/not_as_they_sound]
