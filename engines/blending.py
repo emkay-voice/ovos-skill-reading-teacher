@@ -38,9 +38,12 @@ class Blending(WordEngine):
             hints.append(Step("hint_blending_rhyme", {"rhyme": rng.choice(rhymes).text}))
         else:
             hints.append(Step("hint_blending_first", {"first": word.sounds[0], "count": len(word.sounds)}))
+        # with a screen: a blank per sound, then the letters lit as the sounds are said again
+        steps = [Step("segment_sound", {"sound": s}) for s in word.sounds] + [Step("blending_join", dict(data))]
         p = Problem(question="blending_" + params["mode"], data=data, answer=word.text,
-                    display=" – ".join(b.sounds[s].written for s in word.sounds) + " → ?",
-                    steps=[Step("blending_join", dict(data))], hints=hints)
+                    display=" – ".join("_" * len(b.sounds[s].written) for s in word.sounds) + " → ?",
+                    drawing={"kind": "word", "parts": [b.sounds[s].written for s in word.sounds], "hidden": True},
+                    steps=steps, hints=hints)
         if params["mode"] == "pick":
             same_length = [w for w in pool if len(w.sounds) == len(word.sounds) and w != word]
             wrong = pick(rng, close, params["options"] - 1)

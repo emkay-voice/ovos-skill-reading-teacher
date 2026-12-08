@@ -1,0 +1,13 @@
+# Taking words apart into their sounds: counting them, then the middle one.
+- id: count_short
+  grade: k
+  params: {mode: count, min_sounds: 2, max_sounds: 3}
+- id: middle
+  grade: k
+  params: {mode: middle, options: 2}
+- id: count_longer
+  grade: g1
+  params: {mode: count, min_sounds: 3, max_sounds: 5}
+- id: middle_tricky
+  grade: g1
+  params: {mode: middle, options: 3}

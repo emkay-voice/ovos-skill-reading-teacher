@@ -5,3 +5,6 @@
 - id: longer
   grade: g2
   params: {step: 2}
+- id: fairy_tales
+  grade: g3
+  params: {step: 3}

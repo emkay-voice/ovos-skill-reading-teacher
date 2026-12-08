@@ -16,7 +16,7 @@ from .engines.letters import LETTER
 from .language import norm
 
 #: answers given in writing: typed, or spelled out loud
-WRITTEN = {"dictation", "spelling_write"}
+WRITTEN = {"dictation", "dictation_sentence", "spelling_write"}
 ORDINALS = (("choice_first", 0), ("choice_second", 1), ("choice_third", 2), ("choice_last", -1))
 
 
@@ -50,7 +50,7 @@ class Reading:
         if problem.kind == CHOICE:
             return self._choice(utterance, problem)
         if problem.kind == TEXT:
-            if problem.question == "read_sentence":
+            if problem.question in ("read_sentence", "dictation_sentence"):
                 return text                                  # the whole sentence, read
             if problem.question in WRITTEN:
                 spelled = self.bank.spelled(utterance)     # spelled out loud: "kå, a, te"
@@ -87,7 +87,7 @@ class Reading:
         if all(c.startswith(LETTER) for c in choices):
             found = self.bank.letter_heard(utterance, [c[len(LETTER):] for c in choices])
             return LETTER + found if found else None
-        if all(c in self.bank.sounds for c in choices) and problem.question.endswith("_letter"):
+        if all(c in self.bank.sounds for c in choices) and problem.question.endswith(("_letter", "_middle")):
             return self.bank.sound_heard(utterance, choices)
         said = f" {norm(utterance)} "
         found = [(said.rfind(f" {norm(c)} "), c) for c in choices if f" {norm(c)} " in said]

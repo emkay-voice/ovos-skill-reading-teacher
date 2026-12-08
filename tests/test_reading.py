@@ -28,7 +28,7 @@ def by_id(lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-@pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "letters", "read_word", "dictation",
+@pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "segmenting", "letters", "read_word", "dictation",
                                  "common_words", "spelling", "read_sentence",
                                  "listening", "comprehension"])
 def test_engine(lang, eid):
@@ -318,3 +318,55 @@ def test_a_story_and_a_question():
             assert mistake in ("wrong_part", "not_in_story")
     assert by_id("en-US")["listening"].voice_fit == "voice"         # heard: no screen needed
     assert by_id("en-US")["comprehension"].voice_fit == "screen"    # read: on the screen
+
+
+# ---- splitting words, more on the screen, sentences to write, fairy tales ------
+
+def test_counting_sounds_not_letters():
+    e = by_id("en-US")["segmenting"]
+    for seed in range(100):
+        p = e.generate("count_longer", seed)
+        if p.data["word"] == "fish":                    # f i sh: three sounds, four letters
+            assert p.answer == 3 and e.check(p, 4).mistake == "one_sound_too_many"
+            return
+    p = e.generate("count_short", 0)
+    assert p.answer == len(p.data["sounds"])
+
+
+def test_the_middle_sound():
+    rd = Reading(LOCALE, "da-DK")
+    e = by_id("da-DK")["segmenting"]
+    p = e.generate("middle", 3)
+    word = rd.bank.word(p.data["word"])
+    assert p.answer == word.sounds[1]
+    assert rd.answer(f"som i {rd.bank.sounds[p.answer].example}", p) == p.answer
+
+
+def test_the_screen_hides_what_is_asked():
+    from ovos_skill_reading_teacher import drawing
+    p = by_id("da-DK")["blending"].generate("short_words", 1)
+    hidden = drawing.draw({"drawing": p.drawing, "step": -1})
+    assert p.answer not in hidden and "<rect" in hidden            # blanks, not the word
+    p = by_id("da-DK")["syllables"].generate("up_to_3", 1)
+    whole = drawing.draw({"drawing": p.drawing, "step": -1})
+    clapped = drawing.draw({"drawing": p.drawing, "step": 0})
+    assert whole.count("<path") == 0 and clapped.count("<path") == len(p.drawing["parts"])   # an arc a clap
+
+
+def test_a_sentence_to_write():
+    rd = Reading(LOCALE, "en-US")
+    e = by_id("en-US")["dictation"]
+    p = e.generate("short_sentences", 2)
+    assert "_" in p.display and p.answer not in p.display
+    heard = rd.answer(p.answer.lower(), p, e)
+    assert e.check(p, heard).right
+    assert e.check(p, " ".join(heard.split()[1:])).verdict == "nearly"
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_fairy_tales_retold(lang):
+    b = language.load(LOCALE, lang)
+    tales = [s for s in b.stories if s.step == 3]
+    assert len(tales) == 5
+    p = by_id(lang)["listening"].generate("fairy_tales", 0)
+    assert p.data["title"] in [t.title for t in tales]

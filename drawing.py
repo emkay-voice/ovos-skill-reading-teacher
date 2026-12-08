@@ -35,6 +35,66 @@ def _caption(board):
             f'text-anchor="middle">{escape(line)}</text>')
 
 
+def _word(d, step):
+    """A word, its sounds spaced. ``together``: written whole until it is
+    worked out; ``hidden``: a blank per sound until then (blending – the
+    child hears it, the screen mustn't read it to them); ``mark``: the sound
+    the question is about, lit once it is worked out."""
+    parts, mark = d["parts"], d.get("mark")
+    n, out = len(parts), []
+    size = min(200, int((W - 120) / max(1, sum(len(p) for p in parts) * 0.62 + 0.35 * (n - 1))))
+    y = 300 + size * 0.36
+    if step < 0 and d.get("together"):
+        return [f'<text x="{W / 2}" y="{y:.0f}" {FONT} font-size="{size}" font-weight="bold" fill="{TEXT}" '
+                f'text-anchor="middle">{escape("".join(parts))}</text>']
+    char, gap = size * 0.62, size * 0.35
+    x = (W - (sum(len(p) for p in parts) * char + gap * (n - 1))) / 2
+    whole = step >= n
+    for i, part in enumerate(parts):
+        width = len(part) * char
+        if step < 0 and d.get("hidden"):
+            out.append(f'<rect x="{x + 6:.0f}" y="{300 + size * 0.42:.0f}" width="{width - 12:.0f}" height="10" '
+                       f'rx="5" fill="{DIM}"/>')
+            x += width + gap
+            continue
+        if mark is not None and step >= 0:
+            lit, colour = i == mark % n, (ACCENT if i == mark % n else DIM)
+        else:
+            lit = whole or 0 <= i <= step
+            colour = TEXT if whole or step < 0 else (ACCENT if lit else DIM)
+        weight = ' font-weight="bold"' if lit or step < 0 else ""
+        out.append(f'<text x="{x + width / 2:.0f}" y="{y:.0f}" {FONT} font-size="{size}"{weight} fill="{colour}" '
+                   f'text-anchor="middle">{escape(part)}</text>')
+        if lit and not whole and mark is None:
+            out.append(f'<rect x="{x:.0f}" y="{300 + size * 0.5:.0f}" width="{width:.0f}" height="8" rx="4" '
+                       f'fill="{ACCENT}"/>')
+        x += width + gap
+    return out
+
+
+def _syllables(parts, step):
+    """A word whole; once it is clapped, its syllables apart with an arc
+    under each – one arc, one clap."""
+    word = "".join(parts)
+    size = min(180, int((W - 120) / max(1, len(word) * 0.62 + 0.5 * (len(parts) - 1))))
+    y = 290 + size * 0.36
+    if step < 0:
+        return [f'<text x="{W / 2}" y="{y:.0f}" {FONT} font-size="{size}" font-weight="bold" fill="{TEXT}" '
+                f'text-anchor="middle">{escape(word)}</text>']
+    char, gap, out = size * 0.62, size * 0.5, []
+    x = (W - (len(word) * char + gap * (len(parts) - 1))) / 2
+    for part in parts:
+        width = len(part) * char
+        out.append(f'<text x="{x + width / 2:.0f}" y="{y:.0f}" {FONT} font-size="{size}" font-weight="bold" '
+                   f'fill="{TEXT}" text-anchor="middle">{escape(part)}</text>')
+        top = y + size * 0.22
+        out.append(f'<path d="M{x + 4:.0f} {top:.0f} Q{x + width / 2:.0f} {top + size * 0.45:.0f} '
+                   f'{x + width - 4:.0f} {top:.0f}" fill="none" stroke="{ACCENT}" stroke-width="8" '
+                   f'stroke-linecap="round"/>')
+        x += width + gap
+    return out
+
+
 def draw(board: dict):
     """The board as SVG, or None when it isn't a letter or a word."""
     d = board.get("drawing") or {}
@@ -43,24 +103,9 @@ def draw(board: dict):
         out.append(f'<text x="{W / 2}" y="370" {FONT} font-size="340" font-weight="bold" fill="{TEXT}" '
                    f'text-anchor="middle">{escape(d["text"])}</text>')
     elif d.get("kind") == "word":
-        out = _frame()
-        parts = d["parts"]
-        step = board.get("step", -1)
-        size = min(200, int((W - 120) / max(1, sum(len(p) for p in parts) * 0.62 + 0.35 * (len(parts) - 1))))
-        char, gap = size * 0.62, size * 0.35
-        x = (W - (sum(len(p) for p in parts) * char + gap * (len(parts) - 1))) / 2
-        whole = step >= len(parts)               # the word said whole: all lit
-        for i, part in enumerate(parts):
-            lit = whole or 0 <= i <= step
-            colour = TEXT if whole or step < 0 else (ACCENT if lit else DIM)
-            weight = ' font-weight="bold"' if lit or step < 0 else ""
-            width = len(part) * char
-            out.append(f'<text x="{x + width / 2:.0f}" y="{300 + size * 0.36:.0f}" {FONT} font-size="{size}"'
-                       f'{weight} fill="{colour}" text-anchor="middle">{escape(part)}</text>')
-            if lit and not whole:
-                out.append(f'<rect x="{x:.0f}" y="{300 + size * 0.5:.0f}" width="{width:.0f}" height="8" '
-                           f'rx="4" fill="{ACCENT}"/>')
-            x += width + gap
+        out = _frame() + _word(d, board.get("step", -1))
+    elif d.get("kind") == "syllables":
+        out = _frame() + _syllables(d["parts"], board.get("step", -1))
     elif d.get("kind") == "sentence":
         out = _frame()
         words, step = d["words"], board.get("step", -1)

@@ -23,7 +23,7 @@ class Syllables(WordEngine):
         n = len(word.syllables)
         data = {"word": word.text, "parts": list(word.syllables), "count": n}
         p = Problem(question="syllables", data=data, answer=n, kind=NUMBER,
-                    display=f"{word.text} → ?",
+                    display=f"{word.text} → ?", drawing={"kind": "syllables", "parts": list(word.syllables)},
                     steps=[Step("syllables_clap", data)],
                     hints=[Step("hint_syllables_slow", {"word": word.text}),
                            Step("hint_syllables_first", {"word": word.text, "part": word.syllables[0]})])

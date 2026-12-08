@@ -34,6 +34,10 @@ k:
   practise: [common_words/first_read, common_words/first_find]
 - goal: listen_longer
   practise: [listening/longer]
+- goal: count_sounds
+  practise: [segmenting/count_short]
+- goal: middle_sound
+  practise: [segmenting/middle]
 g1:
 - goal: rhymes_tricky
   practise: [rhyme/pick_tricky, rhyme/find_longer]
@@ -57,6 +61,10 @@ g1:
   practise: [read_sentence/short]
 - goal: read_stories
   practise: [comprehension/short]
+- goal: count_sounds_longer
+  practise: [segmenting/count_longer, segmenting/middle_tricky]
+- goal: listen_to_fairy_tales
+  practise: [listening/fairy_tales]
 g2:
 - goal: syllables_very_long
   practise: [syllables/long_words]
@@ -79,6 +87,10 @@ g3:
   practise: [spelling/more_write]
 - goal: read_long_sentences
   practise: [read_sentence/long]
+- goal: write_sentences
+  practise: [dictation/short_sentences, dictation/sentences]
+- goal: read_fairy_tales
+  practise: [comprehension/fairy_tales]
 g4:
 - goal: spelling_all_rules
   practise: [spelling/all_write]
