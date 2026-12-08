@@ -1,0 +1,275 @@
+# Der Leselehrer auf Deutsch – unsere eigenen Listen (Apache-2.0).
+#
+# Beta, noch nicht durchgesehen: die Laute ("say") müssen mit der Stimme
+# angehört werden, und eine Lehrkraft sollte Reime, Silben und Laute prüfen
+# (z. B. das stimmhafte s am Wortanfang). Was die Felder bedeuten, steht in
+# language.py.
+reviewed: false
+
+vowels: a e i o u y ä ö ü
+
+letter_order: m a l o s i r e u n t f h w d b p g k j z ä ö ü c v y x q
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: Affe}
+  b: {name: be, example: Ball}
+  c: {name: ze, example: Clown}
+  d: {name: de, example: Dach}
+  e: {name: e, example: Esel}
+  f: {name: ef, example: Fisch}
+  g: {name: ge, example: Gans}
+  h: {name: ha, example: Haus}
+  i: {name: i, example: Igel}
+  j: {name: jot, example: Jacke}
+  k: {name: ka, example: Katze}
+  l: {name: el, example: Löwe}
+  m: {name: em, example: Maus}
+  n: {name: en, example: Nase}
+  o: {name: o, example: Ofen}
+  p: {name: pe, example: Pilz}
+  q: {name: ku, example: Qualle}
+  r: {name: er, example: Rose}
+  s: {name: es, example: Sonne}
+  t: {name: te, example: Tisch}
+  u: {name: u, example: Uhr}
+  v: {name: fau, example: Vogel}
+  w: {name: we, example: Wal}
+  x: {name: ix, example: Xylofon}
+  y: {name: ypsilon, example: Yak}
+  z: {name: zett, example: Zebra}
+  ä: {name: ä, example: Ähre}
+  ö: {name: ö, example: Öl}
+  ü: {name: ü, example: Übung}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: Sonne}
+  m: {say: mmm, ipa: mːː, example: Maus}
+  n: {say: nnn, ipa: nːː, example: Nase}
+  l: {say: lll, ipa: lːː, example: Löwe}
+  f: {say: fff, ipa: fːː, example: Fisch}
+  w: {say: www, ipa: vːː, example: Wal}
+  r: {say: rrr, ipa: ʁːː, example: Rose}
+  sch: {say: sch, ipa: ʃːː, name: sch, example: Schaf}
+  h: {say: h, ipa: hə, example: Haus}
+  j: {say: j, ipa: jːː, example: Jacke}
+  k: {say: k, ipa: kʰ, example: Katze}
+  t: {say: t, ipa: tʰ, example: Tisch}
+  p: {say: p, ipa: pʰ, example: Pilz}
+  b: {say: b, ipa: bə, example: Ball}
+  d: {say: d, ipa: də, example: Dach}
+  g: {say: g, ipa: ɡə, example: Gans}
+  a: {say: a, ipa: aː, example: Affe}
+  e: {say: e, ipa: eː, example: Esel}
+  i: {say: i, ipa: iː, example: Igel}
+  o: {say: o, ipa: oː, example: Ofen}
+  u: {say: u, ipa: uː, example: Uhr}
+  ä: {say: ä, ipa: ɛː, example: Ähre}
+  ö: {say: ö, ipa: øː, example: Öl}
+  ü: {say: ü, ipa: yː, example: Übung}
+  au: {say: au, ipa: aʊ, name: au, example: Auto}
+  ei: {say: ei, ipa: aɪ, name: ei, example: Eis}
+
+words:
+  # Reime
+  Haus: {rhyme: aus, sounds: h au s, syllables: Haus}
+  Maus: {rhyme: aus, sounds: m au s}
+  Laus: {rhyme: aus, sounds: l au s}
+  raus: {rhyme: aus, sounds: r au s}
+  Hut: {rhyme: ut, sounds: h u t, syllables: Hut}
+  gut: {rhyme: ut, sounds: g u t}
+  Mut: {rhyme: ut, sounds: m u t}
+  Hose: {rhyme: ose, sounds: h o s e, syllables: Ho-se}
+  Rose: {rhyme: ose, sounds: r o s e, syllables: Ro-se}
+  Dose: {rhyme: ose, sounds: d o s e, syllables: Do-se}
+  Fisch: {rhyme: isch, sounds: f i sch, syllables: Fisch}
+  Tisch: {rhyme: isch, sounds: t i sch}
+  Ball: {rhyme: all}
+  Stall: {rhyme: all}
+  Knall: {rhyme: all}
+  Hand: {rhyme: and, sounds: h a n d}
+  Sand: {rhyme: and, sounds: s a n d}
+  Land: {rhyme: and, sounds: l a n d}
+  Band: {rhyme: and, sounds: b a n d}
+  Bein: {rhyme: ein, sounds: b ei n}
+  klein: {rhyme: ein, sounds: k l ei n}
+  Stein: {rhyme: ein}
+  Kuh: {rhyme: uh}
+  Schuh: {rhyme: uh}
+  Nase: {rhyme: ase, sounds: n a s e, syllables: Na-se}
+  Hase: {rhyme: ase, sounds: h a s e, syllables: Ha-se}
+  Vase: {rhyme: ase, syllables: Va-se}
+  Katze: {rhyme: atze, syllables: Kat-ze}
+  Tatze: {rhyme: atze, syllables: Tat-ze}
+  Glatze: {rhyme: atze, syllables: Glat-ze}
+  Rad: {rhyme: ad, sounds: r a d}
+  Bad: {rhyme: ad, sounds: b a d}
+  Nest: {rhyme: est, sounds: n e s t}
+  Fest: {rhyme: est, sounds: f e s t}
+  Rest: {rhyme: est, sounds: r e s t}
+  Bett: {rhyme: ett}
+  nett: {rhyme: ett}
+  Kanne: {rhyme: anne, syllables: Kan-ne}
+  Tanne: {rhyme: anne, syllables: Tan-ne}
+  Pfanne: {rhyme: anne, syllables: Pfan-ne}
+  # Laute (Anlaut, Endlaut, Lautieren)
+  Oma: {sounds: o m a, syllables: O-ma}
+  Opa: {sounds: o p a, syllables: O-pa}
+  Mama: {sounds: m a m a, syllables: Ma-ma}
+  Ente: {sounds: e n t e, syllables: En-te}
+  rot: {sounds: r o t}
+  Blume: {sounds: b l u m e, syllables: Blu-me}
+  Salat: {sounds: s a l a t, syllables: Sa-lat, rhyme: ad}
+  Limo: {sounds: l i m o, syllables: Li-mo}
+  Schaf: {sounds: sch a f}
+  # Silben
+  Tiger: {syllables: Ti-ger}
+  Affe: {syllables: Af-fe}
+  Melone: {syllables: Me-lo-ne}
+  Banane: {syllables: Ba-na-ne}
+  Elefant: {syllables: E-le-fant, rhyme: and}
+  Karotte: {syllables: Ka-rot-te}
+  Tomate: {syllables: To-ma-te}
+  Giraffe: {syllables: Gi-raf-fe}
+  Papagei: {syllables: Pa-pa-gei}
+  Krokodil: {syllables: Kro-ko-dil}
+  Schmetterling: {syllables: Schmet-ter-ling}
+  Telefon: {syllables: Te-le-fon}
+  Känguru: {syllables: Kän-gu-ru}
+  Makkaroni: {syllables: Mak-ka-ro-ni}
+  Radiergummi: {syllables: Ra-dier-gum-mi}
+  Gummibärchen: {syllables: Gum-mi-bär-chen}
+  Marienkäfer: {syllables: Ma-ri-en-kä-fer}
+  Dinosaurier: {syllables: Di-no-sau-ri-er}
+  Wassermelone: {syllables: Was-ser-me-lo-ne}
+
+common_words:
+  1: [der, die, das, und, ist, ich, du, er, sie, es, wir, ein, eine, in, mit, auf, zu, hat, im, nicht]
+  2: [was, wie, wo, war, sind, haben, kann, will, Mama, Papa, hier, da, aus, an, von, für, mein, dein, groß, klein,
+      alle, sehr, auch, noch, oder, aber, wenn, dann, schon, heute]
+  3: [weil, immer, nie, etwas, viele, zusammen, warum, welche, könnte, würde, sollte, wieder, zwischen, unter, über,
+      Abend, Morgen, Schule, Freund, Wasser, gemacht, gesagt, geht, kommt, durch, sehen, laufen, spielen, schreiben, fragen]
+
+spelling_rules:
+  - id: double
+    step: 1
+    explain: Nach einem kurzen Vokal schreibt man oft zwei gleiche Konsonanten – Ball, Bett, Sonne.
+    words: {Ball: Bal, Bett: Bet, Mutter: Muter, Sonne: Sone, Tasse: Tase, Puppe: Pupe}
+  - id: ck
+    step: 1
+    explain: Nach einem kurzen Vokal schreibt man den k-Laut als ck – Decke, Socke, Zucker.
+    words: {Decke: Deke, Socke: Soke, Glocke: Gloke, Zucker: Zuker, Jacke: Jake}
+  - id: ie
+    step: 2
+    explain: Ein langes i schreibt man meistens ie – Biene, Brief, Spiel.
+    words: {Biene: Bine, Brief: Brif, Spiel: Spil, Wiese: Wise, Tier: Tir, lieb: lib}
+  - id: h
+    step: 2
+    explain: In manchen Wörtern zeigt ein stummes h, dass der Vokal lang ist – Kuh, Uhr, Zahn.
+    words: {Kuh: Ku, Schuh: Schu, Uhr: Ur, Zahn: Zan, Huhn: Hun, fahren: faren}
+  - id: end_dgb
+    step: 3
+    explain: Am Ende hört man oft t, k oder p, schreibt aber d, g oder b – verlängere das Wort – Hund, Hunde.
+    words: {Hund: Hunt, Wald: Walt, Berg: Berk, Kind: Kint, Korb: Korp, Tag: Tak}
+
+sentences:
+  1: [Ich sehe eine Katze., Mama hat einen Hut., Papa kann rennen., Der Hund ist groß., Wir sitzen auf einer Matte.,
+      Ein Schwein ist im Schlamm., Die Sonne ist warm., Ich sehe einen Fisch., Mama hat eine Tasse., Wir sehen einen Fuchs.,
+      Papa hat einen Bus., Ich habe einen Stift.]
+  2: [Die Katze schläft in der Sonne., Wir gingen mit Papa in den Park., Der Hund rannte dem Ball hinterher.,
+      Ich mag Eis mit Erdbeeren., Der Fisch schwimmt im Teich., Im Haus ist eine Maus., Sie hat ein rotes Fahrrad.,
+      Wir spielen im Sand., Die Eule sitzt im Baum., Wir essen im Garten zu Mittag., Meine Katze heißt Minka.,
+      Sophie spielt mit ihrem Teddy.]
+  3: [Das Mädchen fuhr mit dem Fahrrad bis zur Schule., Im Winter fällt Schnee und wir bauen einen Schneemann.,
+      Das Pferd lief schnell über die grüne Wiese., Morgen kommt mein bester Freund zu Besuch., Eulen sehen im Dunkeln gut.,
+      Der Elefant hat einen langen Rüssel., Zum Frühstück gab es Pfannkuchen., Der Teddy schläft im Bett.,
+      Wenn es regnet ziehen wir Gummistiefel an., Opa liest uns jeden Abend ein Märchen vor., Im Sommer baden wir im Meer.,
+      Der Hund versteckt seinen Knochen im Garten.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Die Katze Minka
+    text: [Minka ist eine kleine Katze., Sie ist schwarz und weiß., Minka wohnt bei Ida., Am Tag schläft sie in der Sonne.]
+    questions:
+      - {ask: "Wie heißt die Katze?", answer: Minka, others: [Ida, Mieze], from: 0}
+      - {ask: "Bei wem wohnt Minka?", answer: Ida, others: [Mama, Sam], from: 2}
+      - {ask: "Wo schläft Minka am Tag?", answer: Sonne, others: [Bett, Garten], from: 3}
+  - id: beach
+    step: 1
+    title: Ein Ausflug ans Meer
+    text: [Sam und Papa fahren ans Meer., Sam baut eine Burg im Sand., Papa schwimmt im Wasser., Danach essen sie Äpfel.]
+    questions:
+      - {ask: "Wer fährt mit Sam ans Meer?", answer: Papa, others: [Mama, Ida], from: 0}
+      - {ask: "Was baut Sam?", answer: Burg, others: [Haus, Auto], from: 1}
+      - {ask: "Was essen sie danach?", answer: Äpfel, others: [Kuchen, Brot], from: 3}
+  - id: kite
+    step: 2
+    title: Der rote Drachen
+    text: [Sophie hat einen roten Drachen., Eines Tages ist es sehr windig., Der Drachen fliegt hoch über die Bäume.,
+           Dann reißt die Schnur und der Drachen landet in einem Teich., Eine Ente schwimmt herbei und schaut ihn an.]
+    questions:
+      - {ask: "Welche Farbe hat der Drachen?", answer: roten, others: [blauen, grünen], from: 0}
+      - {ask: "Wie ist das Wetter an dem Tag?", answer: windig, others: [regnerisch, heiß], from: 1}
+      - {ask: "Wo landet der Drachen?", answer: Teich, others: [Feld, Dach], from: 3}
+      - {ask: "Wer schaut den Drachen an?", answer: Ente, others: [Hund, Fisch], from: 4}
+  - id: bear
+    step: 2
+    title: Der kleine Bär kann nicht schlafen
+    text: [Der kleine Bär konnte nicht schlafen., Er zählte die Sterne am Himmel., Er zählte bis zehn aber er war immer noch wach.,
+           Dann kam Mama Bär und sang ihm ein Lied., Kurz bevor das Lied zu Ende war schlief der kleine Bär.]
+    questions:
+      - {ask: "Was hat der kleine Bär gezählt?", answer: Sterne, others: [Schafe, Vögel], from: 1}
+      - {ask: "Bis wohin hat er gezählt?", answer: zehn, others: [fünf, hundert], from: 2}
+      - {ask: "Wer hat ihm etwas vorgesungen?", answer: Mama, others: [Papa, Eule], from: 3}
+  # Stufe 3: Märchen von Hans Christian Andersen und den Brüdern Grimm, kurz
+  # mit eigenen Worten nacherzählt (die Originale sind gemeinfrei – ganz erzählen
+  # sie die Andersen- und Grimm-Skills)
+  - id: ugly_duckling
+    step: 3
+    title: Das hässliche Entlein
+    text: [Eine Ente brütet am See ihre Eier aus., Aus dem größten Ei kommt ein großes graues Küken.,
+           Die anderen Entlein ärgern es und sagen es sei hässlich., Das graue Entlein läuft weg und ist den ganzen Winter allein.,
+           Als der Frühling kommt sieht es sich im Wasser., Es ist ein wunderschöner weißer Schwan geworden.]
+    questions:
+      - {ask: "Welche Farbe hat das Küken als es aus dem Ei kommt?", answer: graues, others: [weißes, gelbes], from: 1}
+      - {ask: "Wann ist das Entlein allein?", answer: Winter, others: [Sommer, Nacht], from: 3}
+      - {ask: "Was ist aus dem Entlein geworden?", answer: Schwan, others: [Ente, Gans], from: 5}
+  - id: princess
+    step: 3
+    title: Die Prinzessin auf der Erbse
+    text: [Ein Prinz will eine echte Prinzessin heiraten., An einem regnerischen Abend klopft ein nasses Mädchen an das Schlosstor.,
+           Sie sagt sie sei eine echte Prinzessin., Die Königin legt eine Erbse unter zwanzig Matratzen.,
+           Am Morgen sagt das Mädchen sie habe schlecht geschlafen auf etwas Hartem., Da wissen alle dass sie eine echte Prinzessin ist.]
+    questions:
+      - {ask: "Was legt die Königin unter die Matratzen?", answer: Erbse, others: [Stein, Buch], from: 3}
+      - {ask: "Wie ist das Wetter als das Mädchen kommt?", answer: regnerischen, others: [sonnigen, verschneiten], from: 1}
+      - {ask: "Wie viele Matratzen sind es?", answer: zwanzig, others: [zehn, fünf], from: 3}
+  - id: emperor
+    step: 3
+    title: Des Kaisers neue Kleider
+    text: [Zwei Betrüger sagen sie können einen ganz besonderen Stoff weben., Nur kluge Leute können ihn sehen sagen sie.,
+           Der Kaiser sieht gar nichts aber er sagt nichts., Er geht in seinen neuen Kleidern durch die Stadt.,
+           Ein kleines Kind ruft dass der Kaiser gar nichts anhat., Da lacht die ganze Stadt.]
+    questions:
+      - {ask: "Wer ruft dass der Kaiser nichts anhat?", answer: Kind, others: [Soldat, Königin], from: 4}
+      - {ask: "Was wollen die Betrüger weben?", answer: Stoff, others: [Teppich, Hut], from: 0}
+      - {ask: "Was macht die ganze Stadt am Ende?", answer: lacht, others: [weint, singt], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Rotkäppchen
+    text: [Rotkäppchen will seine Großmutter im Wald besuchen., Es hat einen Korb mit Kuchen und Saft., Unterwegs trifft es einen Wolf.,
+           Der Wolf läuft zum Haus der Großmutter und legt sich in ihr Bett.,
+           Rotkäppchen findet dass die Großmutter sehr große Ohren und Zähne hat., Ein Jäger kommt vorbei und rettet die beiden.]
+    questions:
+      - {ask: "Wen will Rotkäppchen besuchen?", answer: Großmutter, others: [Tante, Freundin], from: 0}
+      - {ask: "Wen trifft es im Wald?", answer: Wolf, others: [Bär, Fuchs], from: 2}
+      - {ask: "Wer rettet die beiden am Ende?", answer: Jäger, others: [Bäcker, König], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hänsel und Gretel
+    text: [Hänsel und Gretel verlaufen sich im großen Wald., Sie finden ein Haus aus Kuchen und Süßigkeiten., In dem Haus wohnt eine böse Hexe.,
+           Die Hexe sperrt Hänsel in einen Käfig., Gretel überlistet die Hexe und holt ihren Bruder heraus., Zusammen finden sie den Weg nach Hause zu ihrem Vater.]
+    questions:
+      - {ask: "Woraus ist das Haus?", answer: Kuchen, others: [Stein, Holz], from: 1}
+      - {ask: "Wer wohnt in dem Haus?", answer: Hexe, others: [Troll, Prinz], from: 2}
+      - {ask: "Wer holt Hänsel aus dem Käfig?", answer: Gretel, others: [Vater, die Hexe], from: 4}

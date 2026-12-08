@@ -1,0 +1,277 @@
+# Läsläraren på svenska – våra egna listor (Apache-2.0).
+#
+# Beta, inte granskad: ljuden ("say") behöver lyssnas på med rösten, och en
+# lärare bör gå igenom rimmen, stavelserna och ljuden. Se language.py för vad
+# fälten betyder.
+reviewed: false
+
+vowels: a e i o u y å ä ö
+
+letter_order: a s m l o r i e n u t f k v d b p g h j y å ä ö c w x z q
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: apa}
+  b: {name: be, example: boll}
+  c: {name: se, example: cykel}
+  d: {name: de, example: docka}
+  e: {name: e, example: elefant}
+  f: {name: eff, example: fisk}
+  g: {name: ge, example: gris}
+  h: {name: hå, example: hus}
+  i: {name: i, example: is}
+  j: {name: ji, example: jul}
+  k: {name: kå, example: katt}
+  l: {name: ell, example: lampa}
+  m: {name: emm, example: mus}
+  n: {name: enn, example: näsa}
+  o: {name: o, example: orm}
+  p: {name: pe, example: pil}
+  q: {name: ku, example: quiz}
+  r: {name: ärr, example: räv}
+  s: {name: ess, example: sol}
+  t: {name: te, example: tåg}
+  u: {name: u, example: uggla}
+  v: {name: ve, example: val}
+  w: {name: dubbel-ve, example: wok}
+  x: {name: eks, example: xylofon}
+  y: {name: y, example: yxa}
+  z: {name: säta, example: zebra}
+  å: {name: å, example: ål}
+  ä: {name: ä, example: älg}
+  ö: {name: ö, example: öga}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: sol}
+  m: {say: mmm, ipa: mːː, example: mus}
+  n: {say: nnn, ipa: nːː, example: näsa}
+  l: {say: lll, ipa: lːː, example: lampa}
+  f: {say: fff, ipa: fːː, example: fisk}
+  v: {say: vvv, ipa: vːː, example: val}
+  r: {say: rrr, ipa: rːː, example: räv}
+  j: {say: j, ipa: jːː, example: jul}
+  sj: {say: sj, ipa: ɧːː, name: sj, example: sjö}
+  h: {say: h, ipa: hə, example: hus}
+  k: {say: k, ipa: k, example: katt}
+  t: {say: t, ipa: t, example: tåg}
+  p: {say: p, ipa: p, example: pil}
+  b: {say: b, ipa: bə, example: boll}
+  d: {say: d, ipa: də, example: docka}
+  g: {say: g, ipa: ɡə, example: gris}
+  a: {say: a, ipa: ɑː, example: apa}
+  e: {say: e, ipa: eː, example: elefant}
+  i: {say: i, ipa: iː, example: is}
+  o: {say: o, ipa: uː, example: orm}
+  u: {say: u, ipa: ʉː, example: uggla}
+  y: {say: y, ipa: yː, example: yxa}
+  å: {say: å, ipa: oː, example: ål}
+  ä: {say: ä, ipa: ɛː, example: älg}
+  ö: {say: ö, ipa: øː, example: öga}
+
+words:
+  # rim
+  katt: {rhyme: att, sounds: k a t, syllables: katt}
+  hatt: {rhyme: att, sounds: h a t}
+  natt: {rhyme: att, sounds: n a t}
+  skatt: {rhyme: att}
+  sol: {rhyme: ol, sounds: s o l, syllables: sol}
+  stol: {rhyme: ol, sounds: s t o l}
+  fiol: {rhyme: ol, sounds: f i o l}
+  mus: {rhyme: us, sounds: m u s}
+  hus: {rhyme: us, sounds: h u s, syllables: hus}
+  lus: {rhyme: us, sounds: l u s}
+  bil: {rhyme: il, sounds: b i l}
+  pil: {rhyme: il, sounds: p i l}
+  fil: {rhyme: il, sounds: f i l}
+  val: {rhyme: al, sounds: v a l}
+  sal: {rhyme: al, sounds: s a l}
+  tal: {rhyme: al, sounds: t a l}
+  mat: {rhyme: at, sounds: m a t}
+  fat: {rhyme: at, sounds: f a t}
+  prat: {rhyme: at, sounds: p r a t}
+  fisk: {rhyme: isk, sounds: f i s k, syllables: fisk}
+  disk: {rhyme: isk, sounds: d i s k}
+  ost: {rhyme: ost, sounds: o s t}
+  rost: {rhyme: ost, sounds: r o s t}
+  kost: {rhyme: ost, sounds: k o s t}
+  sand: {rhyme: and, sounds: s a n d}
+  land: {rhyme: and, sounds: l a n d}
+  band: {rhyme: and, sounds: b a n d}
+  hand: {rhyme: and, sounds: h a n d}
+  boll: {rhyme: oll}
+  troll: {rhyme: oll}
+  ko: {rhyme: o, sounds: k o}
+  sko: {rhyme: o, sounds: s k o}
+  bo: {rhyme: o, sounds: b o}
+  nål: {rhyme: ål, sounds: n å l}
+  mål: {rhyme: ål, sounds: m å l}
+  skål: {rhyme: ål, sounds: s k å l}
+  ros: {rhyme: os, sounds: r o s}
+  nos: {rhyme: os, sounds: n o s}
+  mos: {rhyme: os, sounds: m o s}
+  is: {rhyme: is, sounds: i s}
+  ris: {rhyme: is, sounds: r i s}
+  gris: {rhyme: is, sounds: g r i s}
+  ful: {rhyme: ul, sounds: f u l}
+  kul: {rhyme: ul, sounds: k u l}
+  gul: {rhyme: ul, sounds: g u l}
+  kaka: {rhyme: aka, syllables: ka-ka}
+  baka: {rhyme: aka, syllables: ba-ka}
+  smaka: {rhyme: aka, syllables: sma-ka}
+  flicka: {rhyme: icka, syllables: flic-ka}
+  sticka: {rhyme: icka, syllables: stic-ka}
+  slicka: {rhyme: icka, syllables: slic-ka}
+  # ljud (första och sista ljud, ljudning)
+  sjö: {sounds: sj ö}
+  frukt: {sounds: f r u k t}
+  stork: {sounds: s t o r k}
+  plats: {sounds: p l a t s}
+  glas: {sounds: g l a s}
+  lem: {sounds: l e m}
+  # stavelser
+  apa: {syllables: a-pa}
+  tiger: {syllables: ti-ger}
+  banan: {syllables: ba-nan}
+  penna: {syllables: pen-na}
+  kamel: {syllables: ka-mel}
+  zebra: {syllables: ze-bra}
+  lampa: {syllables: lam-pa}
+  elefant: {syllables: e-le-fant}
+  potatis: {syllables: po-ta-tis}
+  apelsin: {syllables: a-pel-sin}
+  krokodil: {syllables: kro-ko-dil}
+  paraply: {syllables: pa-ra-ply}
+  dinosaurie: {syllables: di-no-sau-rie}
+  nyckelpiga: {syllables: nyc-kel-pi-ga}
+  papegoja: {syllables: pa-pe-go-ja}
+  helikopter: {syllables: he-li-kop-ter}
+  makaroner: {syllables: ma-ka-ro-ner}
+  marmelader: {syllables: mar-me-la-der}
+
+common_words:
+  1: [och, i, att, det, som, en, på, är, av, för, med, jag, du, han, hon, vi, de, har, var, till]
+  2: [inte, om, men, kan, ska, sig, när, mamma, pappa, här, där, ut, upp, ner, hem, vill, kom, sa, ser, går,
+      stor, liten, alla, sin, min, din, två, tre, nu, bara]
+  3: [också, något, någon, mycket, alltid, aldrig, eftersom, därför, tillsammans, varför, vilken, skulle, kunde,
+      många, efter, innan, själv, hade, blev, sedan, mellan, under, över, kväll, morgon, skola, kompis, tycker, gjorde, vatten]
+
+spelling_rules:
+  - id: double
+    step: 1
+    explain: Efter en kort vokal skriver man ofta två konsonanter – katt, boll, mamma.
+    words: {katt: kat, boll: bol, mamma: mama, hatt: hat, sitta: sita, glass: glas}
+  - id: ck
+    step: 1
+    explain: Efter en kort vokal skrivs k-ljudet ck – docka, flicka, tack.
+    words: {docka: dokka, flicka: flikka, säck: säkk, tack: takk, sticka: stikka}
+  - id: sj
+    step: 2
+    explain: Sj-ljudet kan skrivas på många sätt – sj, skj, stj och sk – sjö, skjorta, stjärna, sked.
+    words: {sjö: schö, sju: schu, skjorta: sjorta, stjärna: sjärna, sked: sjed}
+  - id: tj
+    step: 2
+    explain: Tj-ljudet skrivs ofta k före e, i, y, ä och ö – kyrka, kind, köpa.
+    words: {kyrka: tjyrka, kind: tjind, köpa: tjöpa, kjol: tjol, kär: tjär}
+  - id: silent
+    step: 3
+    explain: I vissa ord hör man inte den första bokstaven – d i djur, h i hjärta, l i ljus, g i gjorde.
+    words: {djur: jur, hjärta: järta, ljus: jus, gjorde: jorde, djup: jup, hjälm: jälm}
+
+sentences:
+  1: [Jag ser en katt., Mamma har en hatt., Pappa kan springa., Hunden är stor., Vi sitter på en matta., En gris är i leran.,
+      Solen är varm., Jag ser en fisk., Mamma har en kopp., Vi ser en räv., Pappa har en buss., Jag har en penna.]
+  2: [Katten sover i solen., Vi gick till parken med pappa., Hunden sprang efter bollen., Jag gillar glass med sylt.,
+      Fisken simmar i dammen., Det finns en mus i huset., Hon har en röd cykel., Vi leker i sanden.,
+      Ugglan sitter i trädet., Vi äter lunch i trädgården., Min katt heter Misse., Sofia leker med sin nalle.]
+  3: [Flickan cyklade hela vägen till skolan., På vintern faller snön och vi bygger en snögubbe.,
+      Hästen sprang fort över den gröna ängen., Min bästa vän kommer på besök i morgon., Ugglor ser bra i mörkret.,
+      Elefanten har en lång snabel., Vi åt pannkakor till frukost., Nallen sover i sängen.,
+      När det regnar tar vi på oss stövlar., Morfar läser en saga för oss varje kväll., På sommaren badar vi i havet.,
+      Hunden gömmer sitt ben i trädgården.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Katten Misse
+    text: [Misse är en liten katt., Hon är svart och vit., Misse bor hos Ida., På dagen sover hon i solen.]
+    questions:
+      - {ask: "Vad heter katten?", answer: Misse, others: [Ida, Sessan], from: 0}
+      - {ask: "Vem bor Misse hos?", answer: Ida, others: [mamma, Sam], from: 2}
+      - {ask: "Var sover Misse på dagen?", answer: solen, others: [sängen, trädgården], from: 3}
+  - id: beach
+    step: 1
+    title: En dag på stranden
+    text: [Sam och pappa åker till stranden., Sam bygger ett slott i sanden., Pappa simmar i havet., Sedan äter de äpplen.]
+    questions:
+      - {ask: "Vem åker till stranden med Sam?", answer: pappa, others: [mamma, Ida], from: 0}
+      - {ask: "Vad bygger Sam?", answer: slott, others: [hus, bil], from: 1}
+      - {ask: "Vad äter de sedan?", answer: äpplen, others: [tårta, bröd], from: 3}
+  - id: kite
+    step: 2
+    title: Den röda draken
+    text: [Sofia har en röd drake., En dag blåser det mycket., Draken flyger högt över träden.,
+           Sedan går snöret av och draken landar i en damm., En anka simmar fram och tittar på den.]
+    questions:
+      - {ask: "Vilken färg har draken?", answer: röd, others: [blå, grön], from: 0}
+      - {ask: "Hur är vädret den dagen?", answer: blåser, others: [regnar, snöar], from: 1}
+      - {ask: "Var landar draken?", answer: damm, others: [äng, tak], from: 3}
+      - {ask: "Vem tittar på draken?", answer: anka, others: [hund, fisk], from: 4}
+  - id: bear
+    step: 2
+    title: Lilla björn kan inte sova
+    text: [Lilla björn kunde inte sova., Han räknade stjärnorna på himlen., Han räknade till tio men var fortfarande vaken.,
+           Då kom mamma björn och sjöng en sång för honom., Precis innan sången tog slut sov lilla björn.]
+    questions:
+      - {ask: "Vad räknade lilla björn?", answer: stjärnorna, others: [fåren, fåglarna], from: 1}
+      - {ask: "Hur långt räknade han?", answer: tio, others: [fem, hundra], from: 2}
+      - {ask: "Vem sjöng för honom?", answer: mamma, others: [pappa, ugglan], from: 3}
+  # steg 3: sagor av H.C. Andersen och bröderna Grimm, kort återberättade med
+  # egna ord (originalen är fria – hela sagorna berättas av Andersen- och Grimm-färdigheterna)
+  - id: ugly_duckling
+    step: 3
+    title: Den fula ankungen
+    text: [En anka ruvar på sina ägg vid sjön., Ur det största ägget kommer en stor grå unge.,
+           De andra ankungarna retar den och säger att den är ful., Den grå ankungen springer bort och är ensam hela vintern.,
+           När våren kommer ser den sig själv i vattnet., Den har blivit en vacker vit svan.]
+    questions:
+      - {ask: "Vilken färg har ankungen när den kommer ur ägget?", answer: grå, others: [vit, gul], from: 1}
+      - {ask: "När är ankungen ensam?", answer: vintern, others: [sommaren, natten], from: 3}
+      - {ask: "Vad har ankungen blivit?", answer: svan, others: [anka, gås], from: 5}
+  - id: princess
+    step: 3
+    title: Prinsessan på ärten
+    text: [En prins vill gifta sig med en riktig prinsessa., En regnig kväll knackar en blöt flicka på slottsporten.,
+           Hon säger att hon är en riktig prinsessa., Drottningen lägger en ärta under tjugo madrasser.,
+           På morgonen säger flickan att hon har sovit dåligt på något hårt., Då vet alla att hon är en riktig prinsessa.]
+    questions:
+      - {ask: "Vad lägger drottningen under madrasserna?", answer: ärta, others: [sten, bok], from: 3}
+      - {ask: "Hur är vädret när flickan kommer?", answer: regnig, others: [solig, snöig], from: 1}
+      - {ask: "Hur många madrasser är det?", answer: tjugo, others: [tio, fem], from: 3}
+  - id: emperor
+    step: 3
+    title: Kejsarens nya kläder
+    text: [Två skojare säger att de kan väva ett mycket speciellt tyg., Bara kloka människor kan se det säger de.,
+           Kejsaren kan inte se någonting men han säger ingenting., Han går genom staden i sina nya kläder.,
+           Ett litet barn ropar att kejsaren inte har något på sig., Då skrattar hela staden.]
+    questions:
+      - {ask: "Vem ropar att kejsaren inte har något på sig?", answer: barn, others: [soldat, drottning], from: 4}
+      - {ask: "Vad säger skojarna att de kan väva?", answer: tyg, others: [matta, hatt], from: 0}
+      - {ask: "Vad gör hela staden till sist?", answer: skrattar, others: [gråter, sjunger], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Rödluvan
+    text: [Rödluvan ska hälsa på sin mormor i skogen., Hon har en korg med kaka och saft., På vägen möter hon en varg.,
+           Vargen springer till mormors hus och lägger sig i hennes säng.,
+           Rödluvan tycker att mormor har väldigt stora öron och tänder., En jägare kommer förbi och räddar dem båda.]
+    questions:
+      - {ask: "Vem ska Rödluvan hälsa på?", answer: mormor, others: [moster, kompis], from: 0}
+      - {ask: "Vem möter hon i skogen?", answer: varg, others: [björn, räv], from: 2}
+      - {ask: "Vem räddar dem till sist?", answer: jägare, others: [bagare, kung], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hans och Greta
+    text: [Hans och Greta går vilse i den stora skogen., De hittar ett hus av kaka och godis., I huset bor en elak häxa.,
+           Häxan låser in Hans i en bur., Greta lurar häxan och får ut sin bror., Tillsammans hittar de hem till sin pappa.]
+    questions:
+      - {ask: "Vad är huset gjort av?", answer: kaka, others: [sten, trä], from: 1}
+      - {ask: "Vem bor i huset?", answer: häxa, others: [troll, prins], from: 2}
+      - {ask: "Vem får ut Hans ur buren?", answer: Greta, others: [pappa, häxan], from: 4}
