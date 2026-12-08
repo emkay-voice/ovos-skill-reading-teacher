@@ -82,7 +82,16 @@ class Bank:
         self.reviewed = bool(data.get("reviewed"))
         self.vowels = set(_split(data.get("vowels", "")))
         self.silent_final_e = bool(data.get("silent_final_e"))
-        self.letters: Dict[str, str] = {str(k): str(v) for k, v in (data.get("letters") or {}).items()}
+        self.letters: Dict[str, str] = {}             # letter -> its name
+        self.letter_examples: Dict[str, str] = {}     # letter -> a word it starts
+        for k, v in (data.get("letters") or {}).items():
+            v = v if isinstance(v, dict) else {"name": v}
+            self.letters[str(k)] = str(v.get("name", k))
+            if v.get("example"):
+                self.letter_examples[str(k)] = str(v["example"])
+        self.letter_order: List[str] = _split(data.get("letter_order", "")) or list(self.letters)
+        self.look_alike = {(p[0], p[1]) for p in _split(data.get("look_alike", [])) if len(p) == 2}
+        self.look_alike |= {(b, a) for a, b in self.look_alike}
         self.sounds: Dict[str, Sound] = {}
         for sid, s in (data.get("sounds") or {}).items():
             sid, s = str(sid), s or {}
@@ -163,17 +172,39 @@ class Bank:
         return bool(word.sounds) and "".join(self.sounds[s].written for s in word.sounds) == norm(word.text)
 
     # ---- letters and sounds ------------------------------------------------
-    def spell(self, text: str) -> List[str]:
-        """The letters of a word, as their names: "kat" -> ["kå", "a", "te"]."""
-        return [self.letters.get(c, c) for c in norm(text) if c.strip() and c != "-"]
+    def letter_heard(self, utterance: str, options: List[str]) -> Optional[str]:
+        """Which of the letters ``options`` a child said – by its example word
+        ("som i mor"), its name or the letter itself, in that order: the "i"
+        of "som i" is not the letter i."""
+        return _heard(utterance, {c: ([self.letter_examples.get(c, "")], [self.letters.get(c, c)], [c])
+                                  for c in options})
+
+    def spelled(self, utterance: str) -> Optional[str]:
+        """A word spelled out letter by letter – "kå a te" -> "kat" – or None."""
+        by_name = {norm(n): c for c, n in self.letters.items()}
+        by_name.update({c: c for c in self.letters})
+        said = norm(utterance).replace(",", " ").split()
+        if len(said) < 2 or not all(s in by_name for s in said):
+            return None
+        return "".join(by_name[s] for s in said)
 
     def sound_heard(self, utterance: str, options: List[str]) -> Optional[str]:
-        """Which of the sounds ``options`` a child said – by its name, the
-        letter, how it sounds or its example word ("som i sol")."""
-        said = norm(utterance).split()
-        found = [sid for sid in options if sid in self.sounds and
-                 (set(self.sounds[sid].heard) | {norm(self.sounds[sid].example)}) & set(said)]
-        return found[-1] if len(found) >= 1 else None
+        """Which of the sounds ``options`` a child said – by its example word,
+        how it sounds or what it is called."""
+        return _heard(utterance, {sid: ([self.sounds[sid].example], list(self.sounds[sid].heard), [])
+                                  for sid in options if sid in self.sounds})
+
+def _heard(utterance: str, ways: Dict[str, tuple]) -> Optional[str]:
+    """The option said, trying the surest ways of saying it first; the last
+    one said wins when a child corrects themselves."""
+    said = norm(utterance).split()
+    for rank in range(3):
+        found = [(max(i for i, w in enumerate(said) if w in words), opt)
+                 for opt, tiers in ways.items()
+                 for words in [{norm(x) for x in tiers[rank] if x}] if words & set(said)]
+        if found:
+            return max(found)[1]
+    return None
 
 
 def _split(value) -> List[str]:

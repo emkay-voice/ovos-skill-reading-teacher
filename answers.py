@@ -12,6 +12,7 @@ from ovos_teacher_core.engine import CHOICE, NUMBER, TEXT
 from ovos_teacher_core.skill import default_parse
 
 from . import language
+from .engines.letters import LETTER
 from .language import norm
 
 ORDINALS = (("choice_first", 0), ("choice_second", 1), ("choice_third", 2), ("choice_last", -1))
@@ -43,6 +44,10 @@ class Reading:
         if problem.kind == CHOICE:
             return self._choice(utterance, problem)
         if problem.kind == TEXT:
+            if problem.engine == "dictation":
+                spelled = self.bank.spelled(utterance)     # spelled out loud: "kå, a, te"
+                if spelled:
+                    return spelled
             words = [w for w in text.split() if w not in set(self.vocab("filler"))]
             if not words:
                 return None
@@ -65,6 +70,9 @@ class Reading:
         for name, i in ORDINALS:
             if self._has(utterance, name) and len(choices) > abs(i) - (i < 0):
                 return choices[i]
+        if all(c.startswith(LETTER) for c in choices):
+            found = self.bank.letter_heard(utterance, [c[len(LETTER):] for c in choices])
+            return LETTER + found if found else None
         if all(c in self.bank.sounds for c in choices) and problem.question.endswith("_letter"):
             return self.bank.sound_heard(utterance, choices)
         said = norm(utterance).split()

@@ -1,0 +1,20 @@
+# Letters in the language's own teaching order (letter_order): a few at a
+# time, then a word that starts with them, then all of them and the capitals.
+- id: first_six
+  grade: k
+  params: {mode: pick, first: 0, count: 6}
+- id: next_six
+  grade: k
+  params: {mode: pick, first: 6, count: 6}
+- id: words_for_letters
+  grade: k
+  params: {mode: word, first: 0, count: 12}
+- id: the_rest
+  grade: g1
+  params: {mode: pick, first: 12, count: 20, options: 3}
+- id: words_for_all
+  grade: g1
+  params: {mode: word, first: 0, count: 40}
+- id: capitals
+  grade: g1
+  params: {mode: pick, first: 0, count: 40, options: 3, capitals: true}

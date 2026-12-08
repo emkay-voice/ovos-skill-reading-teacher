@@ -1,38 +1,55 @@
 # Our own reading of what pre-school, the year before school and grade 1 work
 # on with sounds (phonological awareness) – in Denmark, England and the US
 # alike: rhymes and syllables first, then the first and last sound, then
-# blending. Letters, reading words and spelling come in later milestones.
+# blending; then the letters, reading words and writing them.
 p3:
-  - goal: rhymes_and_songs
-    kind: oral
-    activity: activity_rhymes_and_songs
+- {goal: rhymes_and_songs, kind: oral, activity: activity_rhymes_and_songs}
 p4:
-  - goal: hear_rhymes
-    practise: [rhyme/hear, rhyme/pick_of_two]
-  - goal: clap_syllables
-    practise: [syllables/up_to_2]
-  - goal: hear_first_sound
-    practise: [sounds/first_same_word]
+- goal: hear_rhymes
+  practise: [rhyme/hear, rhyme/pick_of_two]
+- goal: clap_syllables
+  practise: [syllables/up_to_2]
+- goal: hear_first_sound
+  practise: [sounds/first_same_word]
 k:
-  - goal: find_rhymes
-    practise: [rhyme/pick_of_three, rhyme/hear_tricky, rhyme/find]
-  - goal: clap_syllables_longer
-    practise: [syllables/up_to_3]
-  - goal: name_first_sound
-    practise: [sounds/first_sound, sounds/first_tricky]
-  - goal: hear_last_sound
-    practise: [sounds/last_same_word]
-  - goal: blend_sounds
-    practise: [blending/pick_short, blending/short_words]
+- goal: find_rhymes
+  practise: [rhyme/pick_of_three, rhyme/hear_tricky, rhyme/find]
+- goal: clap_syllables_longer
+  practise: [syllables/up_to_3]
+- goal: name_first_sound
+  practise: [sounds/first_sound, sounds/first_tricky]
+- goal: hear_last_sound
+  practise: [sounds/last_same_word]
+- goal: blend_sounds
+  practise: [blending/pick_short, blending/short_words]
+- goal: letters_first
+  practise: [letters/first_six, letters/next_six]
+- goal: letters_word
+  practise: [letters/words_for_letters]
+- goal: read_short_words
+  practise: [read_word/two_and_three]
 g1:
-  - goal: rhymes_tricky
-    practise: [rhyme/pick_tricky, rhyme/find_longer]
-  - goal: syllables_long_words
-    practise: [syllables/three_and_four]
-  - goal: name_last_sound
-    practise: [sounds/last_sound, sounds/last_tricky]
-  - goal: blend_longer_words
-    practise: [blending/four_sounds, blending/longer_words]
+- goal: rhymes_tricky
+  practise: [rhyme/pick_tricky, rhyme/find_longer]
+- goal: syllables_long_words
+  practise: [syllables/three_and_four]
+- goal: name_last_sound
+  practise: [sounds/last_sound, sounds/last_tricky]
+- goal: blend_longer_words
+  practise: [blending/four_sounds, blending/longer_words]
+- goal: letters_all
+  practise: [letters/the_rest, letters/words_for_all, letters/capitals]
+- goal: read_longer_words
+  practise: [read_word/four_sounds]
+- goal: write_short_words
+  practise: [dictation/short]
 g2:
-  - goal: syllables_very_long
-    practise: [syllables/long_words]
+- goal: syllables_very_long
+  practise: [syllables/long_words]
+- goal: read_long_words
+  practise: [read_word/longer]
+- goal: write_longer_words
+  practise: [dictation/four_letters, dictation/longer]
+g3:
+- goal: write_any_words
+  practise: [dictation/not_as_they_sound]

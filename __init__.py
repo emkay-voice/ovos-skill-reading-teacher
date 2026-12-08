@@ -5,18 +5,20 @@ we do one together, you practise), quick practice, the quiz, levels, reviews
 and learners. This skill brings the reading: the engines, the words of each
 language (locale/<lang>/reading.yaml), how sounds are said and answers heard.
 
-Milestone 1 is the sound games – rhymes, syllables, the first and last sound,
-blending – which need no screen.
+The sound games – rhymes, syllables, the first and last sound, blending – need
+no screen. Letters and reading words do; on a device without one the teacher
+plays a sound game instead. Dictation is typed, or spelled out loud.
 """
 from os.path import dirname, join
 
+from ovos_teacher_core.engine import SCREEN
 from ovos_teacher_core.lesson import Lesson
 from ovos_teacher_core.skill import TeacherSkill
 from ovos_teacher_core.speech import Renderer
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 
-from . import language
+from . import drawing, language
 from .answers import Reading
 from .engines import all_engines
 from .speech import ReadingSpeech
@@ -24,6 +26,8 @@ from .speech import ReadingSpeech
 FALLBACK = "en-US"
 #: the engine a concept's example comes from
 CONCEPT_ENGINES = {"rhyme": "rhyme", "syllable": "syllables", "vowel": None, "consonant": None}
+#: games answered in writing: typed where there is a keyboard, else spelled out loud
+WRITTEN = {"dictation"}
 #: the game offered after an answer in the pipeline
 QA_GAMES = {"rhyme": "rhyme", "syllables": "syllables"}
 
@@ -77,6 +81,59 @@ class ReadingTeacherSkill(TeacherSkill):
     def write_value(self, value, field, lang):
         return self._speech(lang).write(value, field)
 
+    def draw_board(self, board):
+        # a letter big, a word with its sounds lighting up as it is sounded out
+        return drawing.draw(board) or super().draw_board(board)
+
+    # ---- the screen, and written answers -------------------------------------
+    @property
+    def has_screen(self) -> bool:
+        """Can the learner see the board? Letters and reading words need it."""
+        return self.gui is not None and bool(getattr(self.gui, "connected", False)) \
+            and self.settings.get("show_board", True)
+
+    def _voice_only(self, eid) -> bool:
+        return eid in self.engines and self.engines[eid].voice_fit == SCREEN and not self.has_screen
+
+    def choose(self, learner):
+        # without a screen, only the games that need none
+        if self.has_screen:
+            return super().choose(learner)
+        everything = self.engines
+        self.engines = {k: e for k, e in everything.items() if e.voice_fit != SCREEN}
+        try:
+            return super().choose(learner)
+        finally:
+            self.engines = everything
+
+    def _screen_game_asked(self, message) -> bool:
+        eid = self.topic_in(" ".join(str(message.data.get(k) or "") for k in ("topic", "utterance")))
+        if self._voice_only(eid):
+            self._say("needs_screen")
+            return True
+        return False
+
+    def handle_lesson(self, message):
+        if self._screen_game_asked(message):
+            message.data["topic"], message.data["utterance"] = "", ""
+        super().handle_lesson(message)
+
+    def handle_quick(self, message):
+        if self._screen_game_asked(message):
+            message.data["topic"], message.data["utterance"] = "", ""
+        super().handle_quick(message)
+
+    def say(self, text, lang=None, expect_response=False, wait=True, answer_lang=None, answer_mode=None, meta=None):
+        # dictation is answered in writing: a keyboard opens where there is one
+        # (spelling it out loud works too). TODO: teacher-core could take this
+        # from the problem itself.
+        if expect_response and answer_mode is None:
+            p = getattr(getattr(self, "_session", None), "last_problem", None)
+            if p is not None and p.engine in WRITTEN:
+                answer_mode = "either"
+        return super().say(text, lang=lang, expect_response=expect_response, wait=wait,
+                           answer_lang=answer_lang, answer_mode=answer_mode, meta=meta)
+
     def parse_answer(self, utterance, problem, lang):
         engine = self.engines.get(problem.engine) if problem is not None else None
         return self.reading(lang).answer(utterance, problem, engine)
@@ -111,7 +168,7 @@ class ReadingTeacherSkill(TeacherSkill):
                                                              "count": rd.bank.guess_syllables(word)}), 0.6
         else:
             # TODO: teacher-core's shared spelling helper, when it comes
-            return {"answer": r.line("qa_spell", {"word": word, "letters": rd.bank.spell(word)}), "conf": 0.9}
+            return {"answer": r.line("qa_spell", {"word": word, "spelled": list(language.norm(word))}), "conf": 0.9}
         return {"answer": answer, "conf": conf, "offer": f"qa_offer_{q['kind']}",
                 "offer_data": {"word": word}, "engine": QA_GAMES[q["kind"]]}
 

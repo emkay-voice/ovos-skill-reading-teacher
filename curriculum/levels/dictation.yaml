@@ -1,0 +1,14 @@
+# Writing words: short words written as they sound, then longer ones, then
+# words that are not written as they sound.
+- id: short
+  grade: g1
+  params: {min_letters: 2, max_letters: 3}
+- id: four_letters
+  grade: g2
+  params: {min_letters: 4, max_letters: 4}
+- id: longer
+  grade: g2
+  params: {min_letters: 4, max_letters: 6}
+- id: not_as_they_sound
+  grade: g3
+  params: {min_letters: 3, max_letters: 7, phonetic: false}
