@@ -8,10 +8,37 @@ reviewed: false
 vowels: a e i o u y
 silent_final_e: true
 
-# the letters' names – for spelling
-letters: {a: ay, b: bee, c: see, d: dee, e: ee, f: ef, g: gee, h: aitch, i: eye, j: jay,
-          k: kay, l: el, m: em, n: en, o: oh, p: pee, q: cue, r: ar, s: ess, t: tee,
-          u: you, v: vee, w: double you, x: ex, y: why, z: zee}
+# the letters: name and a word that starts with them; the order they are taught in
+# (phonics order, our own take – to be looked over); look_alike: the ones mixed up
+letter_order: s a t i p n c k e h r m d g o u l f b j z w v y x q
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: ay, example: apple}
+  b: {name: bee, example: bed}
+  c: {name: see, example: cat}
+  d: {name: dee, example: dog}
+  e: {name: ee, example: egg}
+  f: {name: ef, example: fish}
+  g: {name: gee, example: goat}
+  h: {name: aitch, example: hat}
+  i: {name: eye, example: insect}
+  j: {name: jay, example: jam}
+  k: {name: kay, example: kite}
+  l: {name: el, example: lamp}
+  m: {name: em, example: moon}
+  n: {name: en, example: nest}
+  o: {name: oh, example: octopus}
+  p: {name: pee, example: pig}
+  q: {name: cue, example: queen}
+  r: {name: ar, example: rug}
+  s: {name: ess, example: sun}
+  t: {name: tee, example: tent}
+  u: {name: you, example: umbrella}
+  v: {name: vee, example: van}
+  w: {name: double you, example: web}
+  x: {name: ex, example: fox}
+  y: {name: why, example: yo-yo}
+  z: {name: zee, example: zip}
 
 # the sounds: how each is said on its own, and a word it starts
 sounds:

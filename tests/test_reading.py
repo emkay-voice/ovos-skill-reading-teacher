@@ -27,7 +27,7 @@ def by_id(lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
-@pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending"])
+@pytest.mark.parametrize("eid", ["rhyme", "syllables", "sounds", "blending", "letters", "read_word", "dictation"])
 def test_engine(lang, eid):
     assert check_engine(by_id(lang)[eid], seeds=300) == []
 
@@ -83,7 +83,7 @@ def test_syllables_and_spelling():
     b = language.load(LOCALE, "da-DK")
     assert b.count("elefant") == 3 and b.count("mariehøne") == 5
     assert b.guess_syllables("banan") == 2
-    assert b.spell("kat") == ["kå", "a", "te"]
+    assert b.spelled("kå a te") == "kat" and b.spelled("kat") is None
     e = language.load(LOCALE, "en-US")
     assert e.guess_syllables("cake") == 1 and e.guess_syllables("apple") == 2
 
@@ -180,3 +180,59 @@ def test_rhymes_for_unknown_words_are_written_alike():
     assert rd.rhymes_for("kat") == (["glat", "hat", "rat", "skat"], True)
     found, sure = rd.rhymes_for("plus")       # not on the list: written alike
     assert "hus" in found and not sure
+
+
+# ---- letters, reading words, dictation --------------------------------------
+
+def test_a_letter_by_name_or_example_word():
+    rd = Reading(LOCALE, "da-DK")
+    e = by_id("da-DK")["letters"]
+    p = e.generate("first_six", 4)
+    letter = p.answer.split(":")[1]
+    assert rd.answer(rd.bank.letters[letter], p) == p.answer
+    assert rd.answer(f"som i {rd.bank.letter_examples[letter]}", p) == p.answer
+
+
+def test_any_word_with_the_letter_counts():
+    e = by_id("da-DK")["letters"]
+    p = e.generate("words_for_letters", 2)
+    letter = p.data["letter"]
+    assert e.check(p, letter + "xyz").right
+    assert not e.check(p, "zzz" if letter != "z" else "yyy").right
+
+
+def test_b_for_d_is_the_classic_mix_up():
+    e = by_id("en-US")["letters"]
+    for seed in range(200):
+        p = e.generate("words_for_all", seed)
+        if p.data["letter"] == "d":
+            assert e.check(p, "bed").mistake == "looks_alike_word"
+            return
+    pytest.fail("no d")
+
+
+def test_reading_a_word_lights_its_sounds():
+    e = by_id("en-US")["read_word"]
+    p = e.generate("two_and_three", 1)
+    assert p.drawing["kind"] == "word" and "".join(p.drawing["parts"]) == p.answer
+    assert len(p.steps) == len(p.drawing["parts"]) + 1      # one per sound, then the word
+
+
+def test_dictation_spelled_out_loud():
+    rd = Reading(LOCALE, "da-DK")
+    e = by_id("da-DK")["dictation"]
+    p = e.generate("short", 3)
+    spoken = " ".join(rd.bank.letters[c] for c in p.answer)
+    assert rd.answer(spoken, p, e) == p.answer
+    assert p.display == " ".join("_" * len(p.answer))       # never the word itself
+    wrong = p.answer[:-1] + ("a" if p.answer[-1] != "a" else "e")
+    assert e.check(p, wrong).verdict == "nearly"
+
+
+def test_the_board_draws_letters_and_words():
+    from ovos_skill_reading_teacher import drawing
+    svg = drawing.draw({"drawing": {"kind": "letter", "text": "m"}, "current": "Hvilket bogstav?", "asking": True})
+    assert ">m</text>" in svg
+    svg = drawing.draw({"drawing": {"kind": "word", "parts": ["s", "o", "l"]}, "step": 1, "current": "o"})
+    assert svg.count("<rect") == 2 + 2        # the frame, and two sounds lit
+    assert drawing.draw({"title": "x"}) is None

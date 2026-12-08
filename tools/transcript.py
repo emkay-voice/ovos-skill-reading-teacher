@@ -1,8 +1,9 @@
-"""Play the sound games through, as text, for someone to read.
+"""Play every game through, as text, for someone to read.
 
     python tools/transcript.py da-DK > lydlege.md
 
-Every game at every level, the way a lesson goes: the teacher shows one,
+Every game at every level (the screen games as if there were a screen;
+written answers as if typed), the way a lesson goes: the teacher shows one,
 does one together with the child, and the child practises – here a pretend
 child who gets the first one wrong in the typical way and the rest right.
 Made for reviewing a language: someone who speaks it reads what Emkay says
@@ -34,6 +35,8 @@ def said_answer(p, value, words):
     bank = language.load(LOCALE, LANG)
     if p.kind == CHOICE and value in ("yes", "no"):
         return yes if value == "yes" else no
+    if p.kind == CHOICE and str(value).startswith("letter:"):
+        return f"{as_in} {bank.letter_examples[value.split(':', 1)[1]]}"
     if p.kind == CHOICE and p.question.endswith("_letter"):
         return f"{as_in} {bank.sounds[value].example}"
     if p.kind == NUMBER:

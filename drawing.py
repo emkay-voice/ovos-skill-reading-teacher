@@ -1,0 +1,66 @@
+"""The board for letters and words: big, in a clear font, the way a child
+reads them.
+
+A letter fills the screen. A word is written with a little room between its
+sounds (``parts``: "sh", "i", "p"), and while the teacher sounds it out the
+sounds light up one at a time; when the word is said whole, it is all lit.
+Under it, small, the line being said – the question in amber.
+
+Other boards are teacher-core's own.
+"""
+from html import escape
+
+from ovos_teacher_core.board import ACCENT, AMBER, BACKGROUND, CARD, DIM, LINE, TEXT
+
+W, H = 960, 600
+FONT = 'font-family="Andika, DejaVu Sans, Arial, sans-serif"'
+
+
+def _frame():
+    return [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">',
+            f'<rect width="{W}" height="{H}" fill="{BACKGROUND}"/>',
+            f'<rect x="16" y="16" width="{W - 32}" height="{H - 32}" rx="28" fill="{CARD}" '
+            f'stroke="{LINE}" stroke-width="3"/>']
+
+
+def _caption(board):
+    line = (board.get("current") or "").strip()
+    if not line:
+        return ""
+    size = 34 if len(line) <= 44 else max(22, int(34 * 44 / len(line)))
+    colour = AMBER if board.get("asking") else DIM
+    return (f'<text x="{W / 2}" y="{H - 56}" {FONT} font-size="{size}" fill="{colour}" '
+            f'text-anchor="middle">{escape(line)}</text>')
+
+
+def draw(board: dict):
+    """The board as SVG, or None when it isn't a letter or a word."""
+    d = board.get("drawing") or {}
+    if d.get("kind") == "letter":
+        out = _frame()
+        out.append(f'<text x="{W / 2}" y="370" {FONT} font-size="340" font-weight="bold" fill="{TEXT}" '
+                   f'text-anchor="middle">{escape(d["text"])}</text>')
+    elif d.get("kind") == "word":
+        out = _frame()
+        parts = d["parts"]
+        step = board.get("step", -1)
+        size = min(200, int((W - 120) / max(1, sum(len(p) for p in parts) * 0.62 + 0.35 * (len(parts) - 1))))
+        char, gap = size * 0.62, size * 0.35
+        x = (W - (sum(len(p) for p in parts) * char + gap * (len(parts) - 1))) / 2
+        whole = step >= len(parts)               # the word said whole: all lit
+        for i, part in enumerate(parts):
+            lit = whole or 0 <= i <= step
+            colour = TEXT if whole or step < 0 else (ACCENT if lit else DIM)
+            weight = ' font-weight="bold"' if lit or step < 0 else ""
+            width = len(part) * char
+            out.append(f'<text x="{x + width / 2:.0f}" y="{300 + size * 0.36:.0f}" {FONT} font-size="{size}"'
+                       f'{weight} fill="{colour}" text-anchor="middle">{escape(part)}</text>')
+            if lit and not whole:
+                out.append(f'<rect x="{x:.0f}" y="{300 + size * 0.5:.0f}" width="{width:.0f}" height="8" '
+                           f'rx="4" fill="{ACCENT}"/>')
+            x += width + gap
+    else:
+        return None
+    out.append(_caption(board))
+    out.append("</svg>")
+    return "".join(out)

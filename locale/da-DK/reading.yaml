@@ -7,10 +7,40 @@ reviewed: false
 
 vowels: a e i o u y æ ø å
 
-# bogstavernes navne – til at stave
-letters: {a: a, b: be, c: se, d: de, e: e, f: æf, g: ge, h: hå, i: i, j: jod, k: kå,
-          l: æl, m: æm, n: æn, o: o, p: pe, q: ku, r: ær, s: æs, t: te, u: u, v: ve,
-          w: dobbelt-ve, x: æks, y: y, z: sæt, æ: æ, ø: ø, å: å}
+# bogstaverne: navn og et ord der starter med dem; rækkefølgen de læres i
+# (vores eget forslag – skal ses efter af en lærer); look_alike: dem der forveksles
+letter_order: a i o l s m e r n u t f k d v b g h j p y æ ø å c w x z q
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: and}
+  b: {name: be, example: bil}
+  c: {name: se, example: citron}
+  d: {name: de, example: dør}
+  e: {name: e, example: elefant}
+  f: {name: æf, example: fisk}
+  g: {name: ge, example: gris}
+  h: {name: hå, example: hus}
+  i: {name: i, example: is}
+  j: {name: jod, example: jul}
+  k: {name: kå, example: kat}
+  l: {name: æl, example: lus}
+  m: {name: æm, example: mor}
+  n: {name: æn, example: næse}
+  o: {name: o, example: ost}
+  p: {name: pe, example: pil}
+  q: {name: ku, example: quiz}
+  r: {name: ær, example: ræv}
+  s: {name: æs, example: sol}
+  t: {name: te, example: tå}
+  u: {name: u, example: ugle}
+  v: {name: ve, example: vand}
+  w: {name: dobbelt-ve, example: wienerbrød}
+  x: {name: æks, example: xylofon}
+  y: {name: y, example: ymer}
+  z: {name: sæt, example: zebra}
+  æ: {name: æ, example: æble}
+  ø: {name: ø, example: øre}
+  å: {name: å, example: ål}
 
 # lydene: hvordan de siges alene, og et ord der starter med dem
 sounds:

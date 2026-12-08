@@ -8,6 +8,7 @@ the language's reading.yaml – nothing here knows a language.
 """
 from typing import Callable, Optional
 
+from .engines.letters import LETTER
 from .language import Bank
 
 PAUSE = " … "
@@ -28,8 +29,25 @@ class ReadingSpeech:
         # a sound on its own – not a word that happens to look like one ("ø")
         return isinstance(value, str) and value in self.bank.sounds and self.bank.word(value) is None
 
+    def _letter(self, value):
+        """A letter's name: "letter:m" or, in a letter field, "m" -> "æm"."""
+        c = value[len(LETTER):] if isinstance(value, str) and value.startswith(LETTER) else value
+        return self.bank.letters.get(c, c)
+
     def say(self, value, field: str) -> Optional[str]:
         b = self.bank
+        if isinstance(value, str) and value.startswith(LETTER):
+            return self._letter(value)
+        if field in ("letter", "start"):
+            return self._letter(value)
+        if field == "letter_options" and isinstance(value, list):
+            return self._join([self.line("letter_with_example", {"letter": self._letter(c),
+                                                                 "example": b.letter_examples.get(c[len(LETTER):], "")})
+                               if b.letter_examples.get(c[len(LETTER):]) else self._letter(c) for c in value])
+        if field == "spelled" and isinstance(value, list):
+            return ", ".join(self._letter(c) for c in value)
+        if field == "examples" and isinstance(value, list):
+            return self._join(value)
         if field == "sounds" and isinstance(value, list):
             return PAUSE.join(b.sounds[s].say for s in value)
         if field == "parts" and isinstance(value, list):
@@ -46,8 +64,6 @@ class ReadingSpeech:
                                for s in value])
         if field in ("sound", "first") and value in b.sounds:
             return b.sounds[value].say
-        if field == "start" and isinstance(value, str):
-            return b.letters.get(value, value)
         if field in ("answer", "given"):
             if value in ("yes", "no"):
                 return self.line(f"choice_{value}")
@@ -57,6 +73,14 @@ class ReadingSpeech:
 
     def write(self, value, field: str) -> Optional[str]:
         b = self.bank
+        if isinstance(value, str) and value.startswith(LETTER):
+            return value[len(LETTER):]
+        if field == "letter_options" and isinstance(value, list):
+            return " / ".join(c[len(LETTER):] for c in value)
+        if field == "spelled" and isinstance(value, list):
+            return " ".join(value)
+        if field == "examples" and isinstance(value, list):
+            return ", ".join(value)
         if field == "sounds" and isinstance(value, list):
             return " – ".join(b.sounds[s].written for s in value)
         if field == "parts" and isinstance(value, list):

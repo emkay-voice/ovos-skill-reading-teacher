@@ -112,3 +112,27 @@ def test_answering_can_be_switched_off(skill, monkeypatch):
 
 def test_a_language_without_words_borrows_english(skill):
     assert skill.reading("sv-SE").lang == "en-US"
+
+
+def test_without_a_screen_the_screen_games_are_left_out(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    learner = skill.progress.add("emil", "g1")
+    for _ in range(5):
+        eid, _, _ = skill.choose(learner)
+        assert skill.engines[eid].voice_fit != "screen"
+    skill.answers = ["ved ikke"] * 12
+    skill.handle_lesson(Message("x", {"utterance": "lad os læse ord"}))
+    assert "skærm" in " ".join(t for t in skill.said if t)
+
+
+def test_dictation_asks_for_a_written_answer(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    sent = []
+    skill.bus.on("speak", lambda m: sent.append(m))
+    del skill.say                                   # the real say, onto the bus
+    from ovos_teacher_core.lesson import Lesson
+    skill._session = Lesson(skill._teacher(), skill.progress.add("ida", "g1"), "dictation")
+    skill._session.problem(skill.engines["dictation"], "short")
+    skill.say("Skriv ordet sol.", expect_response=True)
+    assert sent[-1].data.get("answer_mode") == "either"
+    skill._session = None

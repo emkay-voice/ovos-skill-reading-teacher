@@ -1,0 +1,10 @@
+# Reading words written sound by sound: short ones first.
+- id: two_and_three
+  grade: k
+  params: {min_sounds: 2, max_sounds: 3}
+- id: four_sounds
+  grade: g1
+  params: {min_sounds: 4, max_sounds: 4}
+- id: longer
+  grade: g2
+  params: {min_sounds: 4, max_sounds: 6}
