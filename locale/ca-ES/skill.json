@@ -1,0 +1,21 @@
+{
+ "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-reading-teacher",
+ "package_name": "ovos-skill-reading-teacher",
+ "pip_spec": "ovos-skill-reading-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Mestre de lectura",
+ "description": "Un mestre de lectura pacient, amb la veu: jocs de sons sense pantalla – rimes, síl·labes, sons, ajuntar sons, contes – i amb pantalla les lletres, llegir paraules i frases en veu alta, dictat i regles d'ortografia. Beta: les llistes de paraules estan pendents de revisió.",
+ "examples": [
+  "Juguem als jocs de sons",
+  "Fem rimes",
+  "Ensenya'm les lletres",
+  "Llegim paraules",
+  "Llegeix-me un conte i fes-me preguntes",
+  "Què rima amb gat?",
+  "Com s'escriu casa?"
+ ],
+ "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
+}

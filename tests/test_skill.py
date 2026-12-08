@@ -111,7 +111,7 @@ def test_answering_can_be_switched_off(skill, monkeypatch):
 
 
 def test_a_language_without_words_borrows_english(skill):
-    assert skill.reading("sv-SE").lang == "en-US"
+    assert skill.reading("fi-FI").lang == "en-US"
 
 
 def test_without_a_screen_the_screen_games_are_left_out(skill, monkeypatch):

@@ -1,0 +1,281 @@
+# De leesleraar in het Nederlands – onze eigen lijsten (Apache-2.0).
+#
+# Bèta, nog niet nagekeken: de klanken ("say") moeten met de stem beluisterd
+# worden, en een leerkracht moet de rijmwoorden, lettergrepen en klanken
+# nakijken. Wat de velden betekenen staat in language.py.
+reviewed: false
+
+vowels: a e i o u y
+
+letter_order: m r s i p e a v k o t n b z d w h j u l g f c q x y
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: aa, example: aap}
+  b: {name: bee, example: bal}
+  c: {name: cee, example: citroen}
+  d: {name: dee, example: deur}
+  e: {name: ee, example: ezel}
+  f: {name: ef, example: fiets}
+  g: {name: gee, example: geit}
+  h: {name: haa, example: huis}
+  i: {name: ie, example: iglo}
+  j: {name: jee, example: jas}
+  k: {name: kaa, example: kat}
+  l: {name: el, example: lamp}
+  m: {name: em, example: maan}
+  n: {name: en, example: neus}
+  o: {name: oo, example: olifant}
+  p: {name: pee, example: pop}
+  q: {name: kuu, example: quiz}
+  r: {name: er, example: roos}
+  s: {name: es, example: sok}
+  t: {name: tee, example: tas}
+  u: {name: uu, example: uil}
+  v: {name: vee, example: vis}
+  w: {name: wee, example: wolk}
+  x: {name: iks, example: xylofoon}
+  y: {name: ij, example: yoghurt}
+  z: {name: zet, example: zon}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: sok}
+  m: {say: mmm, ipa: mːː, example: maan}
+  n: {say: nnn, ipa: nːː, example: neus}
+  l: {say: lll, ipa: lːː, example: lamp}
+  f: {say: fff, ipa: fːː, example: fiets}
+  v: {say: vvv, ipa: vːː, example: vis}
+  z: {say: zzz, ipa: zːː, example: zon}
+  r: {say: rrr, ipa: rːː, example: roos}
+  w: {say: w, ipa: ʋːː, example: wolk}
+  g: {say: g, ipa: ɣːː, example: geit}
+  j: {say: j, ipa: jːː, example: jas}
+  h: {say: h, ipa: ɦə, example: huis}
+  k: {say: k, ipa: k, example: kat}
+  t: {say: t, ipa: t, example: tas}
+  p: {say: p, ipa: p, example: pop}
+  b: {say: b, ipa: bə, example: bal}
+  d: {say: d, ipa: də, example: deur}
+  a: {say: a, ipa: ɑ, example: appel}
+  e: {say: e, ipa: ɛ, example: emmer}
+  i: {say: i, ipa: ɪ, example: inkt}
+  o: {say: o, ipa: ɔ, example: otter}
+  u: {say: u, ipa: ʏ, example: uk}
+  aa: {say: aa, ipa: aː, name: aa, example: aap}
+  ee: {say: ee, ipa: eː, name: ee, example: ezel}
+  oo: {say: oo, ipa: oː, name: oo, example: oor}
+  uu: {say: uu, ipa: yː, name: uu, example: uur}
+  ie: {say: ie, ipa: iː, name: ie, example: iets}
+  oe: {say: oe, ipa: uː, name: oe, example: oen}
+  eu: {say: eu, ipa: øː, name: eu, example: euro}
+  ei: {say: ei, ipa: ɛi, name: ei, example: ei}
+  ij: {say: ij, ipa: ɛi, name: ij, example: ijs}
+  ui: {say: ui, ipa: œy, name: ui, example: uil}
+  au: {say: au, ipa: ɑu, name: au, example: auto}
+
+words:
+  # rijmen
+  kat: {rhyme: at, sounds: k a t, syllables: kat}
+  rat: {rhyme: at, sounds: r a t}
+  mat: {rhyme: at, sounds: m a t}
+  gat: {rhyme: at, sounds: g a t}
+  vis: {rhyme: is, sounds: v i s, syllables: vis}
+  mis: {rhyme: is, sounds: m i s}
+  maan: {rhyme: aan, sounds: m aa n, syllables: maan}
+  baan: {rhyme: aan, sounds: b aa n}
+  haan: {rhyme: aan, sounds: h aa n}
+  huis: {rhyme: uis, sounds: h ui s, syllables: huis}
+  muis: {rhyme: uis, sounds: m ui s}
+  luis: {rhyme: uis, sounds: l ui s}
+  boom: {rhyme: oom, sounds: b oo m}
+  room: {rhyme: oom, sounds: r oo m}
+  zoom: {rhyme: oom, sounds: z oo m}
+  bal: {rhyme: al, sounds: b a l}
+  val: {rhyme: al, sounds: v a l}
+  wal: {rhyme: al, sounds: w a l}
+  pop: {rhyme: op, sounds: p o p}
+  kop: {rhyme: op, sounds: k o p}
+  top: {rhyme: op, sounds: t o p}
+  pet: {rhyme: et, sounds: p e t}
+  net: {rhyme: et, sounds: n e t}
+  met: {rhyme: et, sounds: m e t}
+  sok: {rhyme: ok, sounds: s o k}
+  rok: {rhyme: ok, sounds: r o k}
+  klok: {rhyme: ok, sounds: k l o k}
+  zon: {rhyme: "on", sounds: z o n}
+  ton: {rhyme: "on", sounds: t o n}
+  bon: {rhyme: "on", sounds: b o n}
+  bus: {rhyme: us, sounds: b u s}
+  kus: {rhyme: us, sounds: k u s}
+  mus: {rhyme: us, sounds: m u s}
+  vuur: {rhyme: uur, sounds: v uu r}
+  muur: {rhyme: uur, sounds: m uu r}
+  buur: {rhyme: uur, sounds: b uu r}
+  boek: {rhyme: oek, sounds: b oe k}
+  koek: {rhyme: oek, sounds: k oe k}
+  hoek: {rhyme: oek, sounds: h oe k}
+  ijs: {rhyme: ijs, sounds: ij s}
+  wijs: {rhyme: ijs, sounds: w ij s}
+  prijs: {rhyme: ijs, sounds: p r ij s}
+  taart: {rhyme: aart, sounds: t aa r t}
+  kaart: {rhyme: aart, sounds: k aa r t}
+  staart: {rhyme: aart, sounds: s t aa r t}
+  tafel: {rhyme: afel, syllables: ta-fel}
+  wafel: {rhyme: afel, syllables: wa-fel}
+  # klanken (begin- en eindklank, samenvoegen)
+  kist: {sounds: k i s t}
+  lamp: {sounds: l a m p}
+  melk: {sounds: m e l k}
+  fiets: {sounds: f ie t s}
+  markt: {sounds: m a r k t}
+  geit: {sounds: g ei t}
+  boot: {sounds: b oo t}
+  neus: {sounds: n eu s}
+  # lettergrepen
+  aap: {syllables: aap, sounds: aa p}
+  tiger: {syllables: ti-ger}
+  kameel: {syllables: ka-meel}
+  banaan: {syllables: ba-naan, rhyme: aan}
+  vlinder: {syllables: vlin-der}
+  kikker: {syllables: kik-ker}
+  olifant: {syllables: o-li-fant}
+  krokodil: {syllables: kro-ko-dil}
+  papegaai: {syllables: pa-pe-gaai}
+  kabouter: {syllables: ka-bou-ter}
+  paraplu: {syllables: pa-ra-plu}
+  aardappel: {syllables: aard-ap-pel}
+  helikopter: {syllables: he-li-kop-ter}
+  dinosaurus: {syllables: di-no-sau-rus}
+  watermeloen: {syllables: wa-ter-me-loen}
+  chocolade: {syllables: cho-co-la-de}
+  macaroni: {syllables: ma-ca-ro-ni}
+  lieveheersbeestje: {syllables: lie-ve-heers-beest-je}
+
+common_words:
+  1: [de, het, een, en, is, ik, je, hij, zij, we, in, op, met, van, naar, niet, wat, dat, die, er]
+  2: [was, zijn, heeft, kan, wil, mama, papa, hier, daar, uit, aan, voor, mijn, jouw, groot, klein, alle, heel, ook, nog,
+      of, maar, als, dan, al, vandaag, gaan, komt, zegt, kijk]
+  3: [omdat, altijd, nooit, iets, veel, samen, waarom, welke, zou, kon, moest, weer, tussen, onder, boven, avond, morgen,
+      school, vriend, water, gemaakt, gezegd, door, zien, lopen, spelen, schrijven, vragen, eigenlijk, iedereen]
+
+spelling_rules:
+  - id: double
+    step: 1
+    explain: Na een korte klank schrijf je de medeklinker dubbel als er een klinker volgt – bakker, kikker, zitten.
+    words: {bakker: baker, kikker: kiker, pannen: panen, zitten: ziten, bellen: belen, poppen: popen}
+  - id: ei_ij
+    step: 1
+    explain: Ei en ij klinken hetzelfde – je moet leren welk woord welke heeft – ijs, trein, klein, tijd.
+    words: {ijs: eis, trein: trijn, klein: klijn, tijd: teid, rijk: reik, geit: gijt}
+  - id: au_ou
+    step: 2
+    explain: Au en ou klinken ook hetzelfde – koud, blauw, oud, saus.
+    words: {koud: kaud, blauw: blouw, oud: aud, pauw: pouw, hout: haut, saus: sous}
+  - id: d_t
+    step: 2
+    explain: Aan het eind hoor je een t, maar soms schrijf je een d – maak het woord langer – hond, honden.
+    words: {hond: hont, bed: bet, brood: broot, rond: ront, kind: kint, hoed: hoet}
+  - id: ig_lijk
+    step: 3
+    explain: Aan het eind schrijf je -ig en -lijk, ook al hoor je iets anders – gelukkig, vrolijk.
+    words: {gelukkig: gelukkuch, vrolijk: vrolek, lastig: lastuch, eerlijk: eerlek, prettig: prettuch, moeilijk: moeilek}
+
+sentences:
+  1: [Ik zie een kat., Mama heeft een hoed., Papa kan rennen., De hond is groot., We zitten op een mat., Een varken zit in de modder.,
+      De zon is warm., Ik zie een vis., Mama heeft een kop., We zien een vos., Papa heeft een bus., Ik heb een pen.]
+  2: [De kat slaapt in de zon., We gingen met papa naar het park., De hond rende achter de bal aan., Ik hou van ijs met jam.,
+      De vis zwemt in de vijver., Er zit een muis in het huis., Zij heeft een rode fiets., We spelen in het zand.,
+      De uil zit in de boom., We eten in de tuin., Mijn kat heet Poes., Sofie speelt met haar beer.]
+  3: [Het meisje fietste helemaal naar school., In de winter valt er sneeuw en maken we een sneeuwpop.,
+      Het paard rende hard over het groene veld., Morgen komt mijn beste vriend op bezoek., Uilen kunnen goed zien in het donker.,
+      De olifant heeft een lange slurf., We aten pannenkoeken als ontbijt., De beer slaapt in zijn bed.,
+      Als het regent trekken we laarzen aan., Opa leest ons elke avond een sprookje voor., In de zomer zwemmen we in de zee.,
+      De hond verstopt zijn bot in de tuin.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Poes de kat
+    text: [Poes is een kleine kat., Ze is zwart met wit., Poes woont bij Ida., Overdag slaapt ze in de zon.]
+    questions:
+      - {ask: "Hoe heet de kat?", answer: Poes, others: [Ida, Minou], from: 0}
+      - {ask: "Bij wie woont Poes?", answer: Ida, others: [mama, Sam], from: 2}
+      - {ask: "Waar slaapt Poes overdag?", answer: zon, others: [bed, tuin], from: 3}
+  - id: beach
+    step: 1
+    title: Een dagje naar het strand
+    text: [Sam en papa gaan naar het strand., Sam bouwt een kasteel in het zand., Papa zwemt in de zee., Daarna eten ze appels.]
+    questions:
+      - {ask: "Wie gaat met Sam naar het strand?", answer: papa, others: [mama, Ida], from: 0}
+      - {ask: "Wat bouwt Sam?", answer: kasteel, others: [huis, auto], from: 1}
+      - {ask: "Wat eten ze daarna?", answer: appels, others: [taart, brood], from: 3}
+  - id: kite
+    step: 2
+    title: De rode vlieger
+    text: [Sofie heeft een rode vlieger., Op een dag waait het heel hard., De vlieger vliegt hoog boven de bomen.,
+           Dan breekt het touw en landt de vlieger in een vijver., Een eend zwemt erheen en kijkt ernaar.]
+    questions:
+      - {ask: "Welke kleur heeft de vlieger?", answer: rode, others: [blauwe, groene], from: 0}
+      - {ask: "Wat voor weer is het die dag?", answer: waait, others: [regent, sneeuwt], from: 1}
+      - {ask: "Waar landt de vlieger?", answer: vijver, others: [weiland, dak], from: 3}
+      - {ask: "Wie kijkt naar de vlieger?", answer: eend, others: [hond, vis], from: 4}
+  - id: bear
+    step: 2
+    title: Kleine Beer kan niet slapen
+    text: [Kleine Beer kon niet slapen., Hij telde de sterren aan de hemel., Hij telde tot tien maar hij was nog wakker.,
+           Toen kwam Mama Beer en zong een liedje voor hem., Vlak voordat het liedje uit was sliep Kleine Beer.]
+    questions:
+      - {ask: "Wat telde Kleine Beer?", answer: sterren, others: [schapen, vogels], from: 1}
+      - {ask: "Tot hoeveel telde hij?", answer: tien, others: [vijf, honderd], from: 2}
+      - {ask: "Wie zong voor hem?", answer: Mama, others: [Papa, Uil], from: 3}
+  # stap 3: sprookjes van Hans Christian Andersen en de gebroeders Grimm, kort
+  # naverteld in eigen woorden (de originelen zijn vrij – de hele sprookjes vertellen
+  # de Andersen- en Grimm-skills)
+  - id: ugly_duckling
+    step: 3
+    title: Het lelijke eendje
+    text: [Een eend zit op haar eieren bij het meer., Uit het grootste ei komt een groot grijs kuiken.,
+           De andere eendjes pesten het en zeggen dat het lelijk is., Het grijze eendje loopt weg en is de hele winter alleen.,
+           Als de lente komt ziet het zichzelf in het water., Het is een prachtige witte zwaan geworden.]
+    questions:
+      - {ask: "Welke kleur heeft het kuiken als het uit het ei komt?", answer: grijs, others: [wit, geel], from: 1}
+      - {ask: "Wanneer is het eendje alleen?", answer: winter, others: [zomer, nacht], from: 3}
+      - {ask: "Wat is het eendje geworden?", answer: zwaan, others: [eend, gans], from: 5}
+  - id: princess
+    step: 3
+    title: De prinses op de erwt
+    text: [Een prins wil trouwen met een echte prinses., Op een regenachtige avond klopt een nat meisje aan de poort van het kasteel.,
+           Ze zegt dat ze een echte prinses is., De koningin legt een erwt onder twintig matrassen.,
+           De volgende ochtend zegt het meisje dat ze slecht geslapen heeft op iets hards., Dan weet iedereen dat ze een echte prinses is.]
+    questions:
+      - {ask: "Wat legt de koningin onder de matrassen?", answer: erwt, others: [steen, boek], from: 3}
+      - {ask: "Wat voor weer is het als het meisje komt?", answer: regenachtige, others: [zonnige, besneeuwde], from: 1}
+      - {ask: "Hoeveel matrassen zijn het?", answer: twintig, others: [tien, vijf], from: 3}
+  - id: emperor
+    step: 3
+    title: De nieuwe kleren van de keizer
+    text: [Twee bedriegers zeggen dat ze heel bijzondere stof kunnen weven., Alleen slimme mensen kunnen het zien zeggen ze.,
+           De keizer ziet helemaal niets maar hij zegt niets., Hij loopt in zijn nieuwe kleren door de stad.,
+           Een klein kind roept dat de keizer niets aanheeft., Dan lacht de hele stad.]
+    questions:
+      - {ask: "Wie roept dat de keizer niets aanheeft?", answer: kind, others: [soldaat, koningin], from: 4}
+      - {ask: "Wat zeggen de bedriegers dat ze kunnen weven?", answer: stof, others: [tapijt, hoed], from: 0}
+      - {ask: "Wat doet de hele stad aan het eind?", answer: lacht, others: [huilt, zingt], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Roodkapje
+    text: [Roodkapje gaat op bezoek bij haar oma in het bos., Ze heeft een mand met koek en sap., Onderweg komt ze een wolf tegen.,
+           De wolf rent naar het huis van oma en gaat in haar bed liggen.,
+           Roodkapje vindt dat oma heel grote oren en tanden heeft., Een jager komt langs en redt ze allebei.]
+    questions:
+      - {ask: "Bij wie gaat Roodkapje op bezoek?", answer: oma, others: [tante, vriendin], from: 0}
+      - {ask: "Wie komt ze tegen in het bos?", answer: wolf, others: [beer, vos], from: 2}
+      - {ask: "Wie redt ze aan het eind?", answer: jager, others: [bakker, koning], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hans en Grietje
+    text: [Hans en Grietje verdwalen in het grote bos., Ze vinden een huisje van koek en snoep., In het huisje woont een boze heks.,
+           De heks sluit Hans op in een kooi., Grietje bedriegt de heks en haalt haar broer eruit., Samen vinden ze de weg naar huis naar hun vader.]
+    questions:
+      - {ask: "Waar is het huisje van gemaakt?", answer: koek, others: [steen, hout], from: 1}
+      - {ask: "Wie woont er in het huisje?", answer: heks, others: [trol, prins], from: 2}
+      - {ask: "Wie haalt Hans uit de kooi?", answer: Grietje, others: [vader, de heks], from: 4}

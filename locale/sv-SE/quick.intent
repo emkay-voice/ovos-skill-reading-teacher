@@ -1,0 +1,5 @@
+ge mig {count} (rim|rimfrågor|stavelsefrågor|ljudfrågor|ljudningsfrågor|läsfrågor)
+{count} (snabba|) (rimfrågor|stavelsefrågor|ljudfrågor|ljudningsfrågor)
+snabb (rimlek|ljudlek|läsövning|ljudning)
+ge mig {count} (bokstäver|ord att läsa|diktamensord|ord att skriva)
+ge mig {count} (vanliga ord|stavningsord)

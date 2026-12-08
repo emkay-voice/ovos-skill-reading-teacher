@@ -1,0 +1,21 @@
+{
+ "skill_id": "ovos-skill-reading-teacher.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-skill-reading-teacher",
+ "package_name": "ovos-skill-reading-teacher",
+ "pip_spec": "ovos-skill-reading-teacher",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "Leselehrer",
+ "description": "Ein geduldiger Leselehrer mit der Stimme: Lautspiele ohne Bildschirm – Reime, Silben, Laute, Lautieren, Geschichten – und mit Bildschirm Buchstaben, Wörter und Sätze vorlesen, Diktat und Rechtschreibregeln. Beta: die Wortlisten warten auf eine Durchsicht.",
+ "examples": [
+  "Lass uns Lautspiele spielen",
+  "Lass uns reimen",
+  "Bring mir die Buchstaben bei",
+  "Lass uns Wörter lesen",
+  "Lies mir eine Geschichte vor und frag mich",
+  "Was reimt sich auf Haus?",
+  "Wie schreibt man Maus?"
+ ],
+ "tags": ["emkay", "education", "reading", "phonics", "teacher", "kids"],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png"
+}

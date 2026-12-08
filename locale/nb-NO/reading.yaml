@@ -1,0 +1,269 @@
+# Leselæreren på norsk (bokmål) – våre egne lister (Apache-2.0).
+#
+# Beta, ikke gjennomgått: lydene ("say") må lyttes til med stemmen, og en
+# lærer bør se over rimene, stavelsene og lydene. Se language.py for hva
+# feltene betyr.
+reviewed: false
+
+vowels: a e i o u y æ ø å
+
+letter_order: a s m l o r i e n u t f k v d b p g h j y æ ø å c w x z q
+look_alike: [bd, pq, mn, un]
+letters:
+  a: {name: a, example: and}
+  b: {name: be, example: ball}
+  c: {name: se, example: sitron}
+  d: {name: de, example: dukke}
+  e: {name: e, example: elefant}
+  f: {name: eff, example: fisk}
+  g: {name: ge, example: gris}
+  h: {name: hå, example: hus}
+  i: {name: i, example: is}
+  j: {name: je, example: jul}
+  k: {name: kå, example: katt}
+  l: {name: ell, example: lampe}
+  m: {name: emm, example: mus}
+  n: {name: enn, example: nese}
+  o: {name: o, example: ost}
+  p: {name: pe, example: pil}
+  q: {name: ku, example: quiz}
+  r: {name: ærr, example: rev}
+  s: {name: ess, example: sol}
+  t: {name: te, example: tog}
+  u: {name: u, example: ugle}
+  v: {name: ve, example: vann}
+  w: {name: dobbelt-ve, example: wienerbrød}
+  x: {name: eks, example: xylofon}
+  y: {name: y, example: yr}
+  z: {name: sett, example: zoo}
+  æ: {name: æ, example: ærfugl}
+  ø: {name: ø, example: øre}
+  å: {name: å, example: ål}
+
+sounds:
+  s: {say: sss, ipa: sːː, example: sol}
+  m: {say: mmm, ipa: mːː, example: mus}
+  n: {say: nnn, ipa: nːː, example: nese}
+  l: {say: lll, ipa: lːː, example: lampe}
+  f: {say: fff, ipa: fːː, example: fisk}
+  v: {say: vvv, ipa: ʋːː, example: vann}
+  r: {say: rrr, ipa: rːː, example: rev}
+  j: {say: j, ipa: jːː, example: jul}
+  skj: {say: skj, ipa: ʃːː, name: skj, example: skjorte}
+  h: {say: h, ipa: hə, example: hus}
+  k: {say: k, ipa: k, example: katt}
+  t: {say: t, ipa: t, example: tog}
+  p: {say: p, ipa: p, example: pil}
+  b: {say: b, ipa: bə, example: ball}
+  d: {say: d, ipa: də, example: dukke}
+  g: {say: g, ipa: ɡə, example: gris}
+  a: {say: a, ipa: ɑː, example: and}
+  e: {say: e, ipa: eː, example: elefant}
+  i: {say: i, ipa: iː, example: is}
+  o: {say: o, ipa: uː, example: ost}
+  u: {say: u, ipa: ʉː, example: ugle}
+  y: {say: y, ipa: yː, example: yr}
+  æ: {say: æ, ipa: æː, example: ærfugl}
+  ø: {say: ø, ipa: øː, example: øre}
+  å: {say: å, ipa: oː, example: ål}
+
+words:
+  # rim
+  katt: {rhyme: att, sounds: k a t, syllables: katt}
+  hatt: {rhyme: att, sounds: h a t}
+  natt: {rhyme: att, sounds: n a t}
+  sol: {rhyme: ol, sounds: s o l, syllables: sol}
+  stol: {rhyme: ol, sounds: s t o l}
+  mus: {rhyme: us, sounds: m u s}
+  hus: {rhyme: us, sounds: h u s, syllables: hus}
+  lus: {rhyme: us, sounds: l u s}
+  bil: {rhyme: il, sounds: b i l}
+  pil: {rhyme: il, sounds: p i l}
+  fil: {rhyme: il, sounds: f i l}
+  mat: {rhyme: at, sounds: m a t}
+  hat: {rhyme: at, sounds: h a t}
+  prat: {rhyme: at, sounds: p r a t}
+  fisk: {rhyme: isk, sounds: f i s k, syllables: fisk}
+  disk: {rhyme: isk, sounds: d i s k}
+  ost: {rhyme: ost, sounds: o s t}
+  kost: {rhyme: ost, sounds: k o s t}
+  frost: {rhyme: ost, sounds: f r o s t}
+  sand: {rhyme: and, sounds: s a n d}
+  land: {rhyme: and, sounds: l a n d}
+  strand: {rhyme: and, sounds: s t r a n d}
+  ball: {rhyme: all}
+  fall: {rhyme: all}
+  kall: {rhyme: all}
+  ku: {rhyme: u, sounds: k u}
+  bru: {rhyme: u, sounds: b r u}
+  snu: {rhyme: u, sounds: s n u}
+  sko: {rhyme: o, sounds: s k o}
+  ro: {rhyme: o, sounds: r o}
+  bo: {rhyme: o, sounds: b o}
+  is: {rhyme: is, sounds: i s}
+  ris: {rhyme: is, sounds: r i s}
+  gris: {rhyme: is, sounds: g r i s}
+  gul: {rhyme: ul, sounds: g u l}
+  kul: {rhyme: ul, sounds: k u l}
+  ful: {rhyme: ul, sounds: f u l}
+  rev: {rhyme: ev, sounds: r e v}
+  skrev: {rhyme: ev, sounds: s k r e v}
+  kake: {rhyme: ake, syllables: ka-ke}
+  bake: {rhyme: ake, syllables: ba-ke}
+  smake: {rhyme: ake, syllables: sma-ke}
+  jente: {rhyme: ente, syllables: jen-te}
+  vente: {rhyme: ente, syllables: ven-te}
+  hente: {rhyme: ente, syllables: hen-te}
+  # lyder (første og siste lyd, lydering)
+  frukt: {sounds: f r u k t}
+  trist: {sounds: t r i s t}
+  fest: {sounds: f e s t}
+  lam: {sounds: l a m}
+  skjorte: {syllables: skjor-te}
+  # stavelser
+  ape: {syllables: a-pe}
+  tiger: {syllables: ti-ger}
+  banan: {syllables: ba-nan}
+  kamel: {syllables: ka-mel}
+  sebra: {syllables: se-bra}
+  lampe: {syllables: lam-pe}
+  potet: {syllables: po-tet}
+  elefant: {syllables: e-le-fant}
+  appelsin: {syllables: ap-pel-sin}
+  paraply: {syllables: pa-ra-ply}
+  dinosaur: {syllables: di-no-saur}
+  krokodille: {syllables: kro-ko-dil-le}
+  marihøne: {syllables: ma-ri-hø-ne}
+  papegøye: {syllables: pa-pe-gøy-e}
+  helikopter: {syllables: he-li-kop-ter}
+  makaroni: {syllables: ma-ka-ro-ni}
+  sjokolade: {syllables: sjo-ko-la-de}
+
+common_words:
+  1: [og, i, det, er, en, på, som, at, med, for, jeg, du, han, hun, vi, de, har, var, til, av]
+  2: [ikke, om, men, kan, skal, seg, når, mamma, pappa, her, der, ut, opp, ned, hjem, vil, kom, sa, ser, går,
+      stor, liten, alle, sin, min, din, to, tre, nå, bare]
+  3: [også, noe, noen, mye, alltid, aldri, fordi, derfor, sammen, hvorfor, hvilken, skulle, kunne, mange, etter,
+      før, selv, hadde, ble, siden, mellom, under, over, kveld, morgen, skole, venn, synes, gjorde, vann]
+
+spelling_rules:
+  - id: double
+    step: 1
+    explain: Etter en kort vokal skriver man ofte to konsonanter – katt, ball, mamma.
+    words: {katt: kat, ball: bal, mamma: mama, hatt: hat, sitte: site, glass: glas}
+  - id: silent_d
+    step: 1
+    explain: I noen ord skriver man en d på slutten som man ikke hører – land, sand, kald.
+    words: {land: lan, sand: san, kald: kal, bord: bor, rød: rø, god: go}
+  - id: kj
+    step: 2
+    explain: Kj-lyden skrives ofte med k foran i og y – kirke, kino, kylling – eller med kj.
+    words: {kirke: kjirke, kino: kjino, kylling: kjylling, kjole: tjole, kjeks: tjeks}
+  - id: skj
+    step: 2
+    explain: Skj-lyden skrives ofte sk foran i og y – ski, sky – eller med skj.
+    words: {sky: sjy, ski: sji, skjorte: sjorte, skje: sje, skinke: sjinke}
+  - id: silent_h_g
+    step: 3
+    explain: I noen ord hører man ikke den første bokstaven – h i hjul og hva, g i gjøre.
+    words: {hjul: jul, hvem: vem, hva: va, gjøre: jøre, hjerte: jerte, hvit: vit}
+
+sentences:
+  1: [Jeg ser en katt., Mamma har en hatt., Pappa kan løpe., Hunden er stor., Vi sitter på en matte., En gris er i gjørma.,
+      Sola er varm., Jeg ser en fisk., Mamma har en kopp., Vi ser en rev., Pappa har en buss., Jeg har en blyant.]
+  2: [Katten sover i sola., Vi gikk til parken med pappa., Hunden løp etter ballen., Jeg liker is med syltetøy.,
+      Fisken svømmer i dammen., Det er en mus i huset., Hun har en rød sykkel., Vi leker i sanden.,
+      Ugla sitter i treet., Vi spiser lunsj i hagen., Katten min heter Pusi., Sofie leker med bamsen sin.]
+  3: [Jenta syklet hele veien til skolen., Om vinteren faller snøen og vi lager en snømann.,
+      Hesten løp fort over den grønne enga., Bestevennen min kommer på besøk i morgen., Ugler ser godt i mørket.,
+      Elefanten har en lang snabel., Vi spiste pannekaker til frokost., Bamsen sover i senga.,
+      Når det regner tar vi på oss støvler., Morfar leser et eventyr for oss hver kveld., Om sommeren bader vi i sjøen.,
+      Hunden gjemmer beinet sitt i hagen.]
+
+stories:
+  - id: mittens
+    step: 1
+    title: Katten Pusi
+    text: [Pusi er en liten katt., Hun er svart og hvit., Pusi bor hos Ida., Om dagen sover hun i sola.]
+    questions:
+      - {ask: "Hva heter katten?", answer: Pusi, others: [Ida, Mons], from: 0}
+      - {ask: "Hvem bor Pusi hos?", answer: Ida, others: [mamma, Sam], from: 2}
+      - {ask: "Hvor sover Pusi om dagen?", answer: sola, others: [senga, hagen], from: 3}
+  - id: beach
+    step: 1
+    title: En tur til stranden
+    text: [Sam og pappa drar til stranden., Sam bygger et slott i sanden., Pappa svømmer i sjøen., Etterpå spiser de epler.]
+    questions:
+      - {ask: "Hvem drar til stranden med Sam?", answer: pappa, others: [mamma, Ida], from: 0}
+      - {ask: "Hva bygger Sam?", answer: slott, others: [hus, bil], from: 1}
+      - {ask: "Hva spiser de etterpå?", answer: epler, others: [kake, brød], from: 3}
+  - id: kite
+    step: 2
+    title: Den røde dragen
+    text: [Sofie har en rød drage., En dag blåser det mye., Dragen flyr høyt over trærne.,
+           Så ryker snora og dragen lander i en dam., En and svømmer bort og ser på den.]
+    questions:
+      - {ask: "Hvilken farge har dragen?", answer: rød, others: [blå, grønn], from: 0}
+      - {ask: "Hvordan er været den dagen?", answer: blåser, others: [regner, snør], from: 1}
+      - {ask: "Hvor lander dragen?", answer: dam, others: [eng, tak], from: 3}
+      - {ask: "Hvem ser på dragen?", answer: and, others: [hund, fisk], from: 4}
+  - id: bear
+    step: 2
+    title: Lille bjørn får ikke sove
+    text: [Lille bjørn fikk ikke sove., Han telte stjernene på himmelen., Han telte til ti men var fortsatt våken.,
+           Da kom mamma bjørn og sang en sang for ham., Rett før sangen var ferdig sov lille bjørn.]
+    questions:
+      - {ask: "Hva telte lille bjørn?", answer: stjernene, others: [sauene, fuglene], from: 1}
+      - {ask: "Hvor langt telte han?", answer: ti, others: [fem, hundre], from: 2}
+      - {ask: "Hvem sang for ham?", answer: mamma, others: [pappa, ugla], from: 3}
+  # trinn 3: eventyr av H.C. Andersen og brødrene Grimm, kort gjenfortalt med
+  # egne ord (originalene er frie – hele eventyrene fortelles av Andersen- og Grimm-ferdighetene)
+  - id: ugly_duckling
+    step: 3
+    title: Den stygge andungen
+    text: [En and ruger på eggene sine ved sjøen., Ut av det største egget kommer en stor grå unge.,
+           De andre andungene erter den og sier at den er stygg., Den grå andungen løper bort og er alene hele vinteren.,
+           Da våren kommer ser den seg selv i vannet., Den har blitt en vakker hvit svane.]
+    questions:
+      - {ask: "Hvilken farge har andungen når den kommer ut av egget?", answer: grå, others: [hvit, gul], from: 1}
+      - {ask: "Når er andungen alene?", answer: vinteren, others: [sommeren, natten], from: 3}
+      - {ask: "Hva har andungen blitt?", answer: svane, others: [and, gås], from: 5}
+  - id: princess
+    step: 3
+    title: Prinsessen på erten
+    text: [En prins vil gifte seg med en ekte prinsesse., En regnfull kveld banker en våt jente på slottsporten.,
+           Hun sier at hun er en ekte prinsesse., Dronningen legger en ert under tjue madrasser.,
+           Om morgenen sier jenta at hun har sovet dårlig på noe hardt., Da vet alle at hun er en ekte prinsesse.]
+    questions:
+      - {ask: "Hva legger dronningen under madrassene?", answer: ert, others: [stein, bok], from: 3}
+      - {ask: "Hvordan er været når jenta kommer?", answer: regnfull, others: [solfylt, snøfull], from: 1}
+      - {ask: "Hvor mange madrasser er det?", answer: tjue, others: [ti, fem], from: 3}
+  - id: emperor
+    step: 3
+    title: Keiserens nye klær
+    text: [To svindlere sier at de kan veve et helt spesielt stoff., Bare kloke folk kan se det sier de.,
+           Keiseren kan ikke se noe men han sier ingenting., Han går gjennom byen i de nye klærne sine.,
+           Et lite barn roper at keiseren ikke har noe på seg., Da ler hele byen.]
+    questions:
+      - {ask: "Hvem roper at keiseren ikke har noe på seg?", answer: barn, others: [soldat, dronning], from: 4}
+      - {ask: "Hva sier svindlerne at de kan veve?", answer: stoff, others: [teppe, hatt], from: 0}
+      - {ask: "Hva gjør hele byen til slutt?", answer: ler, others: [gråter, synger], from: 5}
+  - id: red_riding_hood
+    step: 3
+    title: Rødhette
+    text: [Rødhette skal besøke bestemoren sin i skogen., Hun har en kurv med kake og saft., På veien møter hun en ulv.,
+           Ulven løper til bestemors hus og legger seg i senga hennes.,
+           Rødhette synes bestemor har veldig store ører og tenner., En jeger kommer forbi og redder dem begge.]
+    questions:
+      - {ask: "Hvem skal Rødhette besøke?", answer: bestemoren, others: [tanten, venninnen], from: 0}
+      - {ask: "Hvem møter hun i skogen?", answer: ulv, others: [bjørn, rev], from: 2}
+      - {ask: "Hvem redder dem til slutt?", answer: jeger, others: [baker, konge], from: 5}
+  - id: hansel_and_gretel
+    step: 3
+    title: Hans og Grete
+    text: [Hans og Grete går seg vill i den store skogen., De finner et hus av kake og godteri., I huset bor en slem heks.,
+           Heksa låser Hans inne i et bur., Grete lurer heksa og får broren sin ut., Sammen finner de veien hjem til faren sin.]
+    questions:
+      - {ask: "Hva er huset laget av?", answer: kake, others: [stein, tre], from: 1}
+      - {ask: "Hvem bor i huset?", answer: heks, others: [troll, prins], from: 2}
+      - {ask: "Hvem får Hans ut av buret?", answer: Grete, others: [faren, heksa], from: 4}

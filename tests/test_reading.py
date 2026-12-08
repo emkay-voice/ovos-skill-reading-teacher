@@ -14,7 +14,7 @@ from ovos_skill_reading_teacher.engines import all_engines
 
 ROOT = dirname(dirname(__file__))
 LOCALE, CURRICULUM = join(ROOT, "locale"), join(ROOT, "curriculum")
-LANGS = ["da-DK", "en-US"]
+LANGS = ["da-DK", "en-US", "sv-SE", "nb-NO", "de-DE", "nl-NL", "fr-FR", "es-ES", "ca-ES", "gl-ES", "eu-ES", "it-IT", "pt-PT", "pt-BR"]
 
 
 def engines(lang):
@@ -53,6 +53,7 @@ def test_the_words_hold_together(lang):
     b = language.load(LOCALE, lang)
     assert not b.reviewed                      # beta until someone who speaks it has looked
     for w in b.words:
+        assert w.rhyme is None or isinstance(w.rhyme, str), f"{w.text}: rhyme {w.rhyme!r} (quote it in YAML)"
         if w.rhyme:
             assert b.rhymes(w), f"{w.text} rhymes with nothing"
         if w.syllables:
