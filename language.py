@@ -32,7 +32,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
-from os.path import join
+from os.path import isfile, join
 from typing import Dict, List, Optional, Tuple
 
 import yaml
@@ -56,6 +56,14 @@ class Sound:
     written: str             # how it is written: "s", "sh"
     example: str = ""        # a word it starts: "sol"
     heard: Tuple[str, ...] = ()   # how a child may say it
+
+
+@dataclass(frozen=True)
+class SpellingRule:
+    id: str
+    step: int                 # 1 first, then 2, 3 …
+    explain: str              # the rule in a sentence, in the language
+    words: Tuple[Tuple[str, str], ...] = ()   # (the word, its typical misspelling)
 
 
 @dataclass(frozen=True)
@@ -109,6 +117,14 @@ class Bank:
                 raise ValueError(f"{lang}: {text} has sounds {unknown} that are not in sounds:")
             words.append(Word(str(text), w.get("rhyme"), syl, sounds))
         self.words: List[Word] = sorted(words, key=lambda w: w.text)
+        # the most common words, known at a glance, by step: {1: [...], 2: [...]}
+        self.common_words: Dict[int, List[str]] = {int(k): [str(w) for w in v]
+                                                   for k, v in (data.get("common_words") or {}).items()}
+        self.spelling_rules: List[SpellingRule] = [
+            SpellingRule(str(r["id"]), int(r.get("step", 1)), str(r.get("explain", "")),
+                         tuple((str(k), str(v)) for k, v in (r.get("words") or {}).items()))
+            for r in data.get("spelling_rules") or []]
+        self.credits: List[str] = list(data.get("credits") or [])
         self._by_text = {norm(w.text): w for w in self.words}
 
     # ---- words -----------------------------------------------------------
@@ -215,13 +231,50 @@ def _split(value) -> List[str]:
 
 @lru_cache(maxsize=None)
 def load(locale_root: str, lang: str) -> Optional[Bank]:
-    """The bank for a language, or None if the language has no reading.yaml."""
+    """The bank for a language, or None if the language has no reading.yaml.
+
+    A data package with its own licence (ovos-teacher-core's DATA.md) can add
+    words for a language: one registered as ``reading-<lang>`` (``reading-da-dk``)
+    with a ``reading.yaml`` in its path. Its words, common words and spelling
+    rules are added to ours, and its credit is kept in ``Bank.credits``."""
     d = lang_dir(locale_root, lang)
     path = find_file(d, DATA_FILE) if d else None
     if not path:
         return None
     with open(path, encoding="utf-8") as f:
-        return Bank(yaml.safe_load(f) or {}, lang)
+        data = yaml.safe_load(f) or {}
+    return Bank(merge(data, _package(lang)), lang)
+
+
+def _package(lang: str) -> Optional[dict]:
+    try:
+        from ovos_teacher_core import data as packages
+        found = packages.get(f"reading-{lang.lower()}")
+    except Exception:  # noqa: BLE001 – no data packages is fine
+        return None
+    if not found or not isfile(join(found["path"], DATA_FILE)):
+        return None
+    with open(join(found["path"], DATA_FILE), encoding="utf-8") as f:
+        extra = yaml.safe_load(f) or {}
+    extra["credits"] = [found.get("credit", "")]
+    return extra
+
+
+def merge(ours: dict, extra: Optional[dict]) -> dict:
+    """Our data with a data package's added: its words beside ours (ours win),
+    its common words after ours, its spelling rules after ours."""
+    if not extra:
+        return ours
+    out = dict(ours)
+    out["words"] = {**(extra.get("words") or {}), **(ours.get("words") or {})}
+    common = {int(k): list(v) for k, v in (ours.get("common_words") or {}).items()}
+    for k, v in (extra.get("common_words") or {}).items():
+        common.setdefault(int(k), [])
+        common[int(k)] += [w for w in v if w not in common[int(k)]]
+    out["common_words"] = common
+    out["spelling_rules"] = list(ours.get("spelling_rules") or []) + list(extra.get("spelling_rules") or [])
+    out["credits"] = extra.get("credits", [])
+    return out
 
 
 def vocab(locale_root: str, lang: str, name: str) -> List[str]:

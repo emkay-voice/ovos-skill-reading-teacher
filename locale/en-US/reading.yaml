@@ -198,3 +198,35 @@ words:
   macaroni: {syllables: mac-a-ro-ni}
   hippopotamus: {syllables: hip-po-pot-a-mus}
   refrigerator: {syllables: re-frig-er-a-tor}
+
+# the most common words, known at a glance – our own list in three steps (a
+# bigger frequency list can come from a data package)
+common_words:
+  1: [the, and, to, is, it, in, you, my, me, we, he, she, can, go, see, up, look, said, big, dad]
+  2: [was, for, on, are, they, have, of, with, his, her, this, what, there, come, little, here, down,
+      into, like, all, play, get, went, out, one, two, do, be, put, saw]
+  3: [because, could, would, should, people, their, where, when, were, which, some, once, many, friend,
+      water, school, laugh, thought, through, enough, always, every, before, again, who, why, your, any, know, done]
+
+# spelling rules: step, an explanation, and words with the typical misspelling
+spelling_rules:
+  - id: magic_e
+    step: 1
+    explain: A silent e at the end makes the vowel say its name – cake, bike, hope.
+    words: {cake: cak, bike: bik, hope: hop, kite: kit, cute: cut, home: hom, rope: rop, tube: tub}
+  - id: double_end
+    step: 1
+    explain: After a short vowel, words often end in ff, ll, ss or zz – bell, miss, cliff, buzz.
+    words: {bell: bel, miss: mis, cliff: clif, buzz: buz, doll: dol, kiss: kis, fill: fil, dress: dres}
+  - id: ck
+    step: 2
+    explain: After a short vowel, the k sound is often written ck – duck, sock, back.
+    words: {duck: duk, sock: sok, back: bak, kick: kik, neck: nek, truck: truk, black: blak, pick: pik}
+  - id: silent_k
+    step: 2
+    explain: In some words the k at the start is silent – knee, knot, knife.
+    words: {knee: nee, knot: not, knife: nife, knock: nock, knit: nit, knight: night, knob: nob, kneel: neel}
+  - id: igh
+    step: 3
+    explain: The long i sound is often written igh – night, light, high.
+    words: {night: nite, light: lite, high: hi, bright: brite, fight: fite, sight: site, might: mite, tight: tite}

@@ -1,18 +1,21 @@
 """The reading teacher's engines: the sound games, which need no screen –
 rhymes, syllables, first and last sound, blending – and letters, reading words
-and dictation, which need a screen (or, for dictation, spelling out loud)."""
+and dictation, which need a screen (or, for dictation, spelling out loud) –
+and the most common words and spelling rules."""
 from typing import Callable, List
 
 from ..language import Bank
 from .blending import Blending
+from .common_words import CommonWords
 from .dictation import Dictation
 from .letters import Letters
 from .read_word import ReadWord
 from .rhyme import Rhyme
+from .spelling import Spelling
 from .sounds import Sounds
 from .syllables import Syllables
 
-ENGINES = (Rhyme, Syllables, Sounds, Blending, Letters, ReadWord, Dictation)
+ENGINES = (Rhyme, Syllables, Sounds, Blending, Letters, ReadWord, Dictation, CommonWords, Spelling)
 
 
 def all_engines(bank: Callable[[], Bank]) -> List:

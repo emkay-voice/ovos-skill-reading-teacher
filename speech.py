@@ -48,6 +48,10 @@ class ReadingSpeech:
             return ", ".join(self._letter(c) for c in value)
         if field == "examples" and isinstance(value, list):
             return self._join(value)
+        if field == "spellings" and isinstance(value, list):
+            return self._join([" ".join(self._letter(c) for c in letters) for letters in value])
+        if field == "place" and isinstance(value, int):
+            return self.line(f"place_{value}")
         if field == "sounds" and isinstance(value, list):
             return PAUSE.join(b.sounds[s].say for s in value)
         if field == "parts" and isinstance(value, list):
@@ -81,6 +85,10 @@ class ReadingSpeech:
             return " ".join(value)
         if field == "examples" and isinstance(value, list):
             return ", ".join(value)
+        if field == "spellings" and isinstance(value, list):
+            return " / ".join("".join(letters) for letters in value)
+        if field == "place" and isinstance(value, int):
+            return self.line(f"place_{value}")
         if field == "sounds" and isinstance(value, list):
             return " – ".join(b.sounds[s].written for s in value)
         if field == "parts" and isinstance(value, list):

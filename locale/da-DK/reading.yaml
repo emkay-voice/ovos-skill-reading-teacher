@@ -173,3 +173,35 @@ words:
   pandekage: {syllables: pan-de-ka-ge}
   mariehøne: {syllables: ma-ri-e-hø-ne}
   flyvemaskine: {syllables: fly-ve-ma-ski-ne}
+
+# de hyppigste ord, man skal kende med det samme – vores egen liste i tre
+# trin (en større hyppighedsliste kan komme fra en datapakke)
+common_words:
+  1: [og, jeg, er, det, en, et, på, du, vi, se, mor, far, han, hun, til, kan, ikke, med, min, ser]
+  2: [de, den, der, som, har, var, af, for, men, så, op, ud, nu, her, hvad, hvor, kom, sagde, skal, vil,
+      have, når, ind, ned, alle, lille, stor, god, over, efter]
+  3: [også, noget, mange, hvorfor, sammen, gik, kunne, ville, skulle, blev, hende, ham, dem, deres, sin,
+      meget, altid, aldrig, mig, dig, sig, nogle, hjem, mere, først, ude, hvem, hvis, fordi, inde]
+
+# staveregler: trin, en forklaring, og ord med den typiske fejlstavning
+spelling_rules:
+  - id: double_consonant
+    step: 1
+    explain: Efter en kort vokal skriver man tit to ens konsonanter, når der kommer en vokal bagefter – hoppe, katte, bolle.
+    words: {hoppe: hope, katte: kate, bolle: bole, kasse: kase, lille: lile, hytte: hyte, sukker: suker, smukke: smuke}
+  - id: silent_d
+    step: 1
+    explain: Efter l, n og r skriver man tit et d, som man ikke kan høre – mand, hund, bord.
+    words: {mand: man, hund: hun, sand: san, land: lan, guld: gul, bord: bor, rund: run, kold: kol}
+  - id: silent_h
+    step: 2
+    explain: Før v og j skriver man tit et h, som man ikke kan høre – hvad, hvor, hjem, hjul.
+    words: {hvad: vad, hvor: vor, hjem: jem, hjul: jul, hvid: vid, hjerte: jerte, hvem: vem, hval: val}
+  - id: final_e
+    step: 2
+    explain: Mange ord ender på et e, man næsten ikke kan høre – kage, hane, pose.
+    words: {kage: kag, hane: han, pose: pos, næse: næs, mave: mav, lampe: lamp, skole: skol, bamse: bams}
+  - id: ending_ig
+    step: 3
+    explain: Ord, der ender på en i-lyd, skrives tit med -ig – hyggelig, farlig, ærlig.
+    words: {hyggelig: hyggeli, farlig: farli, ærlig: ærli, venlig: venli, vigtig: vigti, sjælden: sjællen, rolig: roli, lykkelig: lykkeli}

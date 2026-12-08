@@ -26,15 +26,19 @@ from ovos_skill_reading_teacher.speech import ReadingSpeech
 
 ROOT = dirname(dirname(__file__))
 LOCALE = join(ROOT, "locale")
-CHILD = {"da": ("Emkay", "Barnet", "ja", "nej", "som i"), "en": ("Emkay", "Child", "yes", "no", "as in")}
+CHILD = {"da": ("Emkay", "Barnet", "ja", "nej", "som i", ["den første", "den anden", "den tredje", "den fjerde"]),
+         "en": ("Emkay", "Child", "yes", "no", "as in", ["the first one", "the second one", "the third one",
+                                                         "the fourth one"])}
 
 
 def said_answer(p, value, words):
     """How a child would say an answer: the word, "ja", a number, "som i sol"."""
-    _, _, yes, no, as_in = words
+    _, _, yes, no, as_in, places = words
     bank = language.load(LOCALE, LANG)
     if p.kind == CHOICE and value in ("yes", "no"):
         return yes if value == "yes" else no
+    if p.kind == CHOICE and p.data.get("by_place"):
+        return places[p.choices.index(value)]
     if p.kind == CHOICE and str(value).startswith("letter:"):
         return f"{as_in} {bank.letter_examples[value.split(':', 1)[1]]}"
     if p.kind == CHOICE and p.question.endswith("_letter"):

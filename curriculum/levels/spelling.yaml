@@ -1,0 +1,17 @@
+# Spelling rules, in the language's own steps: choose the right spelling
+# first, then write it.
+- id: first_choose
+  grade: g1
+  params: {mode: choose, step_from: 1, step_to: 1}
+- id: first_write
+  grade: g2
+  params: {mode: write, step_from: 1, step_to: 1}
+- id: more_choose
+  grade: g2
+  params: {mode: choose, step_from: 2, step_to: 2}
+- id: more_write
+  grade: g3
+  params: {mode: write, step_from: 1, step_to: 2}
+- id: all_write
+  grade: g4
+  params: {mode: write, step_from: 1, step_to: 3}

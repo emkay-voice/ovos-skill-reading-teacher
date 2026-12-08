@@ -136,3 +136,17 @@ def test_dictation_asks_for_a_written_answer(skill, monkeypatch):
     skill.say("Skriv ordet sol.", expect_response=True)
     assert sent[-1].data.get("answer_mode") == "either"
     skill._session = None
+
+
+def test_more_questions_in_the_pipeline(skill, monkeypatch):
+    lang(monkeypatch, "da-DK")
+    assert "Ja" in skill.quick_answer("rimer kat og hat")["answer"]
+    no = skill.quick_answer("rimer kat og sol")["answer"]
+    assert no.startswith("Nej") and "rimer på" in no
+    assert "5" in skill.quick_answer("hvor mange bogstaver er der i hoppe")["answer"]
+    assert skill.quick_answer("hvilket bogstav kommer efter m")["answer"] == "Efter æm kommer æn."
+    assert skill.quick_answer("hvordan staves sol")["offer"] == "qa_offer_spell"
+    lang(monkeypatch, "en-US")
+    assert skill.quick_answer("what letter comes before b")["answer"] == "Before bee comes ay."
+    assert skill.quick_answer("what letter comes after b")["answer"] == "After bee comes see."
+    assert skill.concept("what is a silent letter") == ("silent_letter", "spelling")
