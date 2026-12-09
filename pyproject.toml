@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-reading-teacher"
-version = "0.1.0a8"
+version = "0.1.0a9"
 description = "A patient reading teacher by voice: rhymes, syllables, first and last sounds and blending – the sound games that come before reading, no screen needed. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}
