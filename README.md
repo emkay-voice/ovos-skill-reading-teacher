@@ -9,7 +9,7 @@ clapping syllables, hearing the first and last sound of a word, blending
 sounds into words, and listening to a story. They are what children do out
 loud long before they read, so they need **no screen**: they work on any
 OpenVoiceOS device, in the car, at bedtime. With a screen it goes on to
-**letters, reading words and sentences aloud** – Emkay hears the child read –
+**letters, reading words and sentences aloud** – Emkay hears you read –
 the most common words, **dictation, spelling rules** and **reading
 comprehension**. It shows you how, plays one with you, then lets you
 practise – moving up and down the levels as you learn.
@@ -33,7 +33,7 @@ the shared library behind Emkay's teachers, like the
 - "Let's do a dictation", "let's practise spelling rules", "let's practise sight words"
 - "Read me a story and ask me", "let's practise reading comprehension"
 - "Give me 5 rhyming questions"
-- "Rhyme quiz" – children take turns, each at their own level
+- "Rhyme quiz" – players take turns, each at their own level
 - "Show me all the reading examples" – every game with one example; "show me examples of blending" – that game at every level
 - "It's Sofie's turn", "how is my reading going?"
 - During a game: "hint", "say it again", "I don't know", "stop"
@@ -48,7 +48,7 @@ Asked of the assistant at any time (OVOS common query):
 
 ## The games
 
-| Game | Emkay says | The child answers | Screen |
+| Game | Emkay says | You answer | Screen |
 |---|---|---|---|
 | Rhymes | "Do *sun* and *fun* rhyme?" · "Which word rhymes with *cat*: *dog* or *hat*?" · "Say a word that rhymes with *bed*." | yes/no · a word · any rhyme – made-up ones count | – |
 | Syllables | "Clap the word *elephant*. How many claps?" | a number | – |
@@ -68,7 +68,7 @@ On a device without a screen, the screen games are left out, and asking for
 one gets a sound game instead. Dictation asks for a written answer: a device
 with a keyboard can open it; anywhere else the word can be spelled out loud.
 
-**The child always answers with whole words or a choice**, never with a sound
+**The answer is always whole words or a choice**, never with a sound
 on its own: speech recognition hears "mmm" and slow "s … o … l" badly, but it
 hears *moon*, *yes* and *the first one* well. A choice can be said by the word
 or by its place ("the first one").
@@ -130,23 +130,25 @@ spelling rules and reading stories yourself
 
 [docs/guide](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/docs/guide/README.md) – what the teacher does and how it teaches, every game with its levels, a lesson as it goes and its boards, the curriculum map and the questions it answers, also as a [PDF](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/docs/guide/emkay-reading-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
 
-## Keeping children safe, and calm mode
+## Safe and calm
 
 Like every Emkay teacher, it is built on
 [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), and so
-it has teacher-core's **safety layer**, which can't be turned off. If a child
+it has teacher-core's **safety layer**, which can't be turned off. If someone
 tells something serious – someone hurts them, they are afraid at home, they
 are being bullied, they want to hurt themselves – in the middle of a lesson
 too, the teacher answers calmly and kindly, never asks about it and never
-promises to keep it a secret, points to a grown-up the child feels safe with,
-gives the children's helpline of the child's country and the emergency
+promises to keep it a secret, points to a grown-up they feel safe with,
+gives the country's children's helpline and the emergency
 number, and stops. Nothing about it is kept – not even where parents can see
 the progress. The texts are not yet reviewed by people who work with
-children. See [teacher-core's docs/safety.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/safety.md).
+children. A grown-up who tells something gets the same answer for now; an
+answer and a helpline for grown-ups is coming ([ovos-teacher-core#41](https://github.com/emkay-voice/ovos-teacher-core/issues/41)).
+See [teacher-core's docs/safety.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/safety.md).
 
-A parent can turn on **calm mode** per learner in the control panel – short
+A grown-up in the home can turn on **calm mode** per learner in the control panel – short
 sentences, the same words each time, the plan said first, more time to answer
-– and **"I need a break"** works for every child. See
+– and **"I need a break"** works for everyone. See
 [teacher-core's docs/calm.md](https://github.com/emkay-voice/ovos-teacher-core/blob/main/docs/calm.md).
 
 ## Settings
@@ -167,7 +169,7 @@ Emkay's own Piper voices) the teacher says the sounds themselves. The setting
 **Education**
 
 ## Tags
-#education #reading #phonics #rhymes #teacher #kids
+#education #reading #phonics #rhymes #teacher #family
 
 ## License
 
