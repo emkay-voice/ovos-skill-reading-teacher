@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Reading teacher
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-reading-teacher/main/icon.png' card_color='#1E2735' width='50' height='50' style='vertical-align:bottom'/> Reading teacher
 
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
@@ -82,7 +82,7 @@ part of the story – then another go, then the answer worked out.
 On the screen, a letter is written big, a word with its sounds lighting up
 as Emkay sounds it out, a sentence with each word lit as it is read.
 
-[tools/transcript.py](tools/transcript.py) plays every game at every level as
+[tools/transcript.py](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/tools/transcript.py) plays every game at every level as
 text – a quick way to read what Emkay says in a language.
 
 ## Words and languages
@@ -94,7 +94,7 @@ letters (their names, the order they are taught in), a word list with each
 word's rhyme, syllables and sounds, the most common words, spelling rules,
 sentences and short stories – with five fairy tales by Andersen and the
 Brothers Grimm, retold short in our own words. A new language is a new `reading.yaml` and its
-dialogs – [docs/new-language.md](docs/new-language.md) shows how.
+dialogs – [docs/new-language.md](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/docs/new-language.md) shows how.
 
 Sounds and spelling can't be machine-translated: every language must be
 looked over by someone who speaks it. Until then its `reading.yaml` says
@@ -118,7 +118,7 @@ reading – in Denmark, England and the US alike: rhymes, syllables and
 listening to stories first, then the first and the last sound and blending,
 then letters, reading words, common words and dictation, then sentences,
 spelling rules and reading stories yourself
-([curriculum/map.yaml](curriculum/map.yaml)).
+([curriculum/map.yaml](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/curriculum/map.yaml)).
 
 ## What comes next
 
@@ -128,7 +128,7 @@ spelling rules and reading stories yourself
 
 ## A guide for teachers and parents
 
-[docs/guide](docs/guide/README.md) – what the teacher does and how it teaches, every game with its levels, a lesson as it goes and its boards, the curriculum map and the questions it answers, also as a [PDF](docs/guide/emkay-reading-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
+[docs/guide](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/docs/guide/README.md) – what the teacher does and how it teaches, every game with its levels, a lesson as it goes and its boards, the curriculum map and the questions it answers, also as a [PDF](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/docs/guide/emkay-reading-teacher-guide.pdf). Made from the teacher itself by `tools/make_guide.py`.
 
 ## Keeping children safe, and calm mode
 
@@ -161,7 +161,7 @@ read "sss" as the letter's name. Each language therefore gives its sounds in
 IPA too, and where the text-to-speech takes phonemes (Piper's `[[…]]` – on
 Emkay's own Piper voices) the teacher says the sounds themselves. The setting
 `sounds_as_phonemes` is `"auto"` by default; `true` or `false` forces it.
-[tools/listen.py](tools/listen.py) lets you hear how a voice says them.
+[tools/listen.py](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/tools/listen.py) lets you hear how a voice says them.
 
 ## Category
 **Education**
