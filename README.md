@@ -161,9 +161,34 @@ answers questions asked of the assistant.
 Sounds on their own ("sss", "mmm") can't be written so a voice says them: most
 read "sss" as the letter's name. Each language therefore gives its sounds in
 IPA too, and where the text-to-speech takes phonemes (Piper's `[[…]]` – on
-Emkay's own Piper voices) the teacher says the sounds themselves. The setting
-`sounds_as_phonemes` is `"auto"` by default; `true` or `false` forces it.
+Emkay's own Piper voices) the teacher says the sounds themselves (`sounds_as_phonemes`).
 [tools/listen.py](https://github.com/emkay-voice/ovos-skill-reading-teacher/blob/main/tools/listen.py) lets you hear how a voice says them.
+
+## Without the control panel
+
+The settings are in `~/.config/mycroft/skills/ovos-skill-reading-teacher.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `practice_count` | `6` | Questions or problems per lesson, 3–20 |
+| `explain` | `"normal"` | `"normal"`: a level the learner already knows starts with one done together. `"short"`: straight to practice |
+| `answer_seconds` | `60` | How long the teacher waits for an answer before asking again, 20–300 seconds |
+| `answer_questions` | `true` | Answer questions about the subject when they're asked of the assistant, before Wikipedia and others, and offer to show more |
+| `show_board` | `true` | Write on the screen while the teacher talks |
+| `demo_pause` | `2` | "Show me all the examples": the pause between them, in seconds |
+| `sounds_as_phonemes` | `"auto"` | Say sounds on their own ("sss") as phonemes: `"auto"` when the voice takes them, `true` always, `false` never |
+| `learners_file` | not set | Another file for the learners and their progress than the one all the teachers share |
+
+For example, if your voice should always be given the sounds:
+
+```json
+{
+  "sounds_as_phonemes": true
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your line inside its `{ }` and keep
+the rest. Changes work from the next lesson; restart OpenVoiceOS after changing `learners_file`.
 
 ## Category
 **Education**
