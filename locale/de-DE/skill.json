@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Leselehrer",
- "description": "Ein geduldiger Leselehrer mit der Stimme: Lautspiele ohne Bildschirm – Reime, Silben, Laute, Lautieren, Geschichten – und mit Bildschirm Buchstaben, Wörter und Sätze vorlesen, Diktat und Rechtschreibregeln. Beta: die Wortlisten warten auf eine Durchsicht.",
+ "description": "Ein geduldiger Leselehrer mit der Stimme: Lautspiele ohne Bildschirm – Reime, Silben, Laute, Lautieren, Geschichten – und mit Bildschirm Buchstaben, Wörter und Sätze vorlesen, Diktat und Rechtschreibregeln. Beta: die Wortlisten warten auf eine Durchsicht. Die Texte sind noch nicht von Fachleuten geprüft.",
  "examples": [
   "Bring mir Lesen bei.",
   "Kannst du mir Buchstaben beibringen?",

@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Leselærer",
- "description": "En tålmodig leselærer med stemmen: lydleker uten skjerm – rim, stavelser, lyder, lydering, fortellinger – og med skjerm bokstaver, lese ord og setninger høyt, diktat og rettskrivingsregler. Beta: ordlistene venter på gjennomgang.",
+ "description": "En tålmodig leselærer med stemmen: lydleker uten skjerm – rim, stavelser, lyder, lydering, fortellinger – og med skjerm bokstaver, lese ord og setninger høyt, diktat og rettskrivingsregler. Beta: ordlistene venter på gjennomgang. Tekstene er ennå ikke gjennomgått av fagfolk.",
  "examples": [
   "Lær meg å lese.",
   "Kan du lære meg bokstaver?",

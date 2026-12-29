@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Irakurketa irakaslea",
- "description": "Irakurketa irakasle pazientzia handikoa, ahotsez: hots-jokoak pantailarik gabe – errimak, silabak, hotsak, hotsak batzea, ipuinak – eta pantailarekin letrak, hitzak eta esaldiak ozen irakurtzea, diktaketa eta ortografia arauak. Beta: hitz-zerrendak berrikusteko daude.",
+ "description": "Irakurketa irakasle pazientzia handikoa, ahotsez: hots-jokoak pantailarik gabe – errimak, silabak, hotsak, hotsak batzea, ipuinak – eta pantailarekin letrak, hitzak eta esaldiak ozen irakurtzea, diktaketa eta ortografia arauak. Beta: hitz-zerrendak berrikusteko daude. Testuak oraindik ez dituzte profesionalek berrikusi.",
  "examples": [
   "Irakatsi iezadazu irakurtzen.",
   "Letrak irakatsiko al didazu?",

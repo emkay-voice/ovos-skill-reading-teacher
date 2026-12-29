@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Maître de lecture",
- "description": "Un maître de lecture patient, à la voix : des jeux de sons sans écran – rimes, syllabes, sons, fusion, histoires – et avec un écran les lettres, lire des mots et des phrases à voix haute, la dictée et les règles d'orthographe. Bêta : les listes de mots attendent une relecture.",
+ "description": "Un maître de lecture patient, à la voix : des jeux de sons sans écran – rimes, syllabes, sons, fusion, histoires – et avec un écran les lettres, lire des mots et des phrases à voix haute, la dictée et les règles d'orthographe. Bêta : les listes de mots attendent une relecture. Les textes n'ont pas encore été relus par des professionnels.",
  "examples": [
   "Apprends-moi à lire.",
   "Tu peux m'apprendre les lettres ?",

@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Läslärare",
- "description": "En tålmodig läslärare med rösten: ljudlekar utan skärm – rim, stavelser, ljud, ljudning, berättelser – och med skärm bokstäver, läsa ord och meningar högt, diktamen och stavningsregler. Beta: ordlistorna väntar på granskning.",
+ "description": "En tålmodig läslärare med rösten: ljudlekar utan skärm – rim, stavelser, ljud, ljudning, berättelser – och med skärm bokstäver, läsa ord och meningar högt, diktamen och stavningsregler. Beta: ordlistorna väntar på granskning. Texterna är ännu inte granskade av fackfolk.",
  "examples": [
   "Lär mig att läsa.",
   "Kan du lära mig bokstäver?",

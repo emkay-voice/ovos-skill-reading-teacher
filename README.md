@@ -3,6 +3,9 @@
 > **Alpha** – built and being tried out, not yet used day to day. It may
 > still change a lot.
 
+> **Not reviewed by professionals** – none of the texts have been read through
+> by teachers or other professionals yet. Corrections are very welcome as an issue.
+
 A patient reading teacher by voice, from pre-school to the first school
 years. It starts where reading starts – with the **sound games**: rhymes,
 clapping syllables, hearing the first and last sound of a word, blending
