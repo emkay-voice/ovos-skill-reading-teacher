@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Mestre de lectura",
- "description": "Un mestre de lectura paciente, coa voz: xogos de sons sen pantalla – rimas, sílabas, sons, xuntar sons, contos – e con pantalla as letras, ler palabras e frases en voz alta, ditado e regras de ortografía. Beta: as listas de palabras están pendentes de revisión.",
+ "description": "Un mestre de lectura paciente, coa voz: xogos de sons sen pantalla – rimas, sílabas, sons, xuntar sons, contos – e con pantalla as letras, ler palabras e frases en voz alta, ditado e regras de ortografía. Beta: as listas de palabras están pendentes de revisión. Os textos aínda non os revisaron profesionais.",
  "examples": [
   "Ensíname a ler.",
   "Podes ensinarme letras?",

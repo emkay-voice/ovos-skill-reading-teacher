@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Læselærer",
- "description": "En tålmodig læselærer med stemmen: lydlege uden skærm – rim, stavelser, lyde, lydering, historier – og med skærm bogstaver, at læse ord og sætninger højt, diktat og staveregler.",
+ "description": "En tålmodig læselærer med stemmen: lydlege uden skærm – rim, stavelser, lyde, lydering, historier – og med skærm bogstaver, at læse ord og sætninger højt, diktat og staveregler. Teksterne er ikke gennemset af fagfolk endnu.",
  "examples": [
   "Lær mig at læse.",
   "Kan du lære mig bogstaver?",

@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Professor de leitura",
- "description": "Um professor de leitura paciente, por voz: jogos de sons sem tela – rimas, sílabas, sons, juntar sons, histórias – e com tela as letras, ler palavras e frases em voz alta, ditado e regras de ortografia. Beta: as listas de palavras ainda vão ser revisadas.",
+ "description": "Um professor de leitura paciente, por voz: jogos de sons sem tela – rimas, sílabas, sons, juntar sons, histórias – e com tela as letras, ler palavras e frases em voz alta, ditado e regras de ortografia. Beta: as listas de palavras ainda vão ser revisadas. Os textos ainda não foram revisados por profissionais.",
  "examples": [
   "Me ensina a ler.",
   "Você pode me ensinar letras?",

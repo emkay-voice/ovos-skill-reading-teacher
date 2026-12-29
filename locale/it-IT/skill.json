@@ -6,7 +6,7 @@
  "license": "Apache-2.0",
  "author": "emkay-voice",
  "name": "Maestro di lettura",
- "description": "Un maestro di lettura paziente, a voce: giochi dei suoni senza schermo – rime, sillabe, suoni, unire i suoni, storie – e con lo schermo le lettere, leggere parole e frasi ad alta voce, dettato e regole di ortografia. Beta: le liste di parole sono da rivedere.",
+ "description": "Un maestro di lettura paziente, a voce: giochi dei suoni senza schermo – rime, sillabe, suoni, unire i suoni, storie – e con lo schermo le lettere, leggere parole e frasi ad alta voce, dettato e regole di ortografia. Beta: le liste di parole sono da rivedere. I testi non sono ancora stati rivisti da professionisti.",
  "examples": [
   "Insegnami a leggere.",
   "Mi insegni lettere?",
